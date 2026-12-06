@@ -1,0 +1,19 @@
+{
+  "generator": "Built-in image_gen tool",
+  "created_on": "2026-12-06",
+  "purpose": "Illustrative fictional training packaging, not photographs of real products",
+  "prompt_specifications": [
+    {
+      "file": "frontend/product-images/matcha-product.jpg",
+      "prompt": "Use case: product-mockup. Premium photorealistic studio product photography for a fictional retail training brochure. One matte ivory whey protein tub. Whole product visible in a portrait 4:5 composition, realistic packaging textures, warm off-white seamless studio background, soft directional light and grounded shadows. No people or real brands. No other text, numbers, seals, health claims or certification marks. Dark forest-green lid and deep green label. Exact text: PureFuel, WHEY PROTEIN, MATCHA, 1 kg. A ceramic bowl of matcha powder, tea leaves and a glass of pale matcha shake beside the tub."
+    },
+    {
+      "file": "frontend/product-images/hazelnut-product.jpg",
+      "prompt": "Use case: product-mockup. Premium photorealistic studio product photography for a fictional retail training brochure. One matte ivory whey protein tub. Whole product visible in a portrait 4:5 composition, realistic packaging textures, warm off-white seamless studio background, soft directional light and grounded shadows. No people or real brands. No other text, numbers, seals, health claims or certification marks. Espresso-brown lid and warm brown label. Exact text: PureFuel, WHEY PROTEIN, HAZELNUT, 1 kg. Whole and cracked hazelnuts and a glass of creamy chocolate-hazelnut shake beside the tub."
+    },
+    {
+      "file": "frontend/product-images/unflavoured-product.jpg",
+      "prompt": "Use case: product-mockup. Premium photorealistic studio product photography for a fictional retail training brochure. One matte ivory whey protein tub. Whole product visible in a portrait 4:5 composition, realistic packaging textures, warm off-white seamless studio background, soft directional light and grounded shadows. No people or real brands. No other text, numbers, seals, health claims or certification marks. Graphite-charcoal lid and minimal charcoal and silver label. Exact text: PureFuel, WHEY PROTEIN, UNFLAVOURED, 1 kg. A wooden scoop of white protein powder and a glass of plain creamy white shake beside the tub; no decorative ingredients."
+    }
+  ]
+}

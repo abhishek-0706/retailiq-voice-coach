@@ -115,7 +115,7 @@ function renderProducts() {
     const f = flavourOf(p.id);
     const st = p.approved ? ["ok", "Approved"] : p.ingested ? ["review", "Needs review"] : ["none", "Not extracted"];
     return `<button class="pcard ${p.id === S.pid ? "sel" : ""}" aria-pressed="${p.id === S.pid}" data-id="${esc(p.id)}" style="--fl:${f.color}">
-      <div class="dot">${f.letter}</div><h3>${esc(p.name || f.key)}</h3><small>${esc(p.id.startsWith("PureFuel_") ? "Fictional training sample" : "Your product flyer")}</small>
+      ${p.id === "PureFuel_Whey_" + f.key && FLAVOURS[f.key] ? `<img class="product-photo" src="/product-images/${f.key.toLowerCase()}-product.jpg" alt="" width="80" height="100">` : `<div class="dot">${esc(f.letter)}</div>`}<h3>${esc(p.name || f.key)}</h3><small>${esc(p.id.startsWith("PureFuel_") ? "Fictional training sample" : "Your product flyer")}</small>
       <span class="status ${st[0]}">${st[1]}</span></button>`;
   }).join("");
   document.querySelectorAll(".pcard").forEach((el) => (el.onclick = () => selectProduct(el.dataset.id)));

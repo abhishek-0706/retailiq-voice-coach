@@ -1,7 +1,7 @@
 """Generate 3 FICTIONAL sample product flyers (PDF) for the RetailIQ Voice Coach prototype.
 
-Brand and numbers are invented for demo purposes. Some details (shelf life after opening,
-allergen cross-contact, return policy) are deliberately NOT stated so the
+Brand and numbers are invented for demo purposes. Some details (country of origin,
+complete amino-acid profile and customer support contacts) are deliberately NOT stated so the
 "not supplied -> clarify" flow can be demonstrated.
 
 Usage:  python tools/make_flyers.py
@@ -11,8 +11,7 @@ from pathlib import Path
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
-from reportlab.lib.units import mm
-from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import Paragraph
 
 OUT = Path(__file__).resolve().parent.parent / "flyers"
 OUT.mkdir(exist_ok=True)
@@ -127,79 +126,99 @@ VARIANTS = [
 
 
 def build(v: dict) -> None:
-    c = colors.HexColor(v["color"])
-    h1 = ParagraphStyle("h1", fontName="Helvetica-Bold", fontSize=26, textColor=c, leading=30)
-    sub = ParagraphStyle("sub", fontName="Helvetica", fontSize=13, textColor=colors.HexColor("#333333"), leading=17)
-    h2 = ParagraphStyle("h2", fontName="Helvetica-Bold", fontSize=14, textColor=c, spaceBefore=10, spaceAfter=4)
-    body = ParagraphStyle("body", fontName="Helvetica", fontSize=11, leading=15)
-    small = ParagraphStyle("small", fontName="Helvetica-Oblique", fontSize=9, textColor=colors.grey, leading=12)
+    """Two-page brochure; original factual text stays on its original page."""
+    from html import escape
+    from reportlab.pdfgen import canvas
+    from reportlab.lib.utils import ImageReader
+    from reportlab.platypus import Paragraph
+    width, height = A4
+    ink = colors.HexColor("#173b31")
+    muted = colors.HexColor("#52675c")
+    accent = colors.HexColor(v["color"])
+    paper = colors.HexColor("#f5f6ef")
+    image = OUT.parent / "frontend" / "product-images" / f"{v['flavour'].lower()}-product.jpg"
+    if not image.is_file():
+        raise FileNotFoundError(f"Missing generated product photo: {image}")
+    c = canvas.Canvas(str(OUT / v["file"]), pagesize=A4, pageCompression=1)
+    c.setTitle(f"{PRODUCT} - {v['flavour']} | Fictional training brochure")
+    c.setAuthor("Team EvolveX / fictional PureFuel brand")
 
-    doc = SimpleDocTemplate(
-        str(OUT / v["file"]), pagesize=A4,
-        leftMargin=18 * mm, rightMargin=18 * mm, topMargin=16 * mm, bottomMargin=16 * mm,
-        title=f"{PRODUCT} - {v['flavour']}", author=BRAND,
-    )
-    s = []
-    # ---- Page 1: product story ----
-    s += [Paragraph(f"{PRODUCT}", h1), Paragraph(f"{v['flavour']} | {v['tagline']}", sub), Spacer(1, 8)]
-    s.append(Paragraph("Key features", h2))
-    for f in COMMON_FEATURES:
-        s.append(Paragraph(f"&bull; {f}", body))
-    s.append(Paragraph(f"Why choose {v['flavour']}", h2))
-    for b in v["benefits"]:
-        s.append(Paragraph(f"&bull; {b}", body))
-    s.append(Paragraph("Pricing and offer", h2))
-    s.append(Paragraph(f"MRP: {v['mrp']} (inclusive of taxes) for {v['pack']} pack ({v['servings']} servings).", body))
-    s.append(Paragraph(v["offer"], body))
-    s.append(Spacer(1, 14))
-    s.append(Paragraph("Page 1 of 2", small))
+    def para(text, x, top, w, size=10.5, leading=15, color=ink, bold=False):
+        style = ParagraphStyle("copy", fontName="Helvetica-Bold" if bold else "Helvetica",
+                               fontSize=size, leading=leading, textColor=color)
+        p = Paragraph(text, style)
+        _, h = p.wrap(w, height)
+        p.drawOn(c, x, top-h)
+        return top-h
 
-    from reportlab.platypus import PageBreak
-    s.append(PageBreak())
+    def text(value, x, y, size=10, color=ink, bold=False):
+        c.setFillColor(color)
+        c.setFont("Helvetica-Bold" if bold else "Helvetica", size)
+        c.drawString(x, y, value)
 
-    # ---- Page 2: nutrition and usage ----
-    s += [Paragraph(f"{PRODUCT} - {v['flavour']}", h1), Spacer(1, 6)]
-    s.append(Paragraph("Nutrition facts (per serving)", h2))
-    rows = [
-        ["Serving size", v["serving"]],
-        ["Servings per pack", v["servings"]],
-        ["Protein", v["protein"]],
-        ["Energy", v["calories"]],
-        ["Carbohydrates", v["carbs"]],
-        ["of which sugars", v["sugar"]],
-        ["Total fat", v["fat"]],
-    ]
-    t = Table(rows, colWidths=[70 * mm, 60 * mm])
-    t.setStyle(TableStyle([
-        ("FONTNAME", (0, 0), (-1, -1), "Helvetica"),
-        ("FONTSIZE", (0, 0), (-1, -1), 11),
-        ("LINEBELOW", (0, 0), (-1, -1), 0.4, colors.lightgrey),
-        ("BACKGROUND", (0, 2), (-1, 2), colors.HexColor("#f2f2f2")),
-        ("FONTNAME", (0, 2), (-1, 2), "Helvetica-Bold"),
-    ]))
-    s.append(t)
-    s.append(Paragraph("Ingredients", h2))
-    s.append(Paragraph(v["ingredients"], body))
-    s.append(Paragraph("Digestive enzyme blend (per serving)", h2))
-    s.append(Paragraph(" | ".join(f"{n}: {q}" for n, q in ENZYMES), body))
-    s.append(Paragraph("Allergen information", h2))
-    s.append(Paragraph(v["allergens"], body))
-    s.append(Paragraph("How to use", h2))
-    s.append(Paragraph(v["how"], body))
-    s.append(Paragraph("Shelf life, expiry and storage", h2))
-    for line in SHELF_LIFE:
-        s.append(Paragraph(f"&bull; {line}", body))
-    s.append(Paragraph("&bull; Store in a cool, dry place.", body))
-    s.append(Paragraph("Returns, exchange and money-back policy", h2))
-    for line in RETURN_POLICY:
-        s.append(Paragraph(f"&bull; {line}", body))
-    s.append(Spacer(1, 10))
-    s.append(Paragraph(
-        "Dietary supplement. Not a substitute for a varied diet. Not intended for children under 18. "
-        "Sample flyer created for a hackathon prototype; all brand and product data is fictional.", small))
-    s.append(Paragraph("Page 2 of 2", small))
-    doc.build(s)
-    print("wrote", OUT / v["file"])
+    def section(title, lines, x, top, w):
+        top = para(escape(title).upper(), x, top, w, size=10, leading=14, color=accent, bold=True)-10
+        for line in lines:
+            top = para(escape(line), x, top, w)-9
+        return top-14
+
+    def frame(page):
+        c.setFillColor(colors.white); c.rect(0,0,width,height,fill=1,stroke=0)
+        text("PureFuel",36,height-40,24,ink,True)
+        text("PRODUCT FIELD GUIDE",36,height-58,8,muted,True)
+        text("FICTIONAL PRODUCT / TRAINING SAMPLE",width-255,height-38,8,muted,True)
+        c.setStrokeColor(colors.HexColor("#dbe4da"));c.line(36,height-75,width-36,height-75)
+        c.line(36,39,width-36,39)
+        text("RetailIQ Voice Coach  |  Team EvolveX",36,24,8,muted)
+        text(f"Page {page} of 2",width-92,24,8,muted)
+
+    frame(1)
+    text(PRODUCT,36, height-104,11,muted,True)
+    top = para("WHEY<br/>PROTEIN",36,height-125,215,size=37,leading=39,bold=True)-18
+    top = para(escape(v["flavour"]).upper(),36,top,205,size=18,leading=24,color=accent,bold=True)-12
+    para(escape(v["tagline"]),36,top,185,size=13,leading=19,color=muted)
+    c.drawImage(ImageReader(str(image)),247,447,width=312,height=310,preserveAspectRatio=True,anchor="c",mask="auto")
+    text(v["protein"],36,506,35,accent,True)
+    text("PROTEIN PER SERVING",36,484,9,muted,True)
+    text(f"{v['pack']} pack  /  {v['servings']} servings",36,462,10,ink)
+    c.setFillColor(paper);c.roundRect(36,431,width-72,1,0,fill=1,stroke=0)
+    left = section("Key features",COMMON_FEATURES,36,410,245)
+    right = section(f"Why choose {v['flavour']}",v["benefits"],314,410,245)
+    if min(left,right)<205:
+        raise ValueError("Product story overlaps pricing")
+    c.setFillColor(ink);c.roundRect(36,89,width-72,111,14,fill=1,stroke=0)
+    text("PRICING AND LAUNCH OFFER",52,178,9,colors.HexColor("#c7e6d0"),True)
+    para(escape(f"MRP: {v['mrp']} (inclusive of taxes) for {v['pack']} pack ({v['servings']} servings)."),52,165,width-104,size=12,leading=17,color=colors.white,bold=True)
+    para(escape(v["offer"]),52,137,width-104,size=10.5,leading=15,color=colors.white)
+    para("Illustrative AI-generated packaging. All brand and product data is fictional.",36,73,width-72,size=8,leading=11,color=muted)
+    c.showPage()
+
+    frame(2)
+    para(escape(f"{PRODUCT} - {v['flavour']}"),36,height-99,width-72,size=23,leading=28,bold=True)
+    text("THE DETAILS BEHIND THE CONVERSATION",36,height-143,9,muted,True)
+    x,y,w=36,height-170,244
+    y=para("NUTRITION FACTS (PER SERVING)",x,y,w,size=10,leading=14,color=accent,bold=True)-12
+    rows=[("Serving size",v["serving"]),("Servings per pack",v["servings"]),("Protein",v["protein"]),("Energy",v["calories"]),("Carbohydrates",v["carbs"]),("of which sugars",v["sugar"]),("Total fat",v["fat"])]
+    for label,value in rows:
+        if label=="Protein":
+            c.setFillColor(paper);c.roundRect(x-6,y-22,w+12,28,5,fill=1,stroke=0)
+        text(label,x,y-12,10.5,ink,label=="Protein")
+        c.setFont("Helvetica-Bold",10.5);c.setFillColor(ink);c.drawRightString(x+w,y-12,value)
+        c.setStrokeColor(colors.HexColor("#dbe4da"));c.line(x,y-25,x+w,y-25)
+        y-=30
+    y-=18
+    y=section("Ingredients",[v["ingredients"]],x,y,w)
+    y=section("Digestive enzyme blend (per serving)",[" | ".join(f"{n}: {q}" for n,q in ENZYMES)],x,y,w)
+    y=section("Allergen information",[v["allergens"]],x,y,w)
+    right=section("How to use",[v["how"]],314,height-170,245)
+    right=section("Shelf life, expiry and storage",SHELF_LIFE+["Store in a cool, dry place."],314,right,245)
+    right=section("Returns, exchange and money-back policy",RETURN_POLICY,314,right,245)
+    if min(y,right)<102:
+        raise ValueError("Detail text overlaps footer")
+    para("Dietary supplement. Not a substitute for a varied diet. Not intended for children under 18. "
+         "Sample flyer created for a hackathon prototype; all brand and product data is fictional.",36,84,width-72,size=8,leading=11,color=muted)
+    c.save()
+    print("wrote",OUT/v["file"])
 
 
 if __name__ == "__main__":

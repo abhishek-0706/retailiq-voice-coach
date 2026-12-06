@@ -139,3 +139,7 @@ html,body {overflow-x:clip;scroll-behavior:auto}
 .stepper {justify-content:flex-start}
 
 @media(max-width:800px){.app-rail {position:sticky;top:-68px}}
+
+/* Fictional packaging also helps associates recognise the sample flyer. */
+.pcard:has(.product-photo) {grid-template-columns:72px minmax(0,1fr)}
+.product-photo {width:72px;height:96px;object-fit:cover;grid-row:1/4;border-radius:8px;align-self:start}
