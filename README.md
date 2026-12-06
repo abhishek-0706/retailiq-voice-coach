@@ -47,7 +47,7 @@ Defaults are configurable in `.env`: `FACTS_MODEL=gemini-3.5-flash-lite`, `FEEDB
 
 ## Demonstration
 
-The current video has an Indian-English introduction and closing, Hindi practice and Bengali assistance. The final 3 minute 55 second video uses the final Vertex deployment and preserves live response waits. [Production notes](docs/demo/Video_v3_Production_Notes.json).
+The current video has an Indian-English introduction and closing, Hindi practice and Bengali assistance. The final 4 minute 10 second video uses the final Vertex deployment and preserves live response waits. [Production notes](docs/demo/Video_v4_Production_Notes.json).
 
 
 [Download the recording script (Word)](docs/submission/RetailIQ_EvolveX_Final_Recording_Script.docx) | [Copy-ready script text](docs/submission/RetailIQ_EvolveX_Final_Recording_Script.txt)

@@ -1,0 +1,39 @@
+{
+  "video": "RetailIQ_EvolveX_Demo.mp4",
+  "seconds": 250.34530834960938,
+  "resolution": "1600x900",
+  "version": "4 / complete conversational turns",
+  "languages": [
+    "English narration",
+    "Hindi practice",
+    "Bengali assistance"
+  ],
+  "models": {
+    "facts": "gemini-4-argon",
+    "feedback": "gemini-4-argon",
+    "voice": "gemini-3.8-live"
+  },
+  "audio": "Synthetic Google Cloud Chirp3 HD narrator/demo user; actual Vertex Live responses. Synthetic user turns are injected only when due, not played on a fixed global schedule.",
+  "editing": "Only extraction/feedback processing waits shortened; narrated feedback frame held to align with explanation; native voice segments at original speed. Focused recording layout keeps transcript and voice controls together.",
+  "corrections": [
+    "Removed fixed-time session ending that cut the Hindi final sentence.",
+    "Wait for both native turn completion and queued-audio playback before subsequent prompts and End.",
+    "One labelled intentional Hindi interruption; no Bengali interruptions.",
+    "Aligned feedback-to-insights transition with its narration."
+  ],
+  "latency_measurement": "Push-to-talk release to scheduled browser audio playback; not physical speaker onset or a service guarantee.",
+  "demo_latency_samples_ms": [
+    1439,
+    1172,
+    1681,
+    1095,
+    1868
+  ],
+  "latency_median_ms": 1439,
+  "checks": [
+    "Full MP4 decoded",
+    "Entire video reviewed for audio, complete utterances and scene transitions",
+    "Saved backend sessions verified; final complete-turn-to-End gaps exceed 1.8 seconds"
+  ],
+  "caveat": "Five controlled demo observations, not a field benchmark, physical-speaker measurement or percentile guarantee."
+}

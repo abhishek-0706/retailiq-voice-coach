@@ -118,7 +118,7 @@ card(644,278,"Scale and value","Model estimate: $46.41 per 1,000 practices.\nMea
 band("Excludes hosting, taxes, retries, additional context billing, Enterprise licences and external integration charges.")
 
 start("Additional: tests / impact / next phase","Test evidence covers the working flow and its limits.","Evidence files are public; synthetic inputs, assumptions and remaining field work are labelled.")
-card(38,278,"Verified flows","34 tests + desktop/mobile checks.\nVertex voice, extraction and feedback.\n2 Hindi interruptions; resolved ticket.\nPTT (5 demo samples): 1.06-1.93 s.\nMedian: 1.40 s.\nRelease -> scheduled browser playback.\nNot a field or speaker benchmark.",size=13)
+card(38,278,"Verified flows","34 tests + desktop/mobile checks.\nVertex voice, extraction and feedback.\n1 labelled interruption; resolved ticket.\nPTT (5 demo samples): 1.10-1.87 s.\nMedian: 1.44 s.\nRelease -> scheduled browser playback.\nNot a field or speaker benchmark.",size=13)
 card(341,278,"Controlled noise","Recorded-store replay; synthetic speech.\nClean / 10 / 0 dB: all returned audio.\n1.143 / 1.226 / 1.552 s.\nActivity-end -> first returned audio.\nOne observation per condition;\nnot a real-store participant test.",size=13)
 card(644,278,"Readiness and pilot","Associate/product/language attempts and CSV/JSON/xAPI exports.\nNext: consented real-store audio, fluent code-switching review and a customer LMS/CRM connection.",size=14)
 band("No real-store pass rate, guaranteed sub-second latency, conversion uplift or trainer time-saving result is claimed.")
