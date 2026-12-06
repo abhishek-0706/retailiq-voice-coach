@@ -1,0 +1,30 @@
+{
+  "duration_seconds": 200.93,
+  "resolution": "1600x900",
+  "sequence": [
+    "English introduction and purpose",
+    "Upload, extract, review and approve a flyer",
+    "Hindi practice with a deliberate 30 g mistake and interruption",
+    "Source-linked coaching and readiness",
+    "Bengali frontline assistance",
+    "Confirmed manager handoff",
+    "English closing"
+  ],
+  "narrator_voice": "en-IN-Chirp3-HD-Charon",
+  "demo_user_voices": [
+    "hi-IN-Chirp3-HD-Puck",
+    "bn-IN-Chirp3-HD-Puck"
+  ],
+  "voice_type": "AI-generated stock voices, not cloned personal voices",
+  "backend_responses": "Actual Gemini Live responses",
+  "hindi_interruptions_observed": 2,
+  "bengali_interruptions_observed": 2,
+  "handoff_state_verified": "resolved",
+  "full_video_decode": "passed",
+  "spoken_word_spotchecks": [
+    "English introduction",
+    "Hindi practice claim",
+    "Bengali clarification request"
+  ],
+  "editing": "Extraction waits and long silent pauses trimmed. Backend responses were not replaced or scripted."
+}

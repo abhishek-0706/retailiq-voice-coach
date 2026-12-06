@@ -41,6 +41,9 @@ Defaults are configurable in `.env`: `FACTS_MODEL=gemini-3.5-flash-lite`, `FEEDB
 
 ## Demonstration
 
+The current video has an Indian-English introduction and closing, Hindi practice and Bengali assistance. [Production notes](docs/demo/VIDEO_V2_README.md).
+
+
 [Download the recording script (Word)](docs/submission/RetailIQ_EvolveX_Recording_Script.docx) | [Copy-ready script text](docs/submission/RetailIQ_EvolveX_Recording_Script.txt)
 
 

@@ -1,0 +1,99 @@
+1
+00:00:00,000 --> 00:00:04,708
+Hi, we are Team EvolveX: Abhishek Agarwal and Faizan Hussain Khan.
+
+2
+00:00:04,708 --> 00:00:11,983
+We built Retail IQ Voice Coach to help retail associates turn product flyers into confident customer conversations.
+
+3
+00:00:11,983 --> 00:00:23,111
+A flyer contains information, but it doesn’t give employees the opportunity to practise explaining a product, handling objections, or answering questions in a customer’s preferred language.
+
+4
+00:00:23,111 --> 00:00:30,814
+Our solution combines regional-language sales practice, source-linked coaching, and live frontline assistance—with human oversight when information needs clarification.
+
+5
+00:00:30,814 --> 00:00:33,810
+Let me show you how it works.
+
+6
+00:00:33,810 --> 00:00:37,211
+I’ll start by uploading a product flyer.
+
+7
+00:00:37,211 --> 00:00:41,098
+We’re using a fictional product for this demonstration.
+
+8
+00:00:41,098 --> 00:00:45,957
+Gemini extracts product facts with supporting quotes and page references.
+
+9
+00:00:45,957 --> 00:00:53,245
+A trainer reviews the information, makes any corrections, and approves it before employees use it.
+
+10
+00:00:53,245 --> 00:00:59,076
+This approved information supports both the practice coach and the frontline assistant.
+
+11
+00:00:59,076 --> 00:01:02,162
+First, let’s practise a customer conversation in Hindi.
+
+12
+00:01:02,162 --> 00:01:06,406
+I’ll deliberately make one incorrect product claim to demonstrate the feedback.
+
+13
+00:01:35,281 --> 00:01:40,952
+The coach checks my pitch against the approved product facts and provides source-linked feedback.
+
+14
+00:01:40,952 --> 00:01:46,623
+The flyer specifies twenty-four grams of protein per scoop, while I deliberately stated thirty.
+
+15
+00:01:46,623 --> 00:01:52,699
+The feedback highlights claims that need correction and suggests a focus for the next attempt.
+
+16
+00:01:52,699 --> 00:01:58,371
+Practice history is tracked against an associate ID, with readiness records available for export.
+
+17
+00:01:58,371 --> 00:02:01,662
+Now let’s switch to Bengali and use frontline assistance.
+
+18
+00:02:01,662 --> 00:02:06,781
+We’ll ask a product question, then request information that isn’t available in the flyer.
+
+19
+00:02:49,067 --> 00:02:53,670
+The conversation has created a clarification draft in our demo CRM adapter.
+
+20
+00:02:53,670 --> 00:02:58,272
+The associate confirms the handoff, and a manager records the reviewed response.
+
+21
+00:02:58,272 --> 00:03:00,957
+This keeps important decisions under human control.
+
+22
+00:03:00,957 --> 00:03:08,016
+We’ve also included readiness exports, transparent per-session cost assumptions, and controlled audio tests using recorded supermarket ambience.
+
+23
+00:03:08,016 --> 00:03:12,168
+Our next step is a field pilot with retail associates.
+
+24
+00:03:12,168 --> 00:03:20,057
+Retail IQ Voice Coach helps teams learn the product, practise in their language, and support customers with grounded information.
+
+25
+00:03:20,057 --> 00:03:20,887
+Thank you.

@@ -1,0 +1,50 @@
+[
+  {
+    "title": "1. English introduction",
+    "screen": "Show yourself or the RetailIQ title, then open the app.",
+    "narration": "Hi, I’m Abhishek Agarwal. Together with Faizan Hussain Khan, we are Team EvolveX.\n\nWe built Retail IQ Voice Coach to help retail associates turn product flyers into confident customer conversations.\n\nA flyer contains information, but it doesn’t give employees the opportunity to practise explaining a product, handling objections, or answering questions in a customer’s preferred language.\n\nOur solution combines regional-language sales practice, source-linked coaching, and live frontline assistance—with human oversight when information needs clarification.\n\nLet me show you how it works."
+  },
+  {
+    "title": "2. Upload and approve a flyer",
+    "screen": "Upload the fictional Matcha PDF. Click Extract facts from flyer, review a source citation and the editable facts, then Approve facts.",
+    "narration": "I’ll start by uploading a product flyer. We’re using a fictional product for this demonstration.\n\nGemini extracts product facts with supporting quotes and page references.\n\nA trainer reviews the information, makes any corrections, and approves it before employees use it.\n\nThis approved information supports both the practice coach and the frontline assistant."
+  },
+  {
+    "title": "3. Hindi user — sales practice",
+    "screen": "Select Sales practice, Hindi and Price-conscious. Start practice and let Gemini speak first.",
+    "narration": "First, let’s practise a customer conversation in Hindi. I’ll deliberately make one incorrect product claim to demonstrate the feedback.",
+    "prompts": [
+      "नमस्ते! आप रोज़ इस्तेमाल करने के लिए प्रोटीन देख रहे हैं, या वर्कआउट के बाद लेने के लिए? इस प्रोडक्ट में नो ऐडेड शुगर है और हर स्कूप में तीस ग्राम प्रोटीन मिलता है।",
+      "एक सेकंड—पहले मैं आपकी ज़रूरत समझना चाहूँगा। आपके लिए कीमत ज़्यादा महत्वपूर्ण है या फ्लेवर?"
+    ],
+    "note": "Interrupt Gemini once with the second line. Respond briefly to its next question, then click End."
+  },
+  {
+    "title": "4. English narration — coaching feedback",
+    "screen": "Show claim-level feedback, the incorrect 30 g claim, its source-page link, and the retry focus.",
+    "narration": "The coach checks my pitch against the approved product facts and provides source-linked feedback.\n\nThe flyer specifies twenty-four grams of protein per scoop, while I deliberately stated thirty.\n\nThe feedback highlights claims that need correction and suggests a focus for the next attempt.\n\nPractice history is tracked against an associate ID, with readiness records available for export.",
+    "note": "Confirm that the displayed feedback matches the narration before recording."
+  },
+  {
+    "title": "5. Bengali user — frontline assistance",
+    "screen": "Switch to Frontline assist and Bengali. Bengali is a beta option: rehearse this section first.",
+    "narration": "Now let’s switch to Bengali and use frontline assistance. We’ll ask a product question, then request information that isn’t available in the flyer.",
+    "prompts": [
+      "এই প্রোডাক্টের দাম কত? আর প্রতি স্কুপে কত গ্রাম প্রোটিন আছে?",
+      "এই প্রোডাক্ট কোন দেশে তৈরি হয়? ফ্লায়ারে তথ্যটা না থাকলে, স্টোর ম্যানেজারের জন্য একটি ক্ল্যারিফিকেশন রিকোয়েস্ট তৈরি করুন।",
+      "হ্যাঁ, রিকোয়েস্টটি তৈরি করুন। আমি স্ক্রিনে হ্যান্ডঅফ কনফার্ম করব।"
+    ],
+    "note": "Pause for Gemini between prompts. Use the final line when confirmation is requested."
+  },
+  {
+    "title": "6. Confirm the human handoff",
+    "screen": "Click Confirm manager handoff. Enter the manager response below, then resolve the ticket.",
+    "manager_response": "Country of origin is not stated in the approved flyer. Confirm with the product team before advising the customer.",
+    "narration": "The conversation has created a clarification draft in our demo CRM adapter.\n\nThe associate confirms the handoff, and a manager records the reviewed response. This keeps important decisions under human control."
+  },
+  {
+    "title": "7. English closing",
+    "screen": "Show readiness exports and the cost assumptions, then return to a closing title.",
+    "narration": "We’ve also included readiness exports, transparent per-session cost assumptions, and controlled audio tests using recorded supermarket ambience.\n\nOur next step is a field pilot with retail associates.\n\nRetail IQ Voice Coach helps teams learn the product, practise in their language, and support customers with grounded information.\n\nThank you."
+  }
+]
