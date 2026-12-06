@@ -13,7 +13,11 @@ Team leader: Abhishek Agarwal. Team member: Faizan Hussain Khan.
 
 ## Prototype brief
 
-RetailIQ Voice Coach helps retail associates learn new products and assist customers in regional languages. Upload a flyer, review source-linked facts and approve the brief. Practise with a Gemini Live customer or ask the frontline copilot for evidence-backed answers. Missing details trigger a persistent clarification draft; associate confirmation and manager resolution keep people in control. Coaching checks claims against the session's approved fact snapshot, tracks readiness and exports CSV/JSON/xAPI. The Google Cloud prototype uses Cloud Run, Cloud Storage, Gemini 4 Argon for extraction/coaching and Vertex-native Gemini 3.8 Live for voice, authenticated by its runtime service account. The Hindi/Bengali demo includes interruptions, real backend actions and measured PTT-release-to-scheduled-playback latency. Controlled store-noise replay and explicit cost assumptions are documented; real-store and external LMS/CRM validation remain next.
+RetailIQ Voice Coach helps retail associates learn new products and assist customers in their regional language. An associate uploads a product flyer, reviews source-linked facts and approves a brief, then practises with a Gemini Live AI customer or asks the frontline copilot for evidence-backed answers.
+
+Missing details create a persistent clarification draft; associate confirmation and manager resolution keep people in control. Coaching checks claims against the session's approved fact snapshot, tracks readiness and exports CSV, JSON or xAPI.
+
+The Google Cloud prototype uses Cloud Run, Cloud Storage, Gemini 4 Argon for extraction and coaching, and Vertex-native Gemini 3.8 Live for voice, authenticated by its runtime service account. Our Hindi and Bengali demo shows interruptions, real backend actions and measured push-to-talk release to scheduled audio playback latency. Store-noise tests and cost assumptions are documented; real-store and LMS/CRM validation come next.
 
 ## Validation and scope
 
