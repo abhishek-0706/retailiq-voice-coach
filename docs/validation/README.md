@@ -1,6 +1,6 @@
 # Validation evidence
 
-- Regression suite: 69 tests passed locally on Windows / Python 3.14.4. CI checks a clean checkout on Python 3.13.
+- Regression suite: 72 tests passed locally on Windows / Python 3.14.4. CI checks a clean checkout on Python 3.13.
 - Chrome: page load, source editing, fact approval, seven language choices, cost scenario and 390px mobile layout passed.
 - `live-flow-results.json`: actual Gemini Tamil customer audio/transcript, actual PDF extraction and model-based feedback on an explicitly synthetic transcript.
 - `controlled-noise-results.json`: actual Gemini calls with Windows-generated English speech and seeded synthetic noise. Clean, 20/10/0 dB SNR, one run each. This is NOT real-store testing.
@@ -26,3 +26,5 @@ Feedback optimization: `feedback-model-comparison.json` contains three paired sy
 Post-submission code quality: `code-quality-review.json` records seven resolved areas, 52 passing tests and delayed-response browser checks. `dependency-audit.json` reports 35 runtime packages with no known advisories at review time; `credential-scan-results.json` records the tracked-file pattern scan. The submitted deck and earlier timing results remain historical evidence.
 
 Extended AI evaluation: `feedback-evaluation-results.json` contains 30 live synthetic cases (10 per language: English, Hindi, Bengali). All passed the scoped reference/status checks; independent human review is pending. The CI replay gate checks corpus and generation-contract hashes, thresholds, unknown detection, critical misses and completeness. Request safeguards preserve public judge access. See `examples/evaluation/README.txt` and the latest README for current limits and measurement boundaries.
+
+Live browser test on 7 December IST: `live-app-e2e-results.json` records actual upload, extraction, verification of 27 source quotes, approval, synthetic Hindi microphone input, real Vertex voice, Flash feedback, exports and readiness. Model feedback generation was 4.406 s; extraction 42.672 s. No page errors or HTTP 5xx responses were observed. Temporary test objects were removed. The display-only duplicate-flavour defect found during the test has three new regression cases.

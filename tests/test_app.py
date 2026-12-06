@@ -52,6 +52,18 @@ def test_home_and_languages(client):
     assert {"en","hi","ta"} <= client.get("/api/languages").json().keys()
 
 
+@pytest.mark.parametrize("name,expected", [
+    ("PureFuel Whey Protein", "PureFuel Whey Protein - Matcha"),
+    ("PureFuel Whey Protein - Matcha", "PureFuel Whey Protein - Matcha"),
+    ("PureFuel MATCHA Protein", "PureFuel MATCHA Protein"),
+])
+def test_product_label_does_not_repeat_extracted_flavour(client,pack,name,expected):
+    pack["product_name"]=name
+    facts_store.save_pack("PureFuel_Whey_Matcha",pack)
+    product=next(p for p in client.get("/api/products").json() if p["id"]=="PureFuel_Whey_Matcha")
+    assert product["name"]==expected
+
+
 def test_upload_uses_generated_id(client):
     data=(config.SAMPLE_FLYER_DIR/"PureFuel_Whey_Matcha.pdf").read_bytes()
     r=client.post("/api/flyers",files={"file":("../../outside.pdf",data,"application/pdf")})

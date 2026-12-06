@@ -19,7 +19,7 @@
   "budget_alert_monthly_amount": 5000,
   "budget_excludes_credits": true,
   "feedback_thinking_level": "LOW",
-  "serving_revision": "retailiq-voice-coach-00017-yeq",
+  "serving_revision": "retailiq-voice-coach-00019-cos",
   "public_demo_guardrails": {
     "same_origin_writes": true,
     "paid_requests_per_client_per_hour": 20,

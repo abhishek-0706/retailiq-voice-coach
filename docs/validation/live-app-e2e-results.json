@@ -1,0 +1,71 @@
+{
+  "started_at_utc": "2026-12-06T18:34:37.432993+00:00",
+  "url": "https://retailiq-voice-coach-zcnfunoaha-el.a.run.app",
+  "checks": [
+    "Public page, five tabs, seven languages and initial product facts",
+    "Manager queue and cost/readiness views load",
+    "390px mobile layout without horizontal overflow",
+    "Real flyer upload and Gemini extraction produce an unapproved source-linked draft",
+    "Source-quote review and approval unlock voice practice",
+    "Actual Hindi microphone fixture -> Vertex voice -> saved session -> grounded Flash coaching",
+    "Readiness/xAPI exports and cached feedback work",
+    "New test session appears in readiness history",
+    "Submitted demo video metadata loads"
+  ],
+  "synthetic_microphone": true,
+  "mutations": "Only a newly uploaded fictional flyer and new labelled test session. Existing products, approvals and tickets are not changed.",
+  "health": {
+    "ok": true,
+    "gemini_key_set": false,
+    "model_configured": true,
+    "model_backend": "vertex",
+    "model_project": "evolvex-retailiq-20261206",
+    "models": {
+      "live": "gemini-3.8-live",
+      "facts": "gemini-4-argon",
+      "feedback": "gemini-3.8-flash"
+    }
+  },
+  "test_product_id": "upload_efa6139e0a4e47c4",
+  "extraction_seconds": 42.672,
+  "fact_count": 27,
+  "source_quote_mismatches": [],
+  "test_session_id": "s9ad1b410f6424f84bc641c1d0d5aabd3",
+  "feedback_usage": {
+    "model": "gemini-3.8-flash",
+    "backend": "vertex",
+    "thinking_level": "LOW",
+    "generation_seconds": 4.406,
+    "prompt_tokens": 1786,
+    "output_tokens": 323,
+    "thought_tokens": 0
+  },
+  "claim_counts": {
+    "supported": 1,
+    "unsupported": 1,
+    "not_in_flyer": 0
+  },
+  "browser_latency_samples": [
+    {
+      "milliseconds": 1156,
+      "measurement": "ptt_release_to_scheduled_playback",
+      "reported_by": "browser"
+    }
+  ],
+  "audio_bytes": 591364,
+  "demo_seconds": 250.366729,
+  "passed": true,
+  "browser_errors": [],
+  "http_5xx": [],
+  "cleanup_complete": true,
+  "cleanup_scope": "Only the verified synthetic session, fact pack and uploaded PDF were removed.",
+  "display_issue": {
+    "issue": "Uploaded product titles repeated the flavour when extraction already included it in product_name.",
+    "fix": "Only append the flavour when it is absent from the product name, ignoring case.",
+    "regression_tests": 3,
+    "preview_labels_verified": 5,
+    "preview_revision": "retailiq-voice-coach-00019-cos",
+    "public_labels_verified": 5,
+    "serving_revision": "retailiq-voice-coach-00019-cos"
+  }
+}

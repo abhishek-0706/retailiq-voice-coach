@@ -71,7 +71,8 @@ def products():
         pack = rec["pack"] if rec else {}
         name = pack.get("product_name", p.stem.replace("_", " "))
         flavour = pack.get("flavour", "")
-        out.append({"id": p.stem, "name": name + (" - " + flavour if flavour else ""),
+        label = name if not flavour or flavour.casefold() in name.casefold() else name + " - " + flavour
+        out.append({"id": p.stem, "name": label,
                     "file": p.name, "ingested": bool(rec), "approved": bool(rec and rec.get("approved"))})
     return out
 
