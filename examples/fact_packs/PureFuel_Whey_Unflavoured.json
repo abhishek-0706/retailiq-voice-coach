@@ -1,6 +1,6 @@
 {
   "product_id": "PureFuel_Whey_Unflavoured",
-  "provenance": "Fictional sample flyer; extracted draft for trainer review, not evaluation results.",
+  "provenance": "Gemini extraction from the bundled fictional PDF; draft for trainer review, not evaluation ground truth.",
   "pack": {
     "product_name": "PureFuel Whey Protein",
     "flavour": "Unflavoured",
@@ -8,124 +8,188 @@
       {
         "id": "F1",
         "category": "feature",
-        "statement": "The product is a whey protein concentrate blend with added digestive enzymes.",
+        "statement": "Whey protein concentrate blend with added digestive enzymes",
         "source_page": 1,
         "source_quote": "Whey protein concentrate blend with added digestive enzymes"
       },
       {
         "id": "F2",
         "category": "feature",
-        "statement": "The protein mixes in 10 seconds with a shaker without clumps.",
+        "statement": "Mixes in 10 seconds with a shaker, no clumps",
         "source_page": 1,
         "source_quote": "Mixes in 10 seconds with a shaker, no clumps"
       },
       {
         "id": "F3",
         "category": "feature",
-        "statement": "The product is manufactured in an FSSAI-licensed facility.",
+        "statement": "Made in an FSSAI-licensed facility",
         "source_page": 1,
         "source_quote": "Made in an FSSAI-licensed facility"
       },
       {
         "id": "F4",
         "category": "nutrition",
-        "statement": "The product contains no added sugar.",
+        "statement": "No added sugar",
         "source_page": 1,
         "source_quote": "No added sugar"
       },
       {
         "id": "F5",
-        "category": "benefit",
-        "statement": "It has no added flavour, sweetener or colour, allowing it to blend into oats, curd or smoothies.",
+        "category": "feature",
+        "statement": "No added flavour, sweetener or colour, so it blends into oats, curd or smoothies",
         "source_page": 1,
         "source_quote": "No added flavour, sweetener or colour, so it blends into oats, curd or smoothies"
       },
       {
         "id": "F6",
-        "category": "benefit",
-        "statement": "It has the highest protein per scoop in the PureFuel range.",
+        "category": "feature",
+        "statement": "Highest protein per scoop in the PureFuel range",
         "source_page": 1,
         "source_quote": "Highest protein per scoop in the PureFuel range"
       },
       {
         "id": "F7",
-        "category": "benefit",
-        "statement": "It is suited for customers who dislike sweet or artificial taste.",
+        "category": "feature",
+        "statement": "Suited for customers who dislike sweet or artificial taste",
         "source_page": 1,
         "source_quote": "Suited for customers who dislike sweet or artificial taste"
       },
       {
         "id": "F8",
         "category": "price",
-        "statement": "The MRP is Rs 2,999 (inclusive of taxes) for a 1 kg pack containing 32 servings.",
+        "statement": "MRP is Rs 2,999 inclusive of taxes for a 1 kg pack containing 32 servings",
         "source_page": 1,
         "source_quote": "MRP: Rs 2,999 (inclusive of taxes) for 1 kg pack (32 servings)."
       },
       {
         "id": "F9",
         "category": "offer",
-        "statement": "Launch offer price is Rs 2,499 for the first 30 days after launch, valid on the 1 kg pack only.",
+        "statement": "Launch offer is Rs 2,499 for the first 30 days after launch, valid on the 1 kg pack only",
         "source_page": 1,
         "source_quote": "Launch offer: Rs 2,499 for the first 30 days after launch. Valid on 1 kg pack only."
       },
       {
         "id": "F10",
         "category": "nutrition",
-        "statement": "Each serving of 31 g (1 scoop) provides 25 g protein, 113 kcal energy, 1.9 g carbohydrates (0.4 g sugars), and 1.4 g total fat.",
+        "statement": "Serving size is 31 g or 1 scoop, providing 32 servings per pack",
         "source_page": 2,
-        "source_quote": "Serving size 31 g (1 scoop)\nProtein 25 g\nEnergy 113 kcal\nCarbohydrates 1.9 g\nof which sugars 0.4 g\nTotal fat 1.4 g"
+        "source_quote": "Serving size 31 g (1 scoop) Servings per pack 32"
       },
       {
         "id": "F11",
+        "category": "nutrition",
+        "statement": "Protein content is 25 g per serving",
+        "source_page": 2,
+        "source_quote": "Protein 25 g"
+      },
+      {
+        "id": "F12",
+        "category": "nutrition",
+        "statement": "Energy content is 113 kcal per serving",
+        "source_page": 2,
+        "source_quote": "Energy 113 kcal"
+      },
+      {
+        "id": "F13",
+        "category": "nutrition",
+        "statement": "Carbohydrates content is 1.9 g per serving with 0.4 g of sugars",
+        "source_page": 2,
+        "source_quote": "Carbohydrates 1.9 g of which sugars 0.4 g"
+      },
+      {
+        "id": "F14",
+        "category": "nutrition",
+        "statement": "Total fat content is 1.4 g per serving",
+        "source_page": 2,
+        "source_quote": "Total fat 1.4 g"
+      },
+      {
+        "id": "F15",
         "category": "ingredient",
-        "statement": "The ingredients are whey protein concentrate, digestive enzyme blend, and sunflower lecithin.",
+        "statement": "Ingredients include whey protein concentrate, digestive enzyme blend, and sunflower lecithin",
         "source_page": 2,
         "source_quote": "Whey protein concentrate, digestive enzyme blend, sunflower lecithin."
       },
       {
-        "id": "F12",
+        "id": "F16",
         "category": "ingredient",
-        "statement": "Each serving contains a digestive enzyme blend of Protease 20 mg, Amylase 10 mg, Lipase 5 mg, and Lactase 15 mg.",
+        "statement": "Digestive enzyme blend per serving contains Protease 20 mg, Amylase 10 mg, Lipase 5 mg, and Lactase 15 mg",
         "source_page": 2,
         "source_quote": "Protease: 20 mg | Amylase: 10 mg | Lipase: 5 mg | Lactase: 15 mg"
       },
       {
-        "id": "F13",
+        "id": "F17",
         "category": "other",
-        "statement": "The product contains milk (whey protein) and about 1.2 g of lactose per serving, making it unsuitable for individuals with a milk allergy.",
+        "statement": "Contains milk and about 1.2 g of lactose per serving; not suitable for people with a milk allergy, and people with lactose intolerance should check with a doctor",
         "source_page": 2,
-        "source_quote": "Contains milk (whey protein). Contains lactose: about 1.2 g per serving. Not suitable for people with a milk allergy."
+        "source_quote": "Contains milk (whey protein). Contains lactose: about 1.2 g per serving. Not suitable for people with a milk allergy. People with lactose intolerance should check with a doctor."
       },
       {
-        "id": "F14",
+        "id": "F18",
         "category": "usage",
-        "statement": "Usage instructions state to mix 1 scoop (31 g) in 250 ml of cold water or milk, or stir into food, once daily.",
+        "statement": "Mix 1 scoop or 31 g in 250 ml of cold water or milk, or stir into food, taking once daily",
         "source_page": 2,
         "source_quote": "Mix 1 scoop (31 g) in 250 ml of cold water or milk, or stir into food. Take once daily."
       },
       {
-        "id": "F15",
+        "id": "F19",
         "category": "storage",
-        "statement": "The product has a shelf life of 18 months unopened, must be used within 60 days of opening, and stored in a cool, dry place.",
+        "statement": "Shelf life is 18 months from the date of manufacture when stored unopened",
         "source_page": 2,
-        "source_quote": "Shelf life: 18 months from the date of manufacture when stored unopened.\nOnce opened, use within 60 days and keep the lid tightly closed.\nStore in a cool, dry place."
+        "source_quote": "Shelf life: 18 months from the date of manufacture when stored unopened."
       },
       {
-        "id": "F16",
-        "category": "other",
-        "statement": "Unopened packs can be returned within 7 days with the original bill, while opened packs cannot be returned unless damaged or defective on receipt.",
+        "id": "F20",
+        "category": "storage",
+        "statement": "Manufacturing date and Best Before date are printed on the base of the pack",
         "source_page": 2,
-        "source_quote": "Unopened, sealed packs can be returned or exchanged within 7 days of purchase with the original bill.\nOpened packs cannot be returned, except if the product is damaged or defective on receipt."
+        "source_quote": "Manufacturing date and Best Before date are printed on the base of the pack."
+      },
+      {
+        "id": "F21",
+        "category": "storage",
+        "statement": "Once opened, use within 60 days and keep the lid tightly closed",
+        "source_page": 2,
+        "source_quote": "Once opened, use within 60 days and keep the lid tightly closed."
+      },
+      {
+        "id": "F22",
+        "category": "storage",
+        "statement": "Store in a cool, dry place",
+        "source_page": 2,
+        "source_quote": "Store in a cool, dry place."
+      },
+      {
+        "id": "F23",
+        "category": "other",
+        "statement": "Unopened, sealed packs can be returned or exchanged within 7 days of purchase with the original bill",
+        "source_page": 2,
+        "source_quote": "Unopened, sealed packs can be returned or exchanged within 7 days of purchase with the original bill."
+      },
+      {
+        "id": "F24",
+        "category": "other",
+        "statement": "Opened packs cannot be returned, except if the product is damaged or defective on receipt",
+        "source_page": 2,
+        "source_quote": "Opened packs cannot be returned, except if the product is damaged or defective on receipt."
+      },
+      {
+        "id": "F25",
+        "category": "other",
+        "statement": "For an eligible return, the refund goes to the original payment method within 7 working days",
+        "source_page": 2,
+        "source_quote": "Money-back guarantee: for an eligible return, the refund goes to the original payment method within 7 working days."
       }
     ],
     "missing_info": [
-      "Amino acid profile / BCAA content per serving",
-      "Country of origin / source of raw whey protein",
-      "Whether a plastic measuring scoop is provided inside the tub"
+      "Amino acid profile / BCAA content",
+      "Source country of the whey protein ingredients",
+      "Specific contact customer service details or support email/phone number",
+      "Whether it is vegetarian or vegan certified"
     ],
     "likely_objections": [
-      "Since the product contains 1.2 g of lactose per serving, customers with lactose intolerance may be hesitant even with added lactase enzyme.",
-      "Customers cannot return an opened pack if they dislike the unflavoured taste or texture, because opened packs are non-returnable unless damaged or defective."
+      "Since I am lactose intolerant, will this product cause digestive issues despite containing lactase?",
+      "Can I return the 1 kg tub if I open it and realize I do not like the taste or quality?"
     ]
   }
 }

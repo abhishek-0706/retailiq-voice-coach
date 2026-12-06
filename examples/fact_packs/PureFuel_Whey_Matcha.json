@@ -1,6 +1,6 @@
 {
   "product_id": "PureFuel_Whey_Matcha",
-  "provenance": "Fictional sample flyer; extracted draft for trainer review, not evaluation results.",
+  "provenance": "Gemini extraction from the bundled fictional PDF; draft for trainer review, not evaluation ground truth.",
   "pack": {
     "product_name": "PureFuel Whey Protein",
     "flavour": "Matcha",
@@ -8,118 +8,216 @@
       {
         "id": "F1",
         "category": "feature",
-        "statement": "Made with a whey protein concentrate blend containing added digestive enzymes.",
+        "statement": "Whey protein concentrate blend with added digestive enzymes",
         "source_page": 1,
         "source_quote": "Whey protein concentrate blend with added digestive enzymes"
       },
       {
         "id": "F2",
         "category": "feature",
-        "statement": "Mixes in 10 seconds using a shaker without leaving clumps.",
+        "statement": "Mixes in 10 seconds with a shaker, no clumps",
         "source_page": 1,
         "source_quote": "Mixes in 10 seconds with a shaker, no clumps"
       },
       {
         "id": "F3",
         "category": "feature",
-        "statement": "Manufactured in an FSSAI-licensed facility.",
+        "statement": "Made in an FSSAI-licensed facility",
         "source_page": 1,
         "source_quote": "Made in an FSSAI-licensed facility"
       },
       {
         "id": "F4",
-        "category": "ingredient",
-        "statement": "Contains no added sugar.",
+        "category": "feature",
+        "statement": "No added sugar",
         "source_page": 1,
         "source_quote": "No added sugar"
       },
       {
         "id": "F5",
         "category": "feature",
-        "statement": "Flavoured with ceremonial-grade matcha providing a mild green-tea taste.",
+        "statement": "Ceremonial-grade matcha flavour with a mild green-tea taste",
         "source_page": 1,
         "source_quote": "Ceremonial-grade matcha flavour with a mild green-tea taste"
       },
       {
         "id": "F6",
-        "category": "nutrition",
-        "statement": "Contains approximately 30 mg of naturally occurring caffeine per scoop from matcha.",
+        "category": "feature",
+        "statement": "Contains naturally occurring caffeine from matcha about 30 mg per scoop",
         "source_page": 1,
         "source_quote": "Contains naturally occurring caffeine from matcha (about 30 mg per scoop)"
       },
       {
         "id": "F7",
+        "category": "feature",
+        "statement": "Suited for customers wanting a lighter, less sweet flavour",
+        "source_page": 1,
+        "source_quote": "Suited for customers wanting a lighter, less sweet flavour"
+      },
+      {
+        "id": "F8",
         "category": "price",
-        "statement": "The Maximum Retail Price (MRP) is Rs 3,299 inclusive of taxes for a 1 kg pack containing 31 servings.",
+        "statement": "MRP is Rs 3,299 inclusive of taxes for 1 kg pack containing 31 servings",
         "source_page": 1,
         "source_quote": "MRP: Rs 3,299 (inclusive of taxes) for 1 kg pack (31 servings)."
       },
       {
-        "id": "F8",
+        "id": "F9",
         "category": "offer",
-        "statement": "Available at a launch offer price of Rs 2,799 for the first 30 days after launch on 1 kg packs only.",
+        "statement": "Launch offer is Rs 2,799 for the first 30 days after launch, valid on 1 kg pack only",
         "source_page": 1,
         "source_quote": "Launch offer: Rs 2,799 for the first 30 days after launch. Valid on 1 kg pack only."
       },
       {
-        "id": "F9",
-        "category": "nutrition",
-        "statement": "Each 32 g serving provides 24 g of protein, 118 kcal energy, 3.1 g carbohydrates (0.8 g sugars), and 1.6 g total fat.",
-        "source_page": 2,
-        "source_quote": "Serving size 32 g (1 scoop)... Protein 24 g"
-      },
-      {
         "id": "F10",
-        "category": "ingredient",
-        "statement": "Ingredients list includes whey protein concentrate, matcha powder, natural flavour, digestive enzyme blend, sunflower lecithin, and stevia.",
+        "category": "nutrition",
+        "statement": "Serving size is 32 g or 1 scoop",
         "source_page": 2,
-        "source_quote": "Ingredients Whey protein concentrate, matcha powder, natural flavour, digestive enzyme blend, sunflower lecithin, stevia."
+        "source_quote": "Serving size 32 g (1 scoop)"
       },
       {
         "id": "F11",
         "category": "nutrition",
-        "statement": "Includes a digestive enzyme blend per serving containing Protease (20 mg), Amylase (10 mg), Lipase (5 mg), and Lactase (15 mg).",
+        "statement": "Servings per pack is 31",
+        "source_page": 2,
+        "source_quote": "Servings per pack 31"
+      },
+      {
+        "id": "F12",
+        "category": "nutrition",
+        "statement": "Protein per serving is 24 g",
+        "source_page": 2,
+        "source_quote": "Protein 24 g"
+      },
+      {
+        "id": "F13",
+        "category": "nutrition",
+        "statement": "Energy per serving is 118 kcal",
+        "source_page": 2,
+        "source_quote": "Energy 118 kcal"
+      },
+      {
+        "id": "F14",
+        "category": "nutrition",
+        "statement": "Carbohydrates per serving is 3.1 g",
+        "source_page": 2,
+        "source_quote": "Carbohydrates 3.1 g"
+      },
+      {
+        "id": "F15",
+        "category": "nutrition",
+        "statement": "Sugars per serving is 0.8 g",
+        "source_page": 2,
+        "source_quote": "of which sugars 0.8 g"
+      },
+      {
+        "id": "F16",
+        "category": "nutrition",
+        "statement": "Total fat per serving is 1.6 g",
+        "source_page": 2,
+        "source_quote": "Total fat 1.6 g"
+      },
+      {
+        "id": "F17",
+        "category": "ingredient",
+        "statement": "Ingredients include whey protein concentrate, matcha powder, natural flavour, digestive enzyme blend, sunflower lecithin, and stevia",
+        "source_page": 2,
+        "source_quote": "Whey protein concentrate, matcha powder, natural flavour, digestive enzyme blend, sunflower lecithin, stevia."
+      },
+      {
+        "id": "F18",
+        "category": "ingredient",
+        "statement": "Digestive enzyme blend per serving includes Protease 20 mg, Amylase 10 mg, Lipase 5 mg, and Lactase 15 mg",
         "source_page": 2,
         "source_quote": "Protease: 20 mg | Amylase: 10 mg | Lipase: 5 mg | Lactase: 15 mg"
       },
       {
-        "id": "F12",
+        "id": "F19",
         "category": "other",
-        "statement": "Contains milk allergen and about 1.4 g of lactose per serving, making it unsuitable for individuals with milk allergy.",
+        "statement": "Contains milk and about 1.4 g of lactose per serving",
         "source_page": 2,
-        "source_quote": "Contains milk (whey protein). Contains lactose: about 1.4 g per serving. Not suitable for people with a milk allergy."
+        "source_quote": "Contains milk (whey protein). Contains lactose: about 1.4 g per serving."
       },
       {
-        "id": "F13",
+        "id": "F20",
+        "category": "other",
+        "statement": "Not suitable for people with a milk allergy, and people with lactose intolerance should check with a doctor",
+        "source_page": 2,
+        "source_quote": "Not suitable for people with a milk allergy. People with lactose intolerance should check with a doctor."
+      },
+      {
+        "id": "F21",
         "category": "usage",
-        "statement": "Directions for use: mix 1 scoop (32 g) in 250 ml of cold water or milk once daily.",
+        "statement": "Mix 1 scoop of 32 g in 250 ml of cold water or milk and take once daily",
         "source_page": 2,
         "source_quote": "Mix 1 scoop (32 g) in 250 ml of cold water or milk. Take once daily."
       },
       {
-        "id": "F14",
+        "id": "F22",
         "category": "storage",
-        "statement": "Unopened shelf life is 18 months from manufacturing; once opened, product should be used within 60 days.",
+        "statement": "Shelf life is 18 months from the date of manufacture when stored unopened",
         "source_page": 2,
         "source_quote": "Shelf life: 18 months from the date of manufacture when stored unopened."
       },
       {
-        "id": "F15",
+        "id": "F23",
         "category": "other",
-        "statement": "Unopened packs can be returned or exchanged within 7 days of purchase with the original bill.",
+        "statement": "Manufacturing date and Best Before date are printed on the base of the pack",
+        "source_page": 2,
+        "source_quote": "Manufacturing date and Best Before date are printed on the base of the pack."
+      },
+      {
+        "id": "F24",
+        "category": "storage",
+        "statement": "Once opened, use within 60 days and keep the lid tightly closed",
+        "source_page": 2,
+        "source_quote": "Once opened, use within 60 days and keep the lid tightly closed."
+      },
+      {
+        "id": "F25",
+        "category": "storage",
+        "statement": "Store in a cool, dry place",
+        "source_page": 2,
+        "source_quote": "Store in a cool, dry place."
+      },
+      {
+        "id": "F26",
+        "category": "offer",
+        "statement": "Unopened, sealed packs can be returned or exchanged within 7 days of purchase with the original bill",
         "source_page": 2,
         "source_quote": "Unopened, sealed packs can be returned or exchanged within 7 days of purchase with the original bill."
+      },
+      {
+        "id": "F27",
+        "category": "offer",
+        "statement": "Opened packs cannot be returned, except if the product is damaged or defective on receipt",
+        "source_page": 2,
+        "source_quote": "Opened packs cannot be returned, except if the product is damaged or defective on receipt."
+      },
+      {
+        "id": "F28",
+        "category": "offer",
+        "statement": "Money-back guarantee for an eligible return provides a refund to the original payment method within 7 working days",
+        "source_page": 2,
+        "source_quote": "Money-back guarantee: for an eligible return, the refund goes to the original payment method within 7 working days."
+      },
+      {
+        "id": "F29",
+        "category": "other",
+        "statement": "Dietary supplement, not a substitute for a varied diet, and not intended for children under 18",
+        "source_page": 2,
+        "source_quote": "Dietary supplement. Not a substitute for a varied diet. Not intended for children under 18."
       }
     ],
     "missing_info": [
-      "Availability of other pack sizes besides 1 kg",
-      "Detailed amino acid / BCAA profile breakdown per serving",
-      "Safety guidelines for pregnant or lactating women",
-      "Detailed manufacturing location or facility address details"
+      "Exact amino acid profile per serving",
+      "Specific sourcing location of the matcha powder",
+      "Detailed nutritional breakdown of vitamins and minerals",
+      "Specific courier charges for returns or exchanges"
     ],
     "likely_objections": [
-      "It contains 30 mg of caffeine per serving, which might make it unsuitable for evening consumption or caffeine-sensitive users.",
-      "It contains lactose (about 1.4 g per serving) and milk proteins, making it inappropriate for people with severe lactose intolerance or milk allergies."
+      "Since I am lactose intolerant, will this product trigger my symptoms? (Answer: It contains about 1.4 g of lactose per serving and is not suitable for milk allergies; people with lactose intolerance should check with a doctor.)",
+      "Can I return this protein powder if I open it and do not like the taste? (Answer: No, opened packs cannot be returned unless the product is damaged or defective on receipt.)"
     ]
   }
 }

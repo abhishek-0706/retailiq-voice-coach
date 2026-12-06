@@ -199,3 +199,19 @@ def test_voice_handoff_requires_ui_confirmation_and_manager_response(client,pack
 def test_practice_mode_cannot_create_customer_ticket(client,pack):
     result=actions.execute_tool("raise_clarification_ticket",{"question":"q","reason":"r"},{"mode":"practice"})
     assert "error" in result and client.get("/api/tickets").json()==[]
+
+
+def test_policy_retrieval_keeps_full_approved_pack(client,pack):
+    context={"pack":pack,"product_id":"PureFuel_Whey_Matcha","revision":"abc","learner_id":"a","language":"en","mode":"assist"}
+    result=actions.execute_tool("retrieve_product_evidence",{"query":"return policy"},context)
+    assert {f["id"] for f in result["facts"]}=={f["id"] for f in pack["facts"]}
+    assert any("return" in f["statement"].lower() for f in result["facts"])
+
+
+def test_provider_schema_is_compact_but_local_validation_is_strict(client,pack):
+    from backend.ingest import FactPack
+    from backend.schema import api_schema
+    encoded=json.dumps(api_schema(FactPack))
+    assert '"maxLength"' not in encoded and '"maxItems"' not in encoded
+    pack["facts"][0]["source_page"]=0
+    with pytest.raises(ValueError):FactPack.model_validate(pack)

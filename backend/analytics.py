@@ -17,11 +17,6 @@ def _sessions() -> list[dict]:
     return out
 
 
-def _cost(usage: dict, kind: str) -> float:
-    r_in, r_out = config.RATES.get(kind, (0.0, 0.0))
-    return (usage.get("prompt_tokens", 0) * r_in + usage.get("output_tokens", 0) * r_out) / 1_000_000
-
-
 def cost_report() -> dict:
     rows = []
     for s in _sessions():

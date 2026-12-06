@@ -1,0 +1,29 @@
+CHALLENGE
+Customer & Frontline Voice Agents
+
+PROTOTYPE BRIEF
+RetailIQ Voice Coach helps retail associates prepare for launches and answer live customer questions in regional languages. Upload an approved flyer, review source-linked facts, then practise with a native-voice Gemini customer or switch to frontline-assist mode. The copilot retrieves flyer evidence and, for missing product details, creates a clarification draft through a backend tool. Associate confirmation and a manager response keep people in control. Post-practice feedback checks claims against the original approved fact pack and records learner-specific readiness, with CSV/JSON/xAPI exports. The prototype includes Hinglish/Tanglish instructions, interruption handling, visible diagnostic latency, controlled-noise replay tests and explicit per-session cost assumptions. Fictional sample flyers and a labelled synthetic-microphone demo make it reproducible. Real-store validation and external LMS/CRM delivery are the next pilot steps.
+
+GITHUB PUBLIC REPOSITORY LINK
+https://github.com/abhishek-0706/retailiq-voice-coach
+
+DEMO VIDEO LINK
+https://github.com/abhishek-0706/retailiq-voice-coach/blob/main/docs/demo/RetailIQ_EvolveX_Demo.mp4
+
+WORKING PROTOTYPE LINK
+PENDING - add the actual public URL
+
+PUBLIC BUILD JOURNEY POST LINK
+PENDING - add the actual public URL
+
+PROTOTYPE DECK
+EvolveX_RetailIQ_Prototype_Deck.pdf
+
+TEAM
+EvolveX
+
+LEADER
+Abhishek Agarwal
+
+MEMBER
+Faizan Hussain Khan

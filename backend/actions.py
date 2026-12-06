@@ -9,7 +9,7 @@ TICKETS_DIR.mkdir(parents=True,exist_ok=True)
 
 TOOL_DECLARATIONS=[
     {"name":"retrieve_product_evidence","description":"Retrieve approved product facts with exact flyer quotes and pages. Use before answering factual product questions.",
-     "parameters":{"type":"OBJECT","properties":{"query":{"type":"STRING"}},"required":["query"]}},
+     "parameters":{"type":"OBJECT","properties":{"query":{"type":"STRING","description":"Short English keywords matching the flyer, for example return, protein, price or warranty"}},"required":["query"]}},
     {"name":"raise_clarification_ticket","description":"After the associate explicitly confirms, create a persistent product-clarification ticket for a human manager. Never claim a ticket exists until this tool returns success.",
      "parameters":{"type":"OBJECT","properties":{"question":{"type":"STRING"},"reason":{"type":"STRING"}},"required":["question","reason"]}}
 ]
@@ -19,10 +19,11 @@ def execute_tool(name,args,context):
     if name=="retrieve_product_evidence":
         query=str(args.get("query",""))[:500].casefold()
         facts=context["pack"]["facts"]
-        terms=query.split()
-        ranked=sorted(facts,key=lambda f:sum(w in (f["statement"]+" "+f["source_quote"]).casefold() for w in terms),reverse=True)
+        stop={"the","is","a","an","what","how","of","for","this","product","policy","does","it","have","can","you","tell","me","about"}
+        terms=[word.strip("?.,") for word in query.split() if word not in stop]
+        ranked=sorted(facts,key=lambda f:sum(w in (f.get("category","")+" "+f["statement"]+" "+f["source_quote"]).casefold() for w in terms),reverse=True)
         return {"product_id":context["product_id"],"source_revision":context["revision"],
-                "facts":ranked[:5],"not_stated":context["pack"].get("missing_info",[])}
+                "facts":ranked[:80],"not_stated":context["pack"].get("missing_info",[])}
     if name=="raise_clarification_ticket":
         if context.get("mode")!="assist":
             return {"error":"Ticket creation is available in frontline-assist mode only"}

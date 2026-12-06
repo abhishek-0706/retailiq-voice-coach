@@ -7,6 +7,7 @@ COPY backend ./backend
 COPY frontend ./frontend
 COPY flyers ./flyers
 COPY examples ./examples
+COPY docs/demo ./docs/demo
 RUN mkdir -p /app/data && useradd -m retailiq && chown -R retailiq:retailiq /app
 USER retailiq
 CMD ["sh", "-c", "uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-8080}"]

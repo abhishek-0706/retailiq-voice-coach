@@ -23,11 +23,4 @@ FLYER_DIR.mkdir(parents=True, exist_ok=True)
 SAMPLE_FLYER_DIR = ROOT / "flyers"
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024
 
-# USD per 1M tokens (input, output). Deliberately 0 until you copy the current numbers from
-# Google's pricing page; set env RATE_LIVE_IN/OUT and RATE_FEEDBACK_IN/OUT.
-RATES = {
-    "live": (float(os.environ.get("RATE_LIVE_IN", "0")), float(os.environ.get("RATE_LIVE_OUT", "0"))),
-    "feedback": (float(os.environ.get("RATE_FEEDBACK_IN", "0")), float(os.environ.get("RATE_FEEDBACK_OUT", "0"))),
-}
-
 MAX_SESSION_SECONDS = max(10, min(300, int(os.environ.get("MAX_SESSION_SECONDS", "90"))))

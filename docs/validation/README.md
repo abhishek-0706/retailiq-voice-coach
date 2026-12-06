@@ -1,6 +1,6 @@
 # Validation evidence
 
-- Regression suite: 27 tests passed locally on Windows / Python 3.14.4. CI checks a clean checkout on Python 3.13.
+- Regression suite: 29 tests passed locally on Windows / Python 3.14.4. CI checks a clean checkout on Python 3.13.
 - Chrome: page load, source editing, fact approval, seven language choices, cost scenario and 390px mobile layout passed.
 - `live-flow-results.json`: actual Gemini Tamil customer audio/transcript, actual PDF extraction and model-based feedback on an explicitly synthetic transcript.
 - `controlled-noise-results.json`: actual Gemini calls with Windows-generated English speech and seeded synthetic noise. Clean, 20/10/0 dB SNR, one run each. This is NOT real-store testing.
@@ -10,3 +10,5 @@ The raw word error metric counts written-form differences (24 vs twenty four, 1 
 Timing for controlled replay is client activity-end to first returned audio with manual VAD, not a percentile, service guarantee or complete microphone-to-speaker latency. The in-app metric uses a different, explicitly labelled transcript-to-audio proxy.
 
 Real-store sessions and fluent-reviewer field validation remain to be collected. No completed customer deployment, revenue uplift or time-saving result is claimed.
+
+The recorded walkthrough uses synthetic Hinglish microphone fixtures and actual live Gemini responses. The practice run flagged the intentional 99g-per-scoop and 12-month-after-opening mistakes. The assist run created and resolved a country-of-origin clarification via the manager queue.

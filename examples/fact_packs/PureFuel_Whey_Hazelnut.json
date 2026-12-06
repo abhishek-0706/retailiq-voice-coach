@@ -1,6 +1,6 @@
 {
   "product_id": "PureFuel_Whey_Hazelnut",
-  "provenance": "Fictional sample flyer; extracted draft for trainer review, not evaluation results.",
+  "provenance": "Gemini extraction from the bundled fictional PDF; draft for trainer review, not evaluation ground truth.",
   "pack": {
     "product_name": "PureFuel Whey Protein",
     "flavour": "Hazelnut",
@@ -8,103 +8,209 @@
       {
         "id": "F1",
         "category": "feature",
-        "statement": "Contains a whey protein concentrate blend with added digestive enzymes.",
+        "statement": "Whey protein concentrate blend with added digestive enzymes",
         "source_page": 1,
         "source_quote": "Whey protein concentrate blend with added digestive enzymes"
       },
       {
         "id": "F2",
         "category": "feature",
-        "statement": "Mixes in 10 seconds with a shaker without forming clumps.",
+        "statement": "Mixes in 10 seconds with a shaker, no clumps",
         "source_page": 1,
         "source_quote": "Mixes in 10 seconds with a shaker, no clumps"
       },
       {
         "id": "F3",
         "category": "feature",
-        "statement": "Manufactured in an FSSAI-licensed facility.",
+        "statement": "Made in an FSSAI-licensed facility",
         "source_page": 1,
         "source_quote": "Made in an FSSAI-licensed facility"
       },
       {
         "id": "F4",
         "category": "feature",
-        "statement": "Contains no added sugar.",
+        "statement": "No added sugar",
         "source_page": 1,
         "source_quote": "No added sugar"
       },
       {
         "id": "F5",
-        "category": "benefit",
-        "statement": "Has a roasted hazelnut flavour that tastes like a chocolate-nut shake and provides a smooth, creamy texture with water.",
+        "category": "feature",
+        "statement": "Roasted hazelnut flavour that tastes like a chocolate-nut shake",
         "source_page": 1,
         "source_quote": "Roasted hazelnut flavour that tastes like a chocolate-nut shake"
       },
       {
         "id": "F6",
+        "category": "feature",
+        "statement": "Smooth, creamy texture even when mixed with water",
+        "source_page": 1,
+        "source_quote": "Smooth, creamy texture even when mixed with water"
+      },
+      {
+        "id": "F7",
+        "category": "feature",
+        "statement": "Suited for customers who want a sweeter, dessert-style flavour",
+        "source_page": 1,
+        "source_quote": "Suited for customers who want a sweeter, dessert-style flavour"
+      },
+      {
+        "id": "F8",
         "category": "price",
-        "statement": "The MRP is Rs 3,199 (inclusive of taxes) for a 1 kg pack containing 30 servings.",
+        "statement": "MRP: Rs 3,199 (inclusive of taxes) for 1 kg pack (30 servings)",
         "source_page": 1,
         "source_quote": "MRP: Rs 3,199 (inclusive of taxes) for 1 kg pack (30 servings)."
       },
       {
-        "id": "F7",
+        "id": "F9",
         "category": "offer",
-        "statement": "Launch offer price is Rs 2,699 for the first 30 days after launch, valid on 1 kg pack only.",
+        "statement": "Launch offer: Rs 2,699 for the first 30 days after launch, valid on 1 kg pack only",
         "source_page": 1,
         "source_quote": "Launch offer: Rs 2,699 for the first 30 days after launch. Valid on 1 kg pack only."
       },
       {
-        "id": "F8",
+        "id": "F10",
         "category": "nutrition",
-        "statement": "Each 33 g serving delivers 24 g protein, 121 kcal energy, 3.6 g carbohydrates (1.2 g sugars), and 1.9 g total fat.",
+        "statement": "Serving size is 33 g (1 scoop)",
         "source_page": 2,
-        "source_quote": "Protein 24 g | Energy 121 kcal | Carbohydrates 3.6 g | of which sugars 1.2 g | Total fat 1.9 g"
+        "source_quote": "Serving size 33 g (1 scoop)"
       },
       {
-        "id": "F9",
+        "id": "F11",
+        "category": "nutrition",
+        "statement": "Servings per pack is 30",
+        "source_page": 2,
+        "source_quote": "Servings per pack 30"
+      },
+      {
+        "id": "F12",
+        "category": "nutrition",
+        "statement": "Protein per serving is 24 g",
+        "source_page": 2,
+        "source_quote": "Protein 24 g"
+      },
+      {
+        "id": "F13",
+        "category": "nutrition",
+        "statement": "Energy per serving is 121 kcal",
+        "source_page": 2,
+        "source_quote": "Energy 121 kcal"
+      },
+      {
+        "id": "F14",
+        "category": "nutrition",
+        "statement": "Carbohydrates per serving is 3.6 g",
+        "source_page": 2,
+        "source_quote": "Carbohydrates 3.6 g"
+      },
+      {
+        "id": "F15",
+        "category": "nutrition",
+        "statement": "Sugars per serving is 1.2 g",
+        "source_page": 2,
+        "source_quote": "of which sugars 1.2 g"
+      },
+      {
+        "id": "F16",
+        "category": "nutrition",
+        "statement": "Total fat per serving is 1.9 g",
+        "source_page": 2,
+        "source_quote": "Total fat 1.9 g"
+      },
+      {
+        "id": "F17",
         "category": "ingredient",
-        "statement": "Ingredients list includes whey protein concentrate, natural hazelnut flavour, cocoa powder, digestive enzyme blend, sunflower lecithin, and stevia.",
+        "statement": "Ingredients include whey protein concentrate, natural hazelnut flavour, cocoa powder, digestive enzyme blend, sunflower lecithin, and stevia",
         "source_page": 2,
         "source_quote": "Whey protein concentrate, hazelnut flavour (natural), cocoa powder, digestive enzyme blend, sunflower lecithin, stevia."
       },
       {
-        "id": "F10",
+        "id": "F18",
         "category": "ingredient",
-        "statement": "Each serving contains a digestive enzyme blend of Protease (20 mg), Amylase (10 mg), Lipase (5 mg), and Lactase (15 mg).",
+        "statement": "Digestive enzyme blend per serving contains Protease 20 mg, Amylase 10 mg, Lipase 5 mg, and Lactase 15 mg",
         "source_page": 2,
         "source_quote": "Protease: 20 mg | Amylase: 10 mg | Lipase: 5 mg | Lactase: 15 mg"
       },
       {
-        "id": "F11",
+        "id": "F19",
+        "category": "other",
+        "statement": "Contains milk and tree nuts, and contains about 1.5 g of lactose per serving",
+        "source_page": 2,
+        "source_quote": "Contains milk (whey protein) and tree nuts (hazelnut). Contains lactose: about 1.5 g per serving."
+      },
+      {
+        "id": "F20",
+        "category": "other",
+        "statement": "Not suitable for people with a milk or tree nut allergy, and people with lactose intolerance should check with a doctor",
+        "source_page": 2,
+        "source_quote": "Not suitable for people with a milk or tree nut allergy. People with lactose intolerance should check with a doctor."
+      },
+      {
+        "id": "F21",
         "category": "usage",
-        "statement": "Directions for use are to mix 1 scoop (33 g) in 250 ml of cold water or milk once daily.",
+        "statement": "Mix 1 scoop (33 g) in 250 ml of cold water or milk and take once daily",
         "source_page": 2,
         "source_quote": "Mix 1 scoop (33 g) in 250 ml of cold water or milk. Take once daily."
       },
       {
-        "id": "F12",
+        "id": "F22",
         "category": "storage",
-        "statement": "Has an unopened shelf life of 18 months, must be used within 60 days after opening, and stored tightly closed in a cool, dry place.",
+        "statement": "Shelf life is 18 months from the date of manufacture when stored unopened",
         "source_page": 2,
-        "source_quote": "Shelf life: 18 months from the date of manufacture when stored unopened. | Once opened, use within 60 days and keep the lid tightly closed."
+        "source_quote": "Shelf life: 18 months from the date of manufacture when stored unopened."
       },
       {
-        "id": "F13",
-        "category": "other",
-        "statement": "Unopened, sealed packs can be returned or exchanged within 7 days with original bill, while opened packs cannot be returned unless damaged or defective on receipt.",
+        "id": "F23",
+        "category": "storage",
+        "statement": "Manufacturing date and Best Before date are printed on the base of the pack",
         "source_page": 2,
-        "source_quote": "Unopened, sealed packs can be returned or exchanged within 7 days of purchase with the original bill. | Opened packs cannot be returned, except if the product is damaged or defective on receipt."
+        "source_quote": "Manufacturing date and Best Before date are printed on the base of the pack."
+      },
+      {
+        "id": "F24",
+        "category": "storage",
+        "statement": "Once opened, use within 60 days and keep the lid tightly closed",
+        "source_page": 2,
+        "source_quote": "Once opened, use within 60 days and keep the lid tightly closed."
+      },
+      {
+        "id": "F25",
+        "category": "storage",
+        "statement": "Store in a cool, dry place",
+        "source_page": 2,
+        "source_quote": "Store in a cool, dry place."
+      },
+      {
+        "id": "F26",
+        "category": "other",
+        "statement": "Unopened, sealed packs can be returned or exchanged within 7 days of purchase with the original bill",
+        "source_page": 2,
+        "source_quote": "Unopened, sealed packs can be returned or exchanged within 7 days of purchase with the original bill."
+      },
+      {
+        "id": "F27",
+        "category": "other",
+        "statement": "Opened packs cannot be returned, except if the product is damaged or defective on receipt",
+        "source_page": 2,
+        "source_quote": "Opened packs cannot be returned, except if the product is damaged or defective on receipt."
+      },
+      {
+        "id": "F28",
+        "category": "offer",
+        "statement": "Money-back guarantee for an eligible return goes to the original payment method within 7 working days",
+        "source_page": 2,
+        "source_quote": "Money-back guarantee: for an eligible return, the refund goes to the original payment method within 7 working days."
       }
     ],
     "missing_info": [
-      "Amino acid profile / BCAA content per serving.",
-      "Country of origin and complete manufacturer address.",
-      "Whether a measuring scoop is included inside the tub."
+      "Amino acid profile / BCAAs breakdown",
+      "Detailed nutritional information for amino acids and minerals (other than protein, carbs, sugars, fat, and calories)",
+      "Specific contact information or customer support helpline",
+      "Available pack sizes other than 1 kg"
     ],
     "likely_objections": [
-      "The product is not suitable for individuals with milk or tree nut allergies as it contains milk protein, tree nuts, and about 1.5 g lactose per serving.",
-      "Customers cannot return an opened product if they dislike the taste, as opened packs are non-returnable unless received in a damaged or defective condition."
+      "I have lactose intolerance, can I safely consume this product?",
+      "If I open the package and dislike the taste, can I return it for a refund?"
     ]
   }
 }

@@ -196,6 +196,8 @@ async def practice_socket(ws: WebSocket) -> None:
         except Exception:  # noqa: BLE001
             pass
 
+    await client.aio.aclose()
+
     session_rec = {
         "created_at": datetime.now(timezone.utc).isoformat(),
         "learner_id": start.learner_id,

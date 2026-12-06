@@ -41,6 +41,13 @@ def source_for(product_id):
     return path
 
 
+@app.get("/demo-video")
+def demo_video():
+    path=config.ROOT/"docs"/"demo"/"RetailIQ_EvolveX_Demo.mp4"
+    if not path.exists():raise HTTPException(404,"Demo recording is not included in this build")
+    return FileResponse(path,media_type="video/mp4")
+
+
 @app.get("/api/health")
 def health():
     return {"ok": True, "gemini_key_set": bool(config.GEMINI_API_KEY),

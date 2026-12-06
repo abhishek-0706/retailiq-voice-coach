@@ -9,7 +9,7 @@ async def main():
     async with httpx.AsyncClient(timeout=40) as c:
         pack=(await c.get("http://127.0.0.1:8080/api/facts/"+pid)).json()["pack"]
         (await c.put("http://127.0.0.1:8080/api/facts/"+pid,json={"pack":pack,"approved":True})).raise_for_status()
-    with wave.open(str(ROOT/"artifacts/audio/associate.wav"),"rb") as w:audio=w.readframes(w.getnframes())
+    with wave.open(str(ROOT/"artifacts/audio/assist.wav"),"rb") as w:audio=w.readframes(w.getnframes())
     report={"synthetic_microphone_input":True,"language":"hi","events":[],"actions":[],"audio_bytes":0,"interruptions":0}
     async with websockets.connect("ws://127.0.0.1:8080/ws/practice") as ws:
         await ws.send(json.dumps({"product_id":pid,"language":"hi","mode":"assist","learner_id":"handoff-check"}))

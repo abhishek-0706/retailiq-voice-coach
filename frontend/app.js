@@ -223,7 +223,7 @@ function addTurn(role, text) {
   if (!last || !last.classList.contains(role)) {
     last = document.createElement("div");
     last.className = `bubble ${role}`;
-    last.innerHTML = `<small>${role === "customer" ? "Customer" : "You"}</small><span></span>`;
+    last.innerHTML = `<small>${role === "customer" ? (S.liveMode === "assist" ? "Copilot" : "Customer") : "You"}</small><span></span>`;
     box.appendChild(last);
   }
   last.querySelector("span").textContent += text;
@@ -252,7 +252,7 @@ function stopPlayback() {
 }
 
 function resetChat() {
-  $("transcript").innerHTML = `<div class="empty" id="chatEmpty">Your conversation will appear here.<br>The customer speaks first.</div>`;
+  $("transcript").innerHTML = `<div class="empty" id="chatEmpty">Your conversation will appear here.<br>${S.liveMode === "assist" ? "The copilot greets you first." : "The customer speaks first."}</div>`;
 }
 
 $("btnStart").onclick = async () => {
@@ -452,6 +452,8 @@ $("btnRetry").onclick = () => {
 $("voiceMode").onchange = () => {
   if(running || feedbackPending) {$("voiceMode").value = S.liveMode || "practice"; return toast("End the current session before changing modes.");}
   S.liveMode=$("voiceMode").value;
+  $("voiceHeading").innerHTML=`<span class="n">2</span> ${S.liveMode==="assist"?"Ask your frontline copilot":"Practise with a live customer"}`;
+  $("scenario").parentElement.classList.toggle("hidden",S.liveMode==="assist");
   $("btnStart").textContent=S.liveMode==="assist"?"Start frontline assist":"Start practice";
 };
 async function loadTickets() {

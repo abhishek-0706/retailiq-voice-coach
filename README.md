@@ -40,9 +40,9 @@ Defaults are configurable in `.env`: `FACTS_MODEL=gemini-3.5-flash-lite`, `FEEDB
 
 - Review a sample flyer and approve the facts.
 - Choose Tamil or Hindi, enter an associate training ID, and select **Sales practice**.
-- Make a short pitch; interrupt the customer once. Include one unsupported promise, such as an unstated return period, to test grounded feedback.
+- Make a short pitch; interrupt the customer once. Include one unsupported promise, such as an unstated country-of-origin claim, to test grounded feedback.
 - End the session and inspect claim-level citations, retry focus and readiness exports.
-- Select **Frontline assist**. Ask the price, then ask for the product's return policy. Ask to raise a clarification and confirm when prompted.
+- Select **Frontline assist**. Ask the price, then ask for the product's country of origin. Ask to raise a clarification and confirm when prompted.
 - Confirm the resulting draft in the manager queue. A manager must enter a response to resolve it.
 - Open Pilot insights to inspect cost assumptions and learner-specific attempts.
 
