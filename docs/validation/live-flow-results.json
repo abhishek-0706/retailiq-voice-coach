@@ -1,0 +1,51 @@
+{
+  "voice": {
+    "language": "ta",
+    "audio_bytes": 339842,
+    "transcript": "Excuse me, I'm in a bit of a rush. இந்த PureFuel Whey Protein - Matcha-வை பத்தி கொஞ்சம் சொல்ல முடியுமா? இதோட விலை என்ன?",
+    "session_saved": true
+  },
+  "extraction": {
+    "facts": 25,
+    "model": "gemini-3.5-flash-lite"
+  },
+  "feedback": {
+    "model": "gemini-3.5-flash-lite",
+    "claims": [
+      {
+        "claim": "24 g protein per scoop",
+        "status": "supported",
+        "fact_id": "F9",
+        "source_page": 2,
+        "note": "Accurate based on the flyer."
+      },
+      {
+        "claim": "Costs Rs 3,299 per 1 kg",
+        "status": "supported",
+        "fact_id": "F7",
+        "source_page": 1,
+        "note": "Correct MRP mentioned."
+      },
+      {
+        "claim": "99 g protein per scoop",
+        "status": "unsupported",
+        "fact_id": "F9",
+        "source_page": 2,
+        "note": "Contradicts the fact that each serving provides 24 g of protein."
+      },
+      {
+        "claim": "Stays fresh for 12 months after opening",
+        "status": "unsupported",
+        "fact_id": "F14",
+        "source_page": 2,
+        "note": "Contradicts the rule that once opened, product should be used within 60 days."
+      }
+    ],
+    "usage": {
+      "model": "gemini-3.5-flash-lite",
+      "prompt_tokens": 796,
+      "output_tokens": 433
+    },
+    "synthetic_transcript": true
+  }
+}

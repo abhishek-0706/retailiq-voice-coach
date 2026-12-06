@@ -1,0 +1,128 @@
+# RetailIQ Voice Coach
+
+**Team EvolveX - Abhishek Agarwal and Faizan Hussain Khan**
+Build with Google Gemini Hackathon / Customer & Frontline Voice Agents
+
+One approved product flyer becomes a source-grounded regional-language practice session and an in-store voice assistant.
+
+## What the prototype does
+
+1. Upload a PDF, PNG or JPEG flyer (up to 5 MB), or use one of three fictional sample products.
+2. Gemini extracts product facts with exact source quotes and page references. A trainer reviews, edits and approves them.
+3. **Sales practice:** Gemini Live plays a hurried or price-conscious customer. The associate practises aloud, interrupts and handles objections.
+4. **Frontline assist:** Gemini retrieves approved flyer evidence and answers product questions. For missing information it can create a clarification draft through a backend tool. The associate explicitly confirms it before manager handoff.
+5. After practice, Gemini reviews associate claims against the **fact-pack snapshot used in that session**, identifies unsupported promises and suggests a retry.
+6. Track attempts by associate, product and language; export readiness CSV, integration JSON or an xAPI statement for an LMS/CRM adapter.
+
+English, Hindi and Tamil are the initial pilot languages. Telugu, Marathi, Bengali and Kannada are exposed as beta options. The instruction supports natural Hinglish/Tanglish switching while retaining product names, numbers and offer conditions.
+
+This is a working prototype, not a validated production rollout. Sample product flyers are fictional. AI-generated facts and coaching require human review.
+
+## Run locally
+
+Python 3.13+ is recommended. Windows PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+# Set GEMINI_API_KEY in .env. Never commit it.
+.\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8080
+```
+
+Open http://localhost:8080 in Chrome or Edge. Allow the microphone and use headphones. Hosted microphone access requires HTTPS. `run.ps1` is a convenience launcher.
+
+Without an API key you can inspect the interface, sample facts, source PDFs and economics scenario. Extraction, real-time voice and feedback require a key with access to the configured models. Errors do not silently fall back to canned AI responses.
+
+Defaults are configurable in `.env`: `FACTS_MODEL=gemini-3.5-flash-lite`, `FEEDBACK_MODEL=gemini-3.5-flash-lite`, `LIVE_MODEL=gemini-4-live`, `LIVE_VOICE=Fola`, `MAX_SESSION_SECONDS=90`. Confirm availability for your account with `python -m tools.list_models` and `python -m tools.probe_live English`.
+
+## Demonstration
+
+- Review a sample flyer and approve the facts.
+- Choose Tamil or Hindi, enter an associate training ID, and select **Sales practice**.
+- Make a short pitch; interrupt the customer once. Include one unsupported promise, such as an unstated return period, to test grounded feedback.
+- End the session and inspect claim-level citations, retry focus and readiness exports.
+- Select **Frontline assist**. Ask the price, then ask for the product's return policy. Ask to raise a clarification and confirm when prompted.
+- Confirm the resulting draft in the manager queue. A manager must enter a response to resolve it.
+- Open Pilot insights to inspect cost assumptions and learner-specific attempts.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Associate browser: mic, speaker, transcript] <-->|same-origin WebSocket| B[FastAPI relay]
+    B <-->|native audio + transcription + tools| C[Gemini Live]
+    D[Approved flyer] --> E[Gemini structured fact extraction]
+    E --> F[Trainer review and approval]
+    F --> G[Versioned product fact pack]
+    G --> B
+    C --> H[Retrieve product evidence]
+    H --> G
+    C --> I[Create clarification draft]
+    I --> J[Associate confirms handoff]
+    J --> K[Manager queue / demo CRM adapter]
+    B --> L[Session transcript + source snapshot]
+    L --> M[Gemini grounded feedback]
+    M --> N[Readiness history / CSV / JSON / xAPI]
+```
+
+The Gemini API key stays on the server. Fact packs, session records and tickets use an atomic JSON store for this single-instance prototype. `RETAILIQ_DATA_DIR` selects a persistent writable directory. Sample drafts seed on first start without importing previous conversations or approvals.
+
+## Addressing shortlist feedback
+
+### Noisy-store testing
+
+The browser enables echo cancellation and noise suppression. Push-to-talk works with Space or a touch button. Test records distinguish quiet, simulated-noise and real-store sessions. Interrupted model audio is cleared immediately.
+
+`tools/noise_benchmark.py` mixes a consented 16kHz mono PCM speech recording with background noise at controlled 20/10/0 dB SNR. It can replay each clip through the real Gemini Live API and report transcript word error rate, first response delay and output-audio bytes.
+
+```powershell
+python -m tools.noise_benchmark --speech speech.wav --noise store-noise.wav --reference expected.txt --language Tamil --live
+```
+
+Omit `--noise` to use deterministic synthetic noise. Those results are labelled **synthetic noise**, not real-store evidence. Recordings and generated audio stay in ignored `artifacts/`. See [field-test protocol](docs/FIELD_TEST_PROTOCOL.md).
+
+The visible in-app latency is a diagnostic proxy: last received input-transcript fragment to first returned audio. It is not a guaranteed end-to-end speech latency or a sub-second performance claim.
+
+### Per-session unit economics
+
+[The cost model](docs/UNIT_ECONOMICS.md) separates explicit planning assumptions from measured transport duration and feedback-token usage. Unknown model rates show no dollar estimate. No completed sessions means no measured average.
+
+### LMS/CRM readiness and actions
+
+`GET /api/readiness` and `/api/readiness.csv` track attempts per associate/product/language. `GET /api/integrations/{session_id}` produces a stable event payload; `/xapi` produces an LMS xAPI statement. These exports do not automatically write to a third-party LMS.
+
+The voice tool `raise_clarification_ticket` writes a persistent record to the demo CRM adapter. Draft -> associate confirmation -> manager response is visible in the app. This is an actual local backend action; no external CRM account is claimed. Completion is not certification: readiness remains `trainer_review_required`.
+
+## Validation
+
+```powershell
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+# With the local server running:
+python -m tools.browser_check
+# These make real Gemini calls:
+python -m tools.live_flow_check
+python -m tools.probe_live Tamil
+```
+
+Only `tests/` is collected by pytest; live API probe scripts do not run by accident. Test results and live-check evidence are in [docs/validation](docs/validation). Synthetic inputs are labelled.
+
+## Deploy
+
+The Dockerfile runs the same app on `$PORT`. Google Cloud deployment instructions are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Use Secret Manager for API credentials. Mount durable storage and use a single instance for the file-store prototype. Production would need authenticated roles, a shared transactional store and a tenant-aware integration service.
+
+Gemini Enterprise agent registration and a live third-party LMS/CRM connection are not claimed as deployed capabilities. The runnable prototype uses the Gemini Developer API and a local CRM adapter.
+
+## Team and provenance
+
+Faizan Hussain Khan created the initial voice-coaching application supplied for this build. The finals iteration adds upload and fact editing, source snapshots, voice retrieval/actions and human handoff, test evidence, explicit economics and readiness exports. Abhishek Agarwal and Faizan Hussain Khan submit as **Team EvolveX**.
+
+No API keys, Cloud-credit coupons, virtual environments, prior private sessions or customer recordings belong in this repository.
+
+## References
+
+- [Gemini Live API](https://aistudio.google.com/docs/live-api)
+- [Live capabilities: transcription, interruption and language support](https://aistudio.google.com/docs/live-api/capabilities)
+- [Gemini API pricing](https://aistudio.google.com/docs/pricing)
+- [ADL xAPI specification](https://github.com/adlnet/xAPI-Spec)

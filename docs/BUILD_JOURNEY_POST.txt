@@ -1,0 +1,11 @@
+Our idea, RetailIQ Voice Coach, has been shortlisted for the prototype stage of the Build with Google Gemini Hackathon!
+
+We are building a voice companion that helps retail associates turn approved product flyers into confident customer conversations: regional-language practice, an adaptive AI customer and source-linked coaching.
+
+Our finals build also adds live frontline assistance: retrieve approved flyer evidence, raise a product clarification and keep a human manager in control of the handoff.
+
+The judges asked us to strengthen noisy-store testing, per-session unit economics and LMS/CRM readiness tracking. Those are our prototype priorities, with clear separation between measured results, controlled tests and assumptions.
+
+Team EvolveX: Abhishek Agarwal and Faizan Hussain Khan.
+
+#BuildWithGemini #GoogleGemini #GeminiLiveAPI #VoiceAI #RetailTech #RegionalLanguages #Hackathon

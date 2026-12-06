@@ -1,0 +1,48 @@
+{
+  "noise_provenance": "synthetic_noise_not_real_store_evidence",
+  "language": "English",
+  "live_run": true,
+  "timing_basis": "Client activity_end to first returned audio, manual VAD; one sample per condition, not a latency percentile",
+  "cases": [
+    {
+      "name": "clean",
+      "snr_db": null,
+      "seconds": 22.78,
+      "peak": 31000,
+      "transcript": "This is pure fuel whey protein matcha. It has 24 g of protein per scoop and no added sugar. The price is 3,299 rupees for 1 kg. What is the return policy? Please raise a clarification ticket for the store manager. Yes. Please create the clarification request.",
+      "customer_audio_bytes": 291842,
+      "first_response_seconds": 0.164,
+      "word_error_rate": 0.25
+    },
+    {
+      "name": "snr_20_0",
+      "snr_db": 20.0,
+      "seconds": 22.78,
+      "peak": 31527,
+      "transcript": "This is Pure Fuel Whey Protein Matcha. It has 24 g of protein per scoop and no added sugar. The price is ₹3,299 for 1 kg. What is the return policy? Please raise a clarification ticket for the store manager. Yes. Please create the clarification request.",
+      "customer_audio_bytes": 199682,
+      "first_response_seconds": 0.119,
+      "word_error_rate": 0.2692307692307692
+    },
+    {
+      "name": "snr_10_0",
+      "snr_db": 10.0,
+      "seconds": 22.78,
+      "peak": 32000,
+      "transcript": "This is pure fuel whey protein matcha. It has 24 g of protein per scoop and no added sugar. The price is 3,299 rupees for 1 kg. What is the return policy? Please raise a clarification ticket for the store manager. Yes. Please create the clarification request.",
+      "customer_audio_bytes": 206882,
+      "first_response_seconds": 0.114,
+      "word_error_rate": 0.25
+    },
+    {
+      "name": "snr_0_0",
+      "snr_db": 0.0,
+      "seconds": 22.78,
+      "peak": 32000,
+      "transcript": "This is pure fuel whey protein matrix. It has 24 g of protein per scoop and no added sugar. The price is 3,299 rupees for 1 kg. What is the return policy? Please raise a clarification ticket for the store manager. Yes. Please create the clarification request.",
+      "customer_audio_bytes": 179522,
+      "first_response_seconds": 0.121,
+      "word_error_rate": 0.2692307692307692
+    }
+  ]
+}

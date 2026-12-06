@@ -1,0 +1,102 @@
+{
+  "synthetic_microphone_input": true,
+  "language": "hi",
+  "events": [
+    {
+      "role": "customer",
+      "text": "Hello! I'm here "
+    },
+    {
+      "role": "customer",
+      "text": "to help. Which"
+    },
+    {
+      "role": "customer",
+      "text": " product question can I help"
+    },
+    {
+      "role": "associate",
+      "text": "This is pure fuel whey protein matcha. It has 24 g of protein per scoop and no added sugar."
+    },
+    {
+      "role": "associate",
+      "text": "The price is 3,299 rupees for 1 kg. What is the return policy?"
+    },
+    {
+      "role": "customer",
+      "text": "I cannot verify "
+    },
+    {
+      "role": "customer",
+      "text": "the return policy"
+    },
+    {
+      "role": "associate",
+      "text": "Please raise a clarification ticket for the store manager. Yes, please create the clarification request."
+    }
+  ],
+  "actions": [
+    {
+      "name": "retrieve_product_evidence",
+      "result": {
+        "product_id": "PureFuel_Whey_Matcha",
+        "source_revision": "231d8fcbdcc521d8",
+        "facts": [
+          {
+            "id": "F16",
+            "category": "ingredient",
+            "statement": "Ingredients include whey protein concentrate, matcha powder, natural flavour, digestive enzyme blend, sunflower lecithin, stevia",
+            "source_page": 2,
+            "source_quote": "Whey protein concentrate, matcha powder, natural flavour, digestive enzyme blend, sunflower lecithin, stevia."
+          },
+          {
+            "id": "F1",
+            "category": "feature",
+            "statement": "Whey protein concentrate blend with added digestive enzymes",
+            "source_page": 1,
+            "source_quote": "Whey protein concentrate blend with added digestive enzymes"
+          },
+          {
+            "id": "F18",
+            "category": "other",
+            "statement": "Contains milk and about 1.4 g of lactose per serving",
+            "source_page": 2,
+            "source_quote": "Contains milk (whey protein). Contains lactose: about 1.4 g per serving."
+          },
+          {
+            "id": "F5",
+            "category": "feature",
+            "statement": "Ceremonial-grade matcha flavour with a mild green-tea taste",
+            "source_page": 1,
+            "source_quote": "Ceremonial-grade matcha flavour with a mild green-tea taste"
+          },
+          {
+            "id": "F6",
+            "category": "ingredient",
+            "statement": "Contains naturally occurring caffeine from matcha (about 30 mg per scoop)",
+            "source_page": 1,
+            "source_quote": "Contains naturally occurring caffeine from matcha (about 30 mg per scoop)"
+          }
+        ],
+        "not_stated": [
+          "Whether the product is vegetarian or non-vegetarian",
+          "Detailed amino acid profile",
+          "Heavy metals or purity lab test certifications",
+          "Specific country of origin"
+        ]
+      }
+    },
+    {
+      "name": "raise_clarification_ticket",
+      "result": {
+        "ticket_id": "RQ-DD13018800",
+        "status": "awaiting_confirmation",
+        "message": "Draft created. The associate must confirm the handoff in the interface before it reaches the manager queue."
+      }
+    }
+  ],
+  "audio_bytes": 211684,
+  "interruptions": 2,
+  "session_id": "s7240d5e09fce45c8a625e43392528d45",
+  "confirmed_status": "pending_manager"
+}

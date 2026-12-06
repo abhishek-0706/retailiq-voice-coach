@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RetailIQ Voice Coach</title>
+  <meta name="description" content="Turn approved product flyers into regional-language sales practice with a live AI customer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="badge"><i></i> Powered by Google Gemini Live</span>
+    <h1>RetailIQ Voice Coach</h1>
+    <p>One flyer. A live customer. A better pitch in your language.</p>
+    <nav class="stepper" aria-label="Progress">
+      <button class="step active" data-step="1"><b>1</b> Product brief</button>
+      <button class="step locked" data-step="2"><b>2</b> Live role-play</button>
+      <button class="step locked" data-step="3"><b>3</b> Coach feedback</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- STEP 1 -->
+    <section class="panel" id="s1">
+      <h2><span class="n">1</span> Learn the product</h2>
+      <p class="sub">Pick a flyer, let Gemini extract the facts with their source pages, then approve them as the single source of truth.</p>
+      <form class="uploadbar" id="uploadForm">
+        <label for="flyerUpload">Add your product flyer <small>PDF, PNG or JPEG, up to 5 MB</small></label>
+        <input id="flyerUpload" type="file" accept=".pdf,.png,.jpg,.jpeg" required>
+        <button class="btn" id="btnUpload" type="submit">Upload flyer</button>
+      </form>
+      <p class="note" id="serviceStatus" role="status"></p>
+      <div class="products" id="products"></div>
+
+      <div class="split">
+        <div>
+          <div class="row" style="margin-top:0">
+            <button class="btn" id="btnIngest">Extract facts from flyer</button>
+            <button class="btn go" id="btnApprove" disabled>Approve facts</button>
+            <span id="factsStatus" class="sub" style="margin:0"></span>
+          </div>
+          <div class="facts" id="facts" style="margin-top:14px"></div>
+          <details class="editor hidden" id="factEditor"><summary>Review and edit extracted facts</summary>
+            <div id="editFields"></div><button class="btn" id="btnSaveFacts">Save changes for review</button>
+          </details>
+          <div class="callout hidden" id="missing" style="margin-top:12px"></div>
+        </div>
+        <div class="flyerbox">
+          <header><span>Approved flyer (source evidence)</span><a id="flyerLink" target="_blank" rel="noopener">Open PDF</a></header>
+          <iframe id="flyerFrame" title="Flyer preview"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="panel" id="s2">
+      <div class="locked-veil" id="veil2">Approve the product facts in step 1 to unlock practice.</div>
+      <h2><span class="n">2</span> Practise with a live customer</h2>
+      <p class="sub">You are the sales associate. In sales practice, Gemini plays the customer. In frontline assist, ask product questions, retrieve flyer evidence and request a manager handoff.</p>
+      <div class="row session-meta">
+        <label>Voice mode <select id="voiceMode"><option value="practice">Sales practice: AI customer</option><option value="assist">Frontline assist: product copilot</option></select></label>
+        <label>Associate ID <input id="learnerId" value="demo-associate" maxlength="64" pattern="[A-Za-z0-9_-]+" aria-label="Associate ID"></label>
+        <label>Test environment <select id="testEnvironment"><option value="quiet">Quiet room</option><option value="simulated_noise">Simulated store noise</option><option value="real_store">Real store</option></select></label>
+        <span class="note">Use a training ID to track your own retries.</span>
+      </div>
+      <div class="stage">
+        <div class="controls">
+          <div>
+            <label class="t">Practice language</label>
+            <div class="chips" id="langs"></div>
+          </div>
+          <div>
+            <label class="t">Customer type</label>
+            <div class="seg" id="scenario">
+              <button data-v="hurried" class="sel">Hurried</button>
+              <button data-v="price">Price-conscious</button>
+            </div>
+          </div>
+          <label class="switch"><input type="checkbox" id="ptt"> Push-to-talk (hold Space), for noisy-store testing</label>
+          <button class="btn ghost hidden" id="btnTalk" type="button">Hold to talk</button>
+          <p class="note" id="micStatus" aria-live="polite">Use headphones to reduce feedback. Microphone audio streams only during a session.</p>
+          <div class="orbcol">
+            <div class="orbwrap">
+              <svg class="ringsvg" viewBox="0 0 230 230" aria-hidden="true">
+                <circle class="bg" cx="115" cy="115" r="100"/><circle class="fg" id="ring" cx="115" cy="115" r="100"/>
+              </svg>
+              <div class="orb off" id="orb" role="img" aria-label="Voice activity"></div>
+            </div>
+            <div class="orbstate" id="orbState">Ready when you are</div>
+            <p class="note" id="latencyStatus" aria-live="polite">Response latency appears after your first spoken turn.</p><div class="timer" id="timer">0:00 / 1:30</div>
+          </div>
+          <div class="row" style="justify-content:center;margin-top:0">
+            <button class="btn go" id="btnStart" disabled>Start practice</button>
+            <button class="btn stop" id="btnEnd" disabled>End</button>
+          </div>
+        </div>
+        <div>
+          <div id="liveActions" class="callout hidden"></div><div class="chat" id="transcript" aria-live="polite">
+            <div class="empty" id="chatEmpty">Your conversation will appear here.<br>The customer speaks first.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="panel" id="s3">
+      <div class="locked-veil" id="veil3">Finish a practice session to see your coaching.</div>
+      <h2><span class="n">3</span> Coach feedback, tied to the flyer</h2>
+      <p class="sub" id="fbHint">AI coaching reviews product claims against approved facts. A trainer can review the results.</p>
+      <div id="fb"></div>
+      <div class="row hidden" id="sessionExports"><a class="btn ghost" id="exportReadiness" target="_blank" rel="noopener">Readiness JSON</a><a class="btn ghost" id="exportXapi" target="_blank" rel="noopener">LMS xAPI statement</a></div>
+      <div class="row"><button class="btn ghost" id="btnRetry" disabled>Practise again</button></div>
+    </section>
+
+    <details class="insights" id="handoffs">
+      <summary>Human handoff: manager clarification queue</summary>
+      <p class="note">Demo CRM adapter. An associate confirms each draft; a manager reviews and resolves it. No customer system is contacted.</p>
+      <div id="ticketList"></div>
+    </details>
+    <details class="insights" id="insights">
+      <summary>Pilot insights: usage, cost and readiness export</summary>
+      <div id="planningCost" class="callout" style="margin-top:12px"></div><div id="readinessBody"></div><div id="insightsBody"><p class="sub">Loading...</p></div>
+      <div class="row"><a class="btn ghost" href="/api/readiness.csv" style="text-decoration:none">Download readiness CSV</a></div>
+    </details>
+  </main>
+  <footer>RetailIQ Voice Coach &middot; Team EvolveX: Abhishek Agarwal &amp; Faizan Hussain Khan &middot; Sample flyers use fictional product data</footer>
+</div>
+<div id="toast" role="status"></div>
+<script src="voice-orb.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
