@@ -8,25 +8,34 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="workspace.css">
 </head>
 <body>
+<a class="skip-link" href="#workspace">Skip to workspace</a>
+<aside class="app-rail">
+  <a class="brand" href="/" aria-label="RetailIQ Voice Coach home"><span class="brand-mark" aria-hidden="true">r<span>iq</span></span><span>RetailIQ<small>VOICE COACH</small></span></a>
+  <div class="rail-label">YOUR WORKSPACE</div>
+  <nav class="stepper" role="tablist" aria-label="Workspace" aria-orientation="vertical">
+    <button id="tab-s1" class="step active" data-step="1" role="tab" aria-controls="s1" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></svg><span>Product brief</span></button>
+    <button id="tab-s2" class="step locked" data-step="2" role="tab" aria-controls="s2" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2 M12 19v3 M8 22h8"/></svg><span>Voice studio</span></button>
+    <button id="tab-s3" class="step locked" data-step="3" role="tab" aria-controls="s3" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v13H9l-5 4z M8 9h8 M8 13h5"/></svg><span>Coach feedback</span></button>
+    <button id="tab-handoffs" class="workspace-tab" data-view="handoffs" role="tab" aria-controls="handoffs" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3 M17 4a3 3 0 0 1 0 6 M18 14a5 5 0 0 1 3 4v3"/></svg><span>Manager queue</span></button>
+    <button id="tab-insights" class="workspace-tab" data-view="insights" role="tab" aria-controls="insights" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v17h17 M8 16v-5 M13 16V7 M18 16V4"/></svg><span>Pilot insights</span></button>
+  </nav>
+  <div class="rail-help"><span class="rail-label">BUILT FOR THE FRONTLINE</span><p>Know the product.<br>Practise in your language.<br>Step onto the floor ready.</p><a href="/demo.html" target="_blank" rel="noopener">Watch the demo</a></div>
+  <div class="rail-team"><span class="team-avatar" aria-hidden="true">EX</span><span>Team EvolveX<small>Gemini hackathon prototype</small></span></div>
+</aside>
 <div class="wrap">
   <header class="hero">
-    <span class="badge"><i></i> Powered by Google Gemini Live</span>
-    <h1>RetailIQ Voice Coach</h1>
-    <p>One flyer. A live customer. A better pitch in your language.</p>
-    <nav class="stepper" aria-label="Progress">
-      <button class="step active" data-step="1"><b>1</b> Product brief</button>
-      <button class="step locked" data-step="2"><b>2</b> Live role-play</button>
-      <button class="step locked" data-step="3"><b>3</b> Coach feedback</button>
-    </nav>
+    <div><div class="eyebrow">FRONTLINE ENABLEMENT</div><h1>RetailIQ Voice Coach</h1><p>Product knowledge. Real conversations. Confident associates.</p></div>
+    <span class="badge">Powered by Gemini Live</span>
   </header>
+  <main id="workspace" tabindex="-1">
 
-  <main>
     <!-- STEP 1 -->
-    <section class="panel" id="s1">
-      <h2><span class="n">1</span> Learn the product</h2>
-      <p class="sub">Pick a flyer, let Gemini extract the facts with their source pages, then approve them as the single source of truth.</p>
+    <section class="panel" id="s1" role="tabpanel" aria-labelledby="tab-s1">
+      <div class="section-eyebrow">PRODUCT KNOWLEDGE</div><h2>Great conversations start with the facts.</h2>
+      <p class="sub">Upload a flyer or choose a sample. Review the source-linked facts, then approve your product brief to unlock voice practice.</p>
       <form class="uploadbar" id="uploadForm">
         <label for="flyerUpload">Add your product flyer <small>PDF, PNG or JPEG, up to 5 MB. Use public or fictional material in this shared demo.</small></label>
         <input id="flyerUpload" type="file" accept=".pdf,.png,.jpg,.jpeg" required>
@@ -49,16 +58,16 @@
           <div class="callout hidden" id="missing" style="margin-top:12px"></div>
         </div>
         <div class="flyerbox">
-          <header><span>Approved flyer (source evidence)</span><a id="flyerLink" target="_blank" rel="noopener">Open PDF</a></header>
+          <header><span>Flyer ? source evidence</span><a id="flyerLink" target="_blank" rel="noopener">Open PDF</a></header>
           <iframe id="flyerFrame" title="Flyer preview"></iframe>
         </div>
       </div>
     </section>
 
     <!-- STEP 2 -->
-    <section class="panel" id="s2">
+    <section class="panel" id="s2" role="tabpanel" aria-labelledby="tab-s2" hidden>
       <div class="locked-veil" id="veil2">Approve the product facts in step 1 to unlock practice.</div>
-      <h2 id="voiceHeading"><span class="n">2</span> Practise with a live customer</h2>
+      <h2 id="voiceHeading">Practise with a live customer</h2>
       <p class="sub">You are the sales associate. In sales practice, Gemini plays the customer. In frontline assist, ask product questions, retrieve flyer evidence and request a manager handoff.</p>
       <div class="row session-meta">
         <label>Voice mode <select id="voiceMode"><option value="practice">Sales practice: AI customer</option><option value="assist">Frontline assist: product copilot</option></select></label>
@@ -75,8 +84,8 @@
           <div>
             <label class="t">Customer type</label>
             <div class="seg" id="scenario">
-              <button data-v="hurried" class="sel">Hurried</button>
-              <button data-v="price">Price-conscious</button>
+              <button data-v="hurried" class="sel" aria-pressed="true">Hurried</button>
+              <button data-v="price" aria-pressed="false">Price-conscious</button>
             </div>
           </div>
           <label class="switch"><input type="checkbox" id="ptt"> Push-to-talk (hold Space), for noisy-store testing</label>
@@ -98,7 +107,7 @@
           </div>
         </div>
         <div>
-          <div id="liveActions" class="callout hidden"></div><div class="chat" id="transcript" aria-live="polite">
+          <div id="liveActions" class="callout hidden"></div><div class="transcript-heading">Live transcript <span>Source-grounded conversation</span></div><div class="chat" id="transcript" aria-live="polite">
             <div class="empty" id="chatEmpty">Your conversation will appear here.<br>The customer speaks first.</div>
           </div>
         </div>
@@ -106,22 +115,22 @@
     </section>
 
     <!-- STEP 3 -->
-    <section class="panel" id="s3">
+    <section class="panel" id="s3" role="tabpanel" aria-labelledby="tab-s3" hidden>
       <div class="locked-veil" id="veil3">Finish a practice session to see your coaching.</div>
-      <h2><span class="n">3</span> Coach feedback, tied to the flyer</h2>
+      <h2>Coach feedback, tied to the flyer</h2>
       <p class="sub" id="fbHint">AI coaching reviews product claims against approved facts. A trainer can review the results.</p>
       <div id="fb"></div>
       <div class="row hidden" id="sessionExports"><a class="btn ghost" id="exportReadiness" target="_blank" rel="noopener">Readiness JSON</a><a class="btn ghost" id="exportXapi" target="_blank" rel="noopener">LMS xAPI statement</a></div>
       <div class="row"><button class="btn ghost" id="btnRetry" disabled>Practise again</button></div>
     </section>
 
-    <details class="insights" id="handoffs">
-      <summary>Human handoff: manager clarification queue</summary>
+    <details class="insights" id="handoffs" role="tabpanel" aria-labelledby="tab-handoffs" hidden>
+      <summary tabindex="-1">Manager clarification queue</summary>
       <p class="note">Demo CRM adapter. An associate confirms each draft; a manager reviews and resolves it. No customer system is contacted.</p>
       <div id="ticketList"></div>
     </details>
-    <details class="insights" id="insights">
-      <summary>Pilot insights: usage, cost and readiness export</summary>
+    <details class="insights" id="insights" role="tabpanel" aria-labelledby="tab-insights" hidden>
+      <summary tabindex="-1">Pilot insights</summary><p class="sub">Usage, cost estimates and associate readiness in one place.</p>
       <div id="planningCost" class="callout" style="margin-top:12px"></div><div id="readinessBody"></div><div id="insightsBody"><p class="sub">Loading...</p></div>
       <div class="row"><a class="btn ghost" href="/api/readiness.csv" style="text-decoration:none">Download readiness CSV</a></div>
     </details>

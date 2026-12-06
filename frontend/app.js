@@ -37,6 +37,50 @@ function flavourOf(id) {
   return { key, ...(FLAVOURS[key] || { color: "#4f8cff", letter: key[0], tag: "" }) };
 }
 
+// ---------- workspace navigation ----------
+function showWorkspace(view, userInitiated = false) {
+  if (userInitiated && (running || feedbackPending)) {
+    toast("Finish the current session and feedback before switching tabs.");
+    return;
+  }
+  const previousPanel = document.activeElement?.closest('[role="tabpanel"]');
+  window.scrollTo({top: 0, behavior: "instant"});
+  for (const id of ["s1", "s2", "s3", "handoffs", "insights"]) $(id).hidden = id !== view;
+  document.querySelectorAll('[role="tab"]').forEach(tab => {
+    const selected = tab.getAttribute("aria-controls") === view;
+    tab.classList.toggle("active", selected);
+    tab.setAttribute("aria-selected", String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+  });
+  const selectedTab = document.querySelector('[role="tab"][aria-selected="true"]');
+  selectedTab?.scrollIntoView({block:"nearest", inline:"nearest", behavior:"instant"});
+  if (previousPanel && previousPanel.id !== view) {
+    const title = $(view).querySelector("h2, summary");
+    title.tabIndex = -1;
+    title.focus({preventScroll:true});
+  }
+  if (view === "handoffs" || view === "insights") {
+    // Reopening refreshes the existing lazy-loaded queue / reports.
+    const detail = $(view);
+    if (detail.open) detail.dispatchEvent(new Event("toggle"));
+    else detail.open = true;
+  }
+}
+document.querySelectorAll("[data-view]").forEach(tab => tab.onclick = () => showWorkspace(tab.dataset.view, true));
+const compactNavigation = matchMedia("(max-width:800px)");
+function updateTabOrientation() { document.querySelector('[role="tablist"]').setAttribute("aria-orientation", compactNavigation.matches ? "horizontal" : "vertical"); }
+compactNavigation.addEventListener("change",updateTabOrientation);
+updateTabOrientation();
+document.querySelector('[role="tablist"]').addEventListener("keydown", event => {
+  if (!["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
+  event.preventDefault();
+  const tabs = [...document.querySelectorAll('[role="tab"]')].filter(tab => tab.getAttribute("aria-disabled") !== "true");
+  let i = tabs.indexOf(document.activeElement);
+  if (event.key === "Home") i = 0;
+  else if (event.key === "End") i = tabs.length - 1;
+  else i = (i + (["ArrowDown", "ArrowRight"].includes(event.key) ? 1 : -1) + tabs.length) % tabs.length;
+  tabs[i].focus();
+});
 // ---------- stepper ----------
 function setStep(n) {
   S.step = n;
@@ -45,16 +89,18 @@ function setStep(n) {
     const k = Number(b.dataset.step);
     const locked = (k === 2 && !approved) || (k === 3 && !S.feedbackDone);
     b.classList.toggle("locked", locked);
+    b.setAttribute("aria-disabled", String(locked));
     b.classList.toggle("active", k === n);
     b.classList.toggle("done", (k === 1 && approved && n > 1) || (k === 2 && S.feedbackDone && n > 2));
   });
+  showWorkspace("s" + n);
   $("veil2").classList.toggle("hidden", approved);
   $("veil3").classList.toggle("hidden", S.feedbackDone);
 }
 document.querySelectorAll(".step").forEach((b) => (b.onclick = () => {
-  if (b.classList.contains("locked")) return;
+  if (b.classList.contains("locked")) return toast((b.dataset.step === "2" ? "Approve the product facts to unlock the voice studio." : "Complete a practice session to unlock feedback."));
+  if (running || feedbackPending) return toast("Finish the current session and feedback before switching tabs.");
   setStep(Number(b.dataset.step));
-  $("s" + b.dataset.step).scrollIntoView({ behavior: "smooth", block: "start" });
 }));
 
 // ---------- step 1: products + facts ----------
@@ -68,7 +114,7 @@ function renderProducts() {
   $("products").innerHTML = S.products.map((p) => {
     const f = flavourOf(p.id);
     const st = p.approved ? ["ok", "Approved"] : p.ingested ? ["review", "Needs review"] : ["none", "Not extracted"];
-    return `<button class="pcard ${p.id === S.pid ? "sel" : ""}" data-id="${esc(p.id)}" style="--fl:${f.color}">
+    return `<button class="pcard ${p.id === S.pid ? "sel" : ""}" aria-pressed="${p.id === S.pid}" data-id="${esc(p.id)}" style="--fl:${f.color}">
       <div class="dot">${f.letter}</div><h3>${esc(p.name || f.key)}</h3><small>${esc(p.id.startsWith("PureFuel_") ? "Fictional training sample" : "Your product flyer")}</small>
       <span class="status ${st[0]}">${st[1]}</span></button>`;
   }).join("");
@@ -158,7 +204,6 @@ $("btnApprove").onclick = async () => {
     await loadProducts();
     renderFacts();
     setStep(2);
-    $("s2").scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (e) { toast("Could not approve: " + e.message); }
 };
 
@@ -198,17 +243,17 @@ $("uploadForm").onsubmit = async e => {
 async function loadLanguages() {
   const langs = await api("/api/languages");
   $("langs").innerHTML = Object.entries(langs).map(([c, l]) =>
-    `<button class="lchip ${c === S.lang ? "sel" : ""}" data-c="${c}">${esc(l.name)} <small>${esc(l.native)}${l.tier === "beta" ? " &middot; beta" : ""}</small></button>`).join("");
+    `<button class="lchip ${c === S.lang ? "sel" : ""}" aria-pressed="${c === S.lang}" data-c="${c}">${esc(l.name)} <small>${esc(l.native)}${l.tier === "beta" ? " &middot; beta" : ""}</small></button>`).join("");
   document.querySelectorAll(".lchip").forEach((b) => (b.onclick = () => {
     if (running || feedbackPending) return toast("Change language before starting your next practice.");
     S.lang = b.dataset.c;
-    document.querySelectorAll(".lchip").forEach((x) => x.classList.toggle("sel", x === b));
+    document.querySelectorAll(".lchip").forEach((x) => {x.classList.toggle("sel", x === b);x.setAttribute("aria-pressed",String(x === b));});
   }));
 }
 document.querySelectorAll("#scenario button").forEach((b) => (b.onclick = () => {
   if (running || feedbackPending) return toast("Change customer type before starting your next practice.");
   S.scenario = b.dataset.v;
-  document.querySelectorAll("#scenario button").forEach((x) => x.classList.toggle("sel", x === b));
+  document.querySelectorAll("#scenario button").forEach((x) => {x.classList.toggle("sel", x === b);x.setAttribute("aria-pressed",String(x === b));});
 }));
 
 // ---------- live practice ----------
@@ -337,7 +382,8 @@ $("btnStart").onclick = async () => {
       if (m.name==="retrieve_product_evidence") {
         $("liveActions").innerHTML=`<b>Retrieved approved flyer evidence</b>`+(result.facts||[]).slice(0,3).map(f=>`<p>${esc(f.statement)} <a target="_blank" rel="noopener" href="/api/flyer/${esc(S.sessionPid)}#page=${Number(f.source_page)}">${esc(f.id)} / p${f.source_page}</a></p>`).join("");
       } else if (result.ticket_id) {
-        $("liveActions").innerHTML=`<b>Clarification draft ${esc(result.ticket_id)}</b><p>Confirm this handoff below to place it in the manager queue.</p>`;
+        $("liveActions").innerHTML=`<b>Clarification draft ${esc(result.ticket_id)}</b><p>Review the draft in the manager queue after this session, or confirm it here.</p><button class="btn" id="confirmLiveHandoff">Confirm manager handoff</button>`;
+        $("confirmLiveHandoff").onclick=()=>ticketAction(result.ticket_id,"confirm");
         $("handoffs").open=true; loadTickets();
       }
     }
@@ -403,7 +449,6 @@ async function getFeedback(sessionId) {
   $("btnStart").disabled = true;
   S.feedbackDone = true;
   setStep(3);
-  $("s3").scrollIntoView({ behavior: "smooth", block: "start" });
   $("fbHint").textContent = "The coach is checking your pitch against the approved flyer...";
   $("fb").innerHTML = `<div class="skeleton"></div><div class="skeleton" style="width:70%"></div><div class="skeleton" style="width:85%"></div>`;
   try {
@@ -444,7 +489,6 @@ async function getFeedback(sessionId) {
 $("btnRetry").onclick = () => {
   $("btnRetry").disabled = true;
   setStep(2);
-  $("s2").scrollIntoView({ behavior: "smooth", block: "start" });
   $("btnStart").disabled = false;
   $("btnStart").click();
 };
@@ -452,7 +496,7 @@ $("btnRetry").onclick = () => {
 $("voiceMode").onchange = () => {
   if(running || feedbackPending) {$("voiceMode").value = S.liveMode || "practice"; return toast("End the current session before changing modes.");}
   S.liveMode=$("voiceMode").value;
-  $("voiceHeading").innerHTML=`<span class="n">2</span> ${S.liveMode==="assist"?"Ask your frontline copilot":"Practise with a live customer"}`;
+  $("voiceHeading").textContent=S.liveMode==="assist"?"Ask your frontline copilot":"Practise with a live customer";
   $("scenario").parentElement.classList.toggle("hidden",S.liveMode==="assist");
   $("btnStart").textContent=S.liveMode==="assist"?"Start frontline assist":"Start practice";
 };
@@ -465,7 +509,7 @@ async function loadTickets() {
   } catch(e) {toast(e.message);}
 }
 async function ticketAction(id,action,note="") {
-  try {await api(`/api/tickets/${id}`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,note})});await loadTickets();}
+  try {await api(`/api/tickets/${id}`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,note})});await loadTickets(); if(action==="confirm" && $("confirmLiveHandoff")) {$("confirmLiveHandoff").disabled=true;$("confirmLiveHandoff").textContent="Handoff confirmed";}}
   catch(e){toast(e.message);}
 }
 $("handoffs").addEventListener("toggle",()=>{if($("handoffs").open)loadTickets();});

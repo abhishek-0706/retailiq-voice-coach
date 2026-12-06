@@ -22,7 +22,10 @@ const VoiceOrb = (() => {
     orb.style.setProperty("--lvl", smooth.toFixed(3));
     orb.classList.toggle("speak", speaking);
     orb.classList.toggle("listen", listening);
-    if (running) label.textContent = speaking ? "Customer is speaking" : listening ? "Listening to you" : "Your turn, pitch the product";
+    if (running) {
+      const assist = document.getElementById("voiceMode").value === "assist";
+      label.textContent = speaking ? (assist ? "Copilot is speaking" : "Customer is speaking") : listening ? "Listening to you" : (assist ? "Ask a product question" : "Your turn, pitch the product");
+    }
     raf = requestAnimationFrame(frame);
   }
 
