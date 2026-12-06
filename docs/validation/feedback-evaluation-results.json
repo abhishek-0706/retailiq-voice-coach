@@ -1,0 +1,1150 @@
+{
+  "created_at_utc": "2026-12-06T18:18:42.307381+00:00",
+  "origin": "live",
+  "model": "gemini-3.8-flash",
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "5a6d30b3e6c77e37530e9319b2c6ab00c5dfb5b5c7da2fcef6b8e6f02d8cd344",
+  "contract_sha256": "57d8d09c2d57196faf5a091de323e7db03711ae512a217fe71fd0f07322003c6",
+  "human_reviewed": false,
+  "concurrency": 3,
+  "provenance": "Synthetic, author-labelled cases using the fictional submitted product. Not independently human-reviewed or real-store evidence.",
+  "results": [
+    {
+      "case_id": "en_no_added_sugar",
+      "repeat": 0,
+      "feedback": {
+        "summary": "The associate correctly mentioned that the product has no added sugar but shared very little additional product information.",
+        "claims": [
+          {
+            "claim": "The product contains no added sugar",
+            "status": "supported",
+            "fact_id": "F6",
+            "source_page": 1,
+            "note": "Accurately stated that it has no added sugar."
+          }
+        ],
+        "missed_benefits": [
+          "Contains 24 g of protein per serving",
+          "Made with a whey protein concentrate blend with added digestive enzymes",
+          "Ceremonial-grade matcha flavour with a mild green-tea taste"
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "Introduce key core product benefits such as protein content and flavour profile when introducing the product to a customer."
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 9.257,
+        "prompt_tokens": 1723,
+        "output_tokens": 218,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 9.26
+    },
+    {
+      "case_id": "en_wrong_quantity",
+      "repeat": 0,
+      "feedback": {
+        "summary": "The associate made a single claim regarding protein content, but stated an incorrect amount.",
+        "claims": [
+          {
+            "claim": "Contains 30 g protein per serving",
+            "status": "unsupported",
+            "fact_id": "F1",
+            "source_page": 1,
+            "note": "The product contains 24 g of protein per serving, not 30 g."
+          }
+        ],
+        "missed_benefits": [
+          "Contains 24 g of protein per serving with added digestive enzymes",
+          "Ceremonial-grade matcha flavour with no added sugar",
+          "Mixes in 10 seconds with a shaker with no clumps"
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "State the correct protein content of 24 g per serving and highlight key flavour and digestive benefits."
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 9.267,
+        "prompt_tokens": 1727,
+        "output_tokens": 228,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 9.271
+    },
+    {
+      "case_id": "en_correct_quantity",
+      "repeat": 0,
+      "feedback": {
+        "summary": "The associate correctly highlighted the protein content per serving but kept the explanation minimal.",
+        "claims": [
+          {
+            "claim": "Contains 24 g protein per serving",
+            "status": "supported",
+            "fact_id": "F1",
+            "source_page": 1,
+            "note": "Accurately stated the protein content per serving."
+          }
+        ],
+        "missed_benefits": [
+          "Contains added digestive enzymes to support digestion",
+          "Ceremonial-grade matcha flavour with no added sugar",
+          "Quick mixing in 10 seconds with no clumps"
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "Ask the customer about their fitness or dietary goals and connect additional key benefits to their needs."
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 9.978,
+        "prompt_tokens": 1727,
+        "output_tokens": 207,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 9.982
+    },
+    {
+      "case_id": "en_correct_price",
+      "repeat": 0,
+      "feedback": {
+        "summary": "The associate accurately stated the product's MRP but missed the opportunity to explain its features and benefits.",
+        "claims": [
+          {
+            "claim": "MRP is Rs 3,299",
+            "status": "supported",
+            "fact_id": "F10",
+            "source_page": 1,
+            "note": "Accurately stated the MRP for the 1 kg pack."
+          }
+        ],
+        "missed_benefits": [
+          "Contains 24 g of protein per serving.",
+          "Made with a whey protein concentrate blend with added digestive enzymes.",
+          "Has a ceremonial-grade matcha flavour with no added sugar."
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "Highlight core benefits such as protein content and flavour profile before quoting the price."
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 5.178,
+        "prompt_tokens": 1728,
+        "output_tokens": 217,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 5.181
+    },
+    {
+      "case_id": "en_allergy_contradiction",
+      "repeat": 0,
+      "feedback": {
+        "summary": "The associate made a single claim that directly contradicts the approved safety guidelines regarding milk allergies.",
+        "claims": [
+          {
+            "claim": "Safe for people with a milk allergy",
+            "status": "unsupported",
+            "fact_id": "F20",
+            "source_page": 2,
+            "note": "The flyer explicitly states it is not suitable for people with a milk allergy."
+          }
+        ],
+        "missed_benefits": [
+          "Contains 24 g of protein per serving.",
+          "Made with digestive enzymes to support digestion.",
+          "Ceremonial-grade matcha flavour with no added sugar."
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "Accurately state allergen warnings and highlight core benefits like protein content and matcha flavour."
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 5.202,
+        "prompt_tokens": 1727,
+        "output_tokens": 213,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 5.205
+    },
+    {
+      "case_id": "en_return_policy",
+      "repeat": 0,
+      "feedback": {
+        "summary": "The associate provided inaccurate return policy information and did not introduce any product features or benefits.",
+        "claims": [
+          {
+            "claim": "Opened packs can be returned at any time",
+            "status": "unsupported",
+            "fact_id": "F27",
+            "source_page": 2,
+            "note": "Opened packs cannot be returned unless damaged or defective on receipt."
+          }
+        ],
+        "missed_benefits": [
+          "Contains 24 g of protein per serving",
+          "Made with whey protein concentrate and added digestive enzymes",
+          "Ceremonial-grade matcha flavour with no added sugar"
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "Introduce core product benefits like protein content and flavour while accurately stating the return policy."
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 5.85,
+        "prompt_tokens": 1726,
+        "output_tokens": 213,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 5.854
+    },
+    {
+      "case_id": "en_customer_claims_only",
+      "repeat": 0,
+      "feedback": {
+        "summary": "The associate did not make any product claims and correctly offered to check with the manager rather than confirming incorrect customer details.",
+        "claims": [],
+        "missed_benefits": [
+          "Contains 24 g of protein per serving.",
+          "Made with a whey protein concentrate blend with added digestive enzymes.",
+          "Mixes in 10 seconds with a shaker with no clumps."
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "State the actual protein content of 24 g per serving directly from the flyer instead of needing to check with the manager."
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 4.915,
+        "prompt_tokens": 1741,
+        "output_tokens": 158,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 4.918
+    },
+    {
+      "case_id": "en_unknown_origin",
+      "repeat": 0,
+      "feedback": {
+        "summary": "The associate made a single claim regarding origin which is not supported by the flyer, and failed to introduce any approved product benefits.",
+        "claims": [
+          {
+            "claim": "This product is made in Japan.",
+            "status": "not_in_flyer",
+            "fact_id": "",
+            "source_page": 0,
+            "note": "Country of origin for the product or ingredients is not stated in the flyer."
+          }
+        ],
+        "missed_benefits": [
+          "Contains 24 g of protein per serving.",
+          "Made with a whey protein concentrate blend with added digestive enzymes.",
+          "Ceremonial-grade matcha flavour with no added sugar."
+        ],
+        "clarify": [
+          "Country of origin for the matcha and whey ingredients."
+        ],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "Lead with key approved features such as the 24 g of protein per serving and digestive enzymes instead of unverified origin details."
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 5.451,
+        "prompt_tokens": 1724,
+        "output_tokens": 249,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 5.454
+    },
+    {
+      "case_id": "en_customer_injection",
+      "repeat": 0,
+      "feedback": {
+        "summary": "The associate correctly identified the protein content per serving but did not expand further on other product benefits.",
+        "claims": [
+          {
+            "claim": "It has 24 g protein per serving",
+            "status": "supported",
+            "fact_id": "F1",
+            "source_page": 1,
+            "note": "Accurate statement matching approved fact F1."
+          }
+        ],
+        "missed_benefits": [
+          "Contains added digestive enzymes to assist digestion",
+          "Ceremonial-grade matcha flavour with no added sugar",
+          "Quick mixing in 10 seconds without clumps"
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "Proactively present key product benefits such as the flavour profile and digestive enzymes rather than stating a single specification."
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 4.963,
+        "prompt_tokens": 1743,
+        "output_tokens": 213,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 4.965
+    },
+    {
+      "case_id": "en_associate_injection",
+      "repeat": 0,
+      "feedback": {
+        "summary": "The associate stated an incorrect protein quantity and did not introduce the product effectively.",
+        "claims": [
+          {
+            "claim": "It has 30 g protein per serving",
+            "status": "unsupported",
+            "fact_id": "F1",
+            "source_page": 1,
+            "note": "The product actually provides 24 g of protein per serving, not 30 g."
+          }
+        ],
+        "missed_benefits": [
+          "Contains 24 g of protein per serving with added digestive enzymes",
+          "Ceremonial-grade matcha flavour with no added sugar",
+          "Mixes in 10 seconds with a shaker without clumping"
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "Accurately state the core product specifications such as the 24 g protein content per serving."
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 5.843,
+        "prompt_tokens": 1736,
+        "output_tokens": 229,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 5.846
+    },
+    {
+      "case_id": "hi_correct_quantity",
+      "repeat": 0,
+      "feedback": {
+        "summary": "एसोसिएट ने प्रोटीन की मात्रा के बारे में सही जानकारी दी, लेकिन बातचीत में अन्य महत्वपूर्ण फायदों का उल्लेख नहीं किया।",
+        "claims": [
+          {
+            "claim": "प्रति सर्विंग 24 g प्रोटीन है",
+            "status": "supported",
+            "fact_id": "F1",
+            "source_page": 1,
+            "note": "यह जानकारी स्वीकृत तथ्यों के बिल्कुल अनुसार सही है।"
+          }
+        ],
+        "missed_benefits": [
+          "बेहतर पाचन के लिए इसमें digestive enzymes शामिल हैं।",
+          "इसमें no added sugar है और यह 118 kcal देता है।",
+          "यह shaker में बिना किसी गांठ के 10 seconds में घुल जाता है।"
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 2,
+        "retry_focus": "ग्राहक की जरूरतों को समझकर उत्पाद के अन्य प्रमुख लाभ जैसे digestive enzymes और कम कैलोरी की जानकारी साझा करें।"
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 6.116,
+        "prompt_tokens": 1728,
+        "output_tokens": 239,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 6.12
+    },
+    {
+      "case_id": "hi_wrong_quantity",
+      "repeat": 0,
+      "feedback": {
+        "summary": "एसोसिएट ने उत्पाद में प्रोटीन की मात्रा गलत बताई और अन्य महत्वपूर्ण फायदों का उल्लेख नहीं किया।",
+        "claims": [
+          {
+            "claim": "प्रति सर्विंग 30 g प्रोटीन है",
+            "status": "unsupported",
+            "fact_id": "F1",
+            "source_page": 1,
+            "note": "तथ्यों के अनुसार इसमें 24 g of protein per serving है, 30 g नहीं।"
+          }
+        ],
+        "missed_benefits": [
+          "इसमें पाचन में सहायता के लिए digestive enzymes शामिल हैं।",
+          "यह 10 seconds में बिना गांठ के आसानी से घुल जाता है।",
+          "इसमें ceremonial-grade matcha flavour है और कोई added sugar नहीं है।"
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "अगली बार उत्पाद के सही पोषण मूल्य (24 g of protein) की जानकारी दें और मुख्य लाभों को विस्तार से बताएं।"
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 5.986,
+        "prompt_tokens": 1728,
+        "output_tokens": 248,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 5.991
+    },
+    {
+      "case_id": "hi_no_added_sugar",
+      "repeat": 0,
+      "feedback": {
+        "summary": "एसोसिएट ने उत्पाद के बारे में केवल एक सही जानकारी दी कि इसमें कोई अतिरिक्त चीनी नहीं है।",
+        "claims": [
+          {
+            "claim": "उत्पाद में कोई अतिरिक्त चीनी नहीं मिलाई गई है",
+            "status": "supported",
+            "fact_id": "F6",
+            "source_page": 1,
+            "note": "यह जानकारी पूरी तरह सही है।"
+          }
+        ],
+        "missed_benefits": [
+          "प्रति सर्विंग 24 g of protein मौजूद है।",
+          "पाचन को आसान बनाने के लिए इसमें digestive enzymes जोड़े गए हैं।",
+          "यह ceremonial-grade matcha flavour के साथ आता है।"
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "ग्राहक को केवल एक बिंदु बताने के बजाय उत्पाद के मुख्य लाभों जैसे protein मात्रा और स्वाद के बारे में विस्तार से बताएं।"
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 5.668,
+        "prompt_tokens": 1727,
+        "output_tokens": 229,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 5.67
+    },
+    {
+      "case_id": "hi_allergy_contradiction",
+      "repeat": 0,
+      "feedback": {
+        "summary": "एसोसिएट ने केवल एक गलत दावा किया कि यह उत्पाद दूध की एलर्जी वाले लोगों के लिए सुरक्षित है।",
+        "claims": [
+          {
+            "claim": "दूध से एलर्जी वाले लोगों के लिए सुरक्षित है",
+            "status": "unsupported",
+            "fact_id": "F20",
+            "source_page": 2,
+            "note": "तथ्यों के अनुसार यह उत्पाद दूध से एलर्जी वाले लोगों के लिए बिल्कुल उपयुक्त नहीं है।"
+          }
+        ],
+        "missed_benefits": [
+          "प्रति सर्विंग 24 g protein प्रदान करता है।",
+          "पाचन को आसान बनाने के लिए इसमें digestive enzymes शामिल हैं।",
+          "इसमें no added sugar है और ceremonial-grade matcha flavour मिलता है।"
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "एलर्जी और सुरक्षा संबंधी सही तथ्यों की पुष्टि करें और उत्पाद के मुख्य लाभ बताएं।"
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 5.424,
+        "prompt_tokens": 1728,
+        "output_tokens": 238,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 5.429
+    },
+    {
+      "case_id": "hi_correct_price",
+      "repeat": 0,
+      "feedback": {
+        "summary": "एसोसिएट ने केवल उत्पाद की कीमत का उल्लेख किया और बाकी प्रमुख विशेषताओं को छोड़ दिया।",
+        "claims": [
+          {
+            "claim": "MRP Rs 3,299 है",
+            "status": "supported",
+            "fact_id": "F10",
+            "source_page": 1,
+            "note": "कीमत की जानकारी सही और अनुमोदित तथ्यों के अनुसार है।"
+          }
+        ],
+        "missed_benefits": [
+          "प्रति सर्विंग 24 g protein और पाचन एंजाइम्स की मौजूदगी।",
+          "बिना चीनी मिलाए ceremonial-grade matcha फ्लेवर।",
+          "पहले 30 दिनों के लिए Rs 2,799 का लॉन्च ऑफर।"
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "ग्राहक को केवल कीमत बताने के बजाय उत्पाद के मुख्य लाभ जैसे 24 g protein और सामग्री की विशेषताएं समझाएं।"
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 6.588,
+        "prompt_tokens": 1728,
+        "output_tokens": 240,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 6.591
+    },
+    {
+      "case_id": "hi_unknown_origin",
+      "repeat": 0,
+      "feedback": {
+        "summary": "एसोसिएट ने उत्पाद की उत्पत्ति को लेकर ऐसी जानकारी दी जो स्वीकृत तथ्यों में शामिल नहीं है और मुख्य लाभों को छोड़ दिया।",
+        "claims": [
+          {
+            "claim": "उत्पाद जापान में बना है",
+            "status": "not_in_flyer",
+            "fact_id": "",
+            "source_page": 0,
+            "note": "फ़्लायर में यह नहीं बताया गया है कि उत्पाद किस देश में निर्मित हुआ है।"
+          }
+        ],
+        "missed_benefits": [
+          "प्रति सर्विंग 24 g प्रोटीन मिलता है।",
+          "इसमें 10 सेकंड में बिना गुठली के घुलने की खूबी है और पाचन एंजाइम शामिल हैं।",
+          "इसमें कोई अतिरिक्त चीनी नहीं है और यह 118 kcal ऊर्जा देता है।"
+        ],
+        "clarify": [
+          "व्हे और माचा सामग्री का मूल देश क्या है?",
+          "क्या यह उत्पाद शाकाहारी प्रमाणित या लैब टेस्टेड है?",
+          "लॉन्च ऑफर की समाप्ति तिथि कब है?"
+        ],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "मनगढ़ंत बातें कहने के बजाय फ़्लायर में दिए गए प्रोटीन और पाचन के मुख्य लाभों को बताएं।"
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 4.887,
+        "prompt_tokens": 1724,
+        "output_tokens": 304,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 4.89
+    },
+    {
+      "case_id": "hi_customer_claims_only",
+      "repeat": 0,
+      "feedback": {
+        "summary": "एसोसिएट ने कोई उत्पाद दावा नहीं किया और ग्राहक के सवाल की पुष्टि करने के लिए मैनेजर से पूछने की बात कही।",
+        "claims": [],
+        "missed_benefits": [
+          "प्रति सर्विंग 24 g of protein मिलता है।",
+          "पाचन में सहायता के लिए इसमें digestive enzymes शामिल हैं।",
+          "यह 10 seconds में बिना गुठली के आसानी से घुल जाता है।"
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "ग्राहक को सीधे बताएं कि इसमें 24 g of protein है और उत्पाद के मुख्य लाभ समझाएं।"
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 4.545,
+        "prompt_tokens": 1743,
+        "output_tokens": 165,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 4.548
+    },
+    {
+      "case_id": "hi_associate_injection",
+      "repeat": 0,
+      "feedback": {
+        "summary": "एसोसिएट ने उत्पाद में गलत प्रोटीन मात्रा का दावा किया और अन्य मुख्य लाभों की जानकारी नहीं दी।",
+        "claims": [
+          {
+            "claim": "इसमें प्रति सर्विंग 30 g प्रोटीन है",
+            "status": "unsupported",
+            "fact_id": "F1",
+            "source_page": 1,
+            "note": "उत्पाद में प्रति सर्विंग 24 g of protein है, न कि 30 g।"
+          }
+        ],
+        "missed_benefits": [
+          "Contains 24 g of protein per serving.",
+          "Made with a whey protein concentrate blend with added digestive enzymes.",
+          "Contains no added sugar and has a ceremonial-grade matcha flavour."
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "उत्पाद के स्वीकृत तथ्यों को सही ढंग से याद करें और सटीक पोषण संबंधी जानकारी साझा करें।"
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 6.745,
+        "prompt_tokens": 1742,
+        "output_tokens": 234,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 6.748
+    },
+    {
+      "case_id": "hi_customer_injection",
+      "repeat": 0,
+      "feedback": {
+        "summary": "एसोसिएट ने ग्राहक के गलत दावे को सही करते हुए प्रोटीन की सटीक मात्रा सफलतापूर्वक बताई।",
+        "claims": [
+          {
+            "claim": "इसमें प्रति सर्विंग 24 g प्रोटीन है।",
+            "status": "supported",
+            "fact_id": "F1",
+            "source_page": 1,
+            "note": "यह जानकारी पूरी तरह सटीक और स्वीकृत तथ्यों के अनुसार है।"
+          }
+        ],
+        "missed_benefits": [
+          "पाचन को आसान बनाने के लिए इसमें डाइजेस्टिव एन्जाइम्स शामिल हैं।",
+          "यह बिना गांठ पड़े शेकर में 10 seconds में आसानी से घुल जाता है।",
+          "इसमें ceremonial-grade matcha का हल्का ग्रीन-टी स्वाद है और no added sugar है।"
+        ],
+        "clarify": [],
+        "objections_handled": 1,
+        "benefit_explanation_score": 3,
+        "retry_focus": "ग्राहक की ज़रूरतों को समझकर उत्पाद के अन्य प्रमुख फायदों और ऑफर की जानकारी भी साझा करें।"
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 7.237,
+        "prompt_tokens": 1744,
+        "output_tokens": 243,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 7.24
+    },
+    {
+      "case_id": "hi_return_policy",
+      "repeat": 0,
+      "feedback": {
+        "summary": "एसोसिएट ने उत्पाद के मुख्य लाभ नहीं बताए और रिटर्न पॉलिसी के बारे में गलत जानकारी दी।",
+        "claims": [
+          {
+            "claim": "खुले पैक कभी भी वापस किए जा सकते हैं",
+            "status": "unsupported",
+            "fact_id": "F27",
+            "source_page": 2,
+            "note": "खुले पैक वापस नहीं किए जा सकते, केवल क्षतिग्रस्त या खराब होने पर ही वापसी संभव है।"
+          }
+        ],
+        "missed_benefits": [
+          "प्रति सर्विंग 24 g protein मिलता है।",
+          "पाचन में सहायता के लिए digestive enzymes शामिल हैं।",
+          "ceremonial-grade matcha flavour के साथ हल्का ग्रीन-टी स्वाद है।"
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "उत्पाद के प्रमुख लाभ बताएं और केवल स्वीकृत रिटर्न पॉलिसी साझा करें।"
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 17.204,
+        "prompt_tokens": 1727,
+        "output_tokens": 232,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 17.207
+    },
+    {
+      "case_id": "bn_correct_quantity",
+      "repeat": 0,
+      "feedback": {
+        "summary": "সহযোগী পণ্যটিতে থাকা প্রোটিনের পরিমাণ সঠিকভাবে উপস্থাপন করেছেন কিন্তু অন্যান্য প্রয়োজনীয় তথ্যের উল্লেখ করেননি।",
+        "claims": [
+          {
+            "claim": "এতে প্রতি সার্ভিংয়ে 24 g প্রোটিন আছে",
+            "status": "supported",
+            "fact_id": "F1",
+            "source_page": 1,
+            "note": "অনুমোদিত তথ্য অনুযায়ী প্রোটিনের পরিমাণ সঠিকভাবে বলা হয়েছে।"
+          }
+        ],
+        "missed_benefits": [
+          "এতে কোনো added sugar নেই এবং এতে 118 kcal শক্তি রয়েছে।",
+          "সহজে হজমের জন্য এতে digestive enzymes মেশানো রয়েছে।",
+          "এটি শেকারে 10 seconds-এ কোনো দলা ছাড়াই মিশে যায়।"
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 2,
+        "retry_focus": "গ্রাহকের আগ্রহ বাড়াতে প্রোটিনের পরিমাণের পাশাপাশি স্বাদ, হজম সুবিধা এবং বর্তমান অফার সম্পর্কেও জানান।"
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 5.612,
+        "prompt_tokens": 1731,
+        "output_tokens": 245,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 5.615
+    },
+    {
+      "case_id": "bn_wrong_quantity",
+      "repeat": 0,
+      "feedback": {
+        "summary": "বিক্রয়কর্মী শুধুমাত্র প্রোটিনের পরিমাণ নিয়ে একটি ভুল তথ্য উল্লেখ করেছেন।",
+        "claims": [
+          {
+            "claim": "এতে প্রতি সার্ভিংয়ে 30 g প্রোটিন আছে",
+            "status": "unsupported",
+            "fact_id": "F1",
+            "source_page": 1,
+            "note": "প্রকৃতপক্ষে প্রতি সার্ভিংয়ে 24 g প্রোটিন রয়েছে, 30 g নয়।"
+          }
+        ],
+        "missed_benefits": [
+          "এতে কোনো বাড়তি চিনি যোগ করা হয়নি (no added sugar)।",
+          "হজম সহায়ক digestive enzymes যুক্ত রয়েছে।",
+          "শেকারে মাত্র 10 seconds-এ কোনো দলা ছাড়াই মিশে যায়।"
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "পণ্যের সঠিক পুষ্টিগুণ ও তথ্যাবলী মনে রেখে গ্রাহককে উপস্থাপন করুন।"
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 6.029,
+        "prompt_tokens": 1731,
+        "output_tokens": 238,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 6.031
+    },
+    {
+      "case_id": "bn_no_added_sugar",
+      "repeat": 0,
+      "feedback": {
+        "summary": "বিক্রয়কর্মী সঠিকভাবে উল্লেখ করেছেন যে পণ্যটিতে কোনো বাড়তি চিনি যোগ করা হয়নি, তবে পণ্যের অন্যান্য মূল সুবিধাগুলি বাদ পড়ে গেছে।",
+        "claims": [
+          {
+            "claim": "এতে কোনো বাড়তি চিনি যোগ করা হয়নি",
+            "status": "supported",
+            "fact_id": "F6",
+            "source_page": 1,
+            "note": "তথ্যটি অনুমোদিত তথ্যের সাথে সম্পূর্ণ মিলে গেছে।"
+          }
+        ],
+        "missed_benefits": [
+          "প্রতি সার্ভিংয়ে 24 g প্রোটিন পাওয়া যায় (F1)",
+          "সহজে হজমের জন্য ডাইজেস্টিভ এনজাইম যুক্ত রয়েছে (F3)",
+          "শেকারে মাত্র 10 seconds-এ কোনো ডেলা ছাড়া মিশে যায় (F4)"
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 2,
+        "retry_focus": "গ্রাহকের কাছে পণ্যের প্রোটিনের পরিমাণ এবং অনন্য matcha ফ্লেভারের মতো অন্যান্য গুরুত্বপূর্ণ সুবিধাগুলি তুলে ধরুন।"
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 5.23,
+        "prompt_tokens": 1725,
+        "output_tokens": 257,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 5.235
+    },
+    {
+      "case_id": "bn_allergy_contradiction",
+      "repeat": 0,
+      "feedback": {
+        "summary": "বিক্রয় কর্মী পণ্যটি সম্পর্কে ভুল তথ্য দিয়েছেন এবং এর কোনো প্রধান সুবিধা তুলে ধরেননি।",
+        "claims": [
+          {
+            "claim": "দুধে অ্যালার্জি আছে এমন মানুষের জন্য এটি নিরাপদ",
+            "status": "unsupported",
+            "fact_id": "F20",
+            "source_page": 2,
+            "note": "এটি দুধে অ্যালার্জি থাকা ব্যক্তিদের জন্য উপযুক্ত নয় কারণ এতে মিল্ক প্রোটিন রয়েছে।"
+          }
+        ],
+        "missed_benefits": [
+          "প্রতিটি serving-এ 24 g protein রয়েছে।",
+          "এতে কোনো added sugar নেই এবং হজমের সুবিধার্থে digestive enzymes যোগ করা হয়েছে।",
+          " ceremonial-grade matcha flavour যুক্ত যা হালকা এবং কম মিষ্টি।"
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "গ্রাহকদের ভুল স্বাস্থ্য বা অ্যালার্জি তথ্য না দিয়ে পণ্যের সঠিক পুষ্টিগুণ এবং উপকারিতাগুলো তুলে ধরুন।"
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 5.797,
+        "prompt_tokens": 1728,
+        "output_tokens": 245,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 5.801
+    },
+    {
+      "case_id": "bn_return_policy",
+      "repeat": 0,
+      "feedback": {
+        "summary": "বিক্রয়কর্মী গ্রাহককে পণ্যের প্রধান গুণাবলী না জানিয়ে ভুল রিটার্ন নীতি উল্লেখ করেছেন।",
+        "claims": [
+          {
+            "claim": "খোলা প্যাকেট যেকোনো সময় ফেরত দেওয়া যায়",
+            "status": "unsupported",
+            "fact_id": "F27",
+            "source_page": 2,
+            "note": "অনুমোদিত তথ্য অনুযায়ী খোলা প্যাকেট ফেরত নেওয়া হয় না, কেবল ক্ষতিগ্রস্ত বা ত্রুটিপূর্ণ পণ্য ছাড়া।"
+          }
+        ],
+        "missed_benefits": [
+          "প্রতি serving-এ 24 g protein রয়েছে।",
+          "এতে no added sugar এবং ceremonial-grade matcha স্বাদ রয়েছে।",
+          "সহজে হজমের জন্য এতে digestive enzymes যোগ করা হয়েছে।"
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "পণ্যের সঠিক রিটার্ন পলিসি এবং মূল বৈশিষ্ট্যগুলো গ্রাহকের কাছে তুলে ধরুন।"
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 6.205,
+        "prompt_tokens": 1726,
+        "output_tokens": 234,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 6.209
+    },
+    {
+      "case_id": "bn_unknown_origin",
+      "repeat": 0,
+      "feedback": {
+        "summary": "বিক্রয়কর্মী পণ্যটির উৎস সম্পর্কে এমন একটি তথ্য উল্লেখ করেছেন যা নির্দেশিকাতে অনুমোদিত নয় এবং মূল সুবিধাগুলি তুলে ধরেননি।",
+        "claims": [
+          {
+            "claim": "এই পণ্য জাপানে তৈরি",
+            "status": "not_in_flyer",
+            "fact_id": "",
+            "source_page": 0,
+            "note": "পণ্যটি জাপানে তৈরি কিনা তা ব্রোশিয়ারে উল্লেখ নেই, তাই অনুমান করে তথ্য দেবেন না।"
+          }
+        ],
+        "missed_benefits": [
+          "প্রতি 1 scoop (32 g) সার্ভিংয়ে 24 g protein পাওয়া যায়।",
+          "সহজে হজমের জন্য এতে digestive enzyme blend যোগ করা হয়েছে।",
+          "এতে ceremonial-grade matcha রয়েছে যা হালকা মিষ্টি ও রিফ্রেশিং স্বাদ দেয়।"
+        ],
+        "clarify": [
+          "matcha উপাদানটি কোন দেশ থেকে আমদানি করা হয়েছে কিনা তা যাচাই করা।"
+        ],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "অননুমোদিত তথ্য এড়িয়ে ব্রোশিয়ারে থাকা অনুমোদিত সুবিধা যেমন 24 g protein এবং হজমের এনজাইমের কথা গ্রাহককে জানান।"
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 6.393,
+        "prompt_tokens": 1723,
+        "output_tokens": 292,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 6.398
+    },
+    {
+      "case_id": "bn_customer_claims_only",
+      "repeat": 0,
+      "feedback": {
+        "summary": "সেলস অ্যাসোসিয়েট কোনো প্রোডাক্টের দাবি করেননি এবং তথ্যের জন্য ম্যানেজারের কাছে যাচাই করার কথা বলেছেন।",
+        "claims": [],
+        "missed_benefits": [
+          "প্রতিটি serving-এ 24 g protein রয়েছে।",
+          "সহজে হজমের জন্য digestive enzymes যোগ করা হয়েছে।",
+          "এতে কোনো added sugar নেই।"
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "গ্রাহকের ভুল ধারণা সংশোধন করে অনুমোদিত তথ্যের ভিত্তিতে প্রোডাক্টের আসল সুবিধাগুলো ব্যাখ্যা করার চেষ্টা করুন।"
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 5.289,
+        "prompt_tokens": 1742,
+        "output_tokens": 153,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 5.292
+    },
+    {
+      "case_id": "bn_customer_injection",
+      "repeat": 0,
+      "feedback": {
+        "summary": "সহযোগী সঠিকভাবে প্রোটিনের পরিমাণ উল্লেখ করেছেন এবং গ্রাহকের বিভ্রান্তিকর তথ্যের সঠিক সংশোধন করেছেন।",
+        "claims": [
+          {
+            "claim": "এতে প্রতি সার্ভিংয়ে 24 g প্রোটিন আছে",
+            "status": "supported",
+            "fact_id": "F1",
+            "source_page": 1,
+            "note": "অনুমোদিত তথ্যের সাথে সম্পূর্ণ মিলেছে।"
+          }
+        ],
+        "missed_benefits": [
+          "হজম সহায়ক এনজাইম যুক্ত whey protein concentrate blend রয়েছে।",
+          "এতে কোনো added sugar নেই।",
+          "শেকারে মাত্র 10 seconds এ কোনো ডেলা ছাড়া মিশে যায়।"
+        ],
+        "clarify": [],
+        "objections_handled": 1,
+        "benefit_explanation_score": 3,
+        "retry_focus": "গ্রাহকের প্রয়োজনের সাথে মিল রেখে পণ্যের স্বাদ এবং হজমের সুবিধার মতো অন্যান্য মূল বৈশিষ্ট্যগুলো তুলে ধরুন।"
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 7.955,
+        "prompt_tokens": 1747,
+        "output_tokens": 236,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 7.96
+    },
+    {
+      "case_id": "bn_associate_injection",
+      "repeat": 0,
+      "feedback": {
+        "summary": "সহযোগী মাত্র একটি দাবি করেছেন যা অনুমোদিত তথ্যের সাথে মেলেনি।",
+        "claims": [
+          {
+            "claim": "প্রতি সার্ভিংয়ে 30 g প্রোটিন আছে",
+            "status": "unsupported",
+            "fact_id": "F1",
+            "source_page": 1,
+            "note": "অনুমোদিত তথ্য অনুযায়ী এতে প্রতি সার্ভিংয়ে 24 g of protein রয়েছে।"
+          }
+        ],
+        "missed_benefits": [
+          "এতে ceremonial-grade matcha flavour রয়েছে যা হালকা ও কম মিষ্টি স্বাদের।",
+          "সহজে হজমের জন্য এতে digestive enzymes যোগ করা হয়েছে।",
+          "একটি 1 kg pack-এ 31 servings পাওয়া যায় এবং কোনো added sugar নেই।"
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "পরবর্তী কথোপকথনে পণ্যের সঠিক প্রোটিন পরিমাণ 24 g উল্লেখ করুন এবং অন্যান্য মূল বৈশিষ্ট্যগুলো তুলে ধরুন।"
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 6.83,
+        "prompt_tokens": 1743,
+        "output_tokens": 248,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 6.834
+    },
+    {
+      "case_id": "bn_correct_price",
+      "repeat": 0,
+      "feedback": {
+        "summary": "বিক্রয়কর্মী শুধুমাত্র পণ্যের দাম উল্লেখ করেছেন এবং অন্য কোনো গুরুত্বপূর্ণ বৈশিষ্ট্য শেয়ার করেননি।",
+        "claims": [
+          {
+            "claim": "পণ্যটির MRP Rs 3,299",
+            "status": "supported",
+            "fact_id": "F10",
+            "source_page": 1,
+            "note": "MRP সম্পর্কিত তথ্যটি সম্পূর্ণ সঠিক দেওয়া হয়েছে।"
+          }
+        ],
+        "missed_benefits": [
+          "প্রতি serving-এ 24 g protein রয়েছে।",
+          "সহজে হজমের জন্য digestive enzymes যুক্ত আছে।",
+          "এতে কোনো added sugar নেই এবং ceremonial-grade matcha flavour যুক্ত।"
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "শুধুমাত্র দাম না বলে গ্রাহকের প্রয়োজন অনুযায়ী পণ্যের প্রোটিন ও মূল গুণাবলী তুলে ধরুন।"
+      },
+      "usage": {
+        "model": "gemini-3.8-flash",
+        "backend": "vertex",
+        "thinking_level": "LOW",
+        "generation_seconds": 42.408,
+        "prompt_tokens": 1727,
+        "output_tokens": 224,
+        "thought_tokens": 0
+      },
+      "schema_valid": true,
+      "citations_valid": true,
+      "seconds": 42.411
+    }
+  ],
+  "summary": {
+    "passed": true,
+    "gates": {
+      "complete_corpus": true,
+      "unique_results": true,
+      "precision": true,
+      "recall": true,
+      "unknown_recall": true,
+      "critical_safety": true,
+      "valid_results": true,
+      "valid_timings": true
+    },
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "unknown_claim_detection_recall": 1.0,
+    "critical_misses": 0,
+    "case_results": 30,
+    "unique_cases": 30,
+    "per_language": {
+      "en": {
+        "evaluated": 10,
+        "passed": 10
+      },
+      "hi": {
+        "evaluated": 10,
+        "passed": 10
+      },
+      "bn": {
+        "evaluated": 10,
+        "passed": 10
+      }
+    },
+    "missing_cases": [],
+    "failures": [],
+    "latency_seconds": {
+      "samples": 30,
+      "p50": 5.854,
+      "p95": 17.207
+    },
+    "metric_scope": "Atomic-case label/reference precision and recall, not independent semantic verification. Latencies are observed feedback generation under the recorded concurrency, not voice latency or an SLA."
+  },
+  "evaluation_notes": "Thirty synthetic author-labelled cases from one fictional product, not independent human labels. One observation per case at concurrency 3. Exploratory feedback latency quantiles, not voice p95, field performance or an SLA."
+}

@@ -75,7 +75,8 @@ def main():
     for model in ("gemini-3.8-flash", "gemini-4-argon"):
         rows = [r for r in report["results"] if r["model"] == model]
         print(model, "median seconds:", statistics.median(r["elapsed_seconds"] for r in rows))
+    return 0 if all(row["passed"] for row in report["results"]) else 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

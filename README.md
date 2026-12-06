@@ -121,7 +121,7 @@ python -m tools.live_flow_check
 python -m tools.probe_live Tamil
 ```
 
-The current regression suite has 52 tests. Feedback checks cover concurrent-request coalescing, complete context preservation, supported model settings and date-sensitive pricing. Browser checks verified the elapsed waiting timer, cached feedback message and error recovery. The post-submission [code-quality review](docs/validation/code-quality-review.json) covers product-response races, SDK cleanup, voice cancellation, CSV export safety, unknown model prices and chronological readiness. Runtime dependency audit: 35 resolved packages, no known vulnerabilities reported at review time. CI enforces correctness lint, dependency consistency and regression tests. The submitted deck and video remain their recorded snapshots. Only `tests/` is collected by pytest; live API probe scripts do not run by accident. Test results and live-check evidence are in [docs/validation](docs/validation). Synthetic inputs are labelled.
+The current regression suite has 69 tests. Feedback checks cover concurrent-request coalescing, complete context preservation, supported model settings and date-sensitive pricing. Browser checks verified the elapsed waiting timer, cached feedback message and error recovery. The post-submission [code-quality review](docs/validation/code-quality-review.json) covers product-response races, SDK cleanup, voice cancellation, CSV export safety, unknown model prices and chronological readiness. Runtime dependency audit: 35 resolved packages, no known vulnerabilities reported at review time. CI enforces correctness lint, dependency consistency and regression tests. The submitted deck and video remain their recorded snapshots. Only `tests/` is collected by pytest; live API probe scripts do not run by accident. Test results and live-check evidence are in [docs/validation](docs/validation). Synthetic inputs are labelled.
 
 ## Deploy
 
@@ -141,3 +141,15 @@ No API keys, Cloud-credit coupons, virtual environments, prior private sessions 
 - [Live capabilities: transcription, interruption and language support](https://aistudio.google.com/docs/live-api/capabilities)
 - [Gemini API pricing](https://aistudio.google.com/docs/pricing)
 - [ADL xAPI specification](https://github.com/adlnet/xAPI-Spec)
+
+## AI evaluation and public-demo safeguards
+
+A versioned 30-case synthetic English/Hindi/Bengali corpus now tests quantities, pricing, allergy and return-policy contradictions, unknown details, customer-role separation and prompt-injection attempts. The live [evaluation report](docs/validation/feedback-evaluation-results.json) passed 30/30 reference/status checks. These cases are author-labelled and still await independent human review; this is not a general accuracy or field-validation claim.
+
+The harness reports reference/label precision, recall, F1, unknown-claim detection, critical safety misses, per-language pass counts and feedback-generation p50/p95. At concurrency 3 the observed p50 was 5.854 s, p95 17.207 s and maximum 42.411 s over 30 calls. These are exploratory feedback timings, separate from the recorded voice measurements. CI replays the saved live outputs and fails on quality thresholds, critical misses, missing/duplicate cases, invalid citations, or changed dataset/prompt/generation settings. It also requires the report model to match the documented hosted model. Fresh live calls remain an explicit paid opt-in.
+
+Commands and limitations: [evaluation instructions](examples/evaluation/README.txt). A strict human-review gate is available and currently blocks because independent review is pending.
+
+Judge access stays public. Same-origin checks protect browser mutations and WebSockets; process-local quotas allow 20 paid request attempts per client address/hour, 60 total/hour and 8 extractions/hour. HTTP quota responses include Retry-After. Limits are configurable via RETAILIQ_PAID_REQUESTS_PER_CLIENT, RETAILIQ_PAID_REQUESTS_PER_HOUR and RETAILIQ_EXTRACTIONS_PER_HOUR. Quotas reset on a process restart and are not durable per-user limits or a billing cap. A proxy may share a client address.
+
+Structured request logs contain a generated request ID, endpoint category, status and elapsed time; request bodies, query strings and raw client addresses are excluded. This adds correlation and request monitoring, not full distributed tracing or automated drift detection. Authenticated roles, tenant isolation, durable quotas, fluent human review and real-store evaluation remain deployment/pilot requirements. The submitted PDF and video are unchanged.

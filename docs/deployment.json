@@ -19,5 +19,13 @@
   "budget_alert_monthly_amount": 5000,
   "budget_excludes_credits": true,
   "feedback_thinking_level": "LOW",
-  "serving_revision": "retailiq-voice-coach-00015-veq"
+  "serving_revision": "retailiq-voice-coach-00017-yeq",
+  "public_demo_guardrails": {
+    "same_origin_writes": true,
+    "paid_requests_per_client_per_hour": 20,
+    "paid_requests_per_process_per_hour": 60,
+    "extractions_per_process_per_hour": 8,
+    "request_logs": "generated ID, category, status and elapsed time",
+    "quota_persistence": "process-local; resets on restart; not a billing cap"
+  }
 }

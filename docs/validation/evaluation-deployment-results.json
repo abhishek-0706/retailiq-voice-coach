@@ -1,0 +1,21 @@
+{
+  "url": "https://evaluation-check---retailiq-voice-coach-zcnfunoaha-el.a.run.app",
+  "checked_at_utc": "2026-12-06T18:25:26.256879+00:00",
+  "checks": [
+    "Same credited project, runtime service account and final models",
+    "Verified rates and unchanged known-model planning estimate",
+    "Submitted video remains available with range playback"
+  ],
+  "passed": true,
+  "safeguards": {
+    "cross_origin_write_status": 403,
+    "same_origin_reaches_validation_status": 400,
+    "request_id_header": true,
+    "same_origin_websocket_reaches_validation": true,
+    "provider_calls": 0,
+    "quota_blocking": "Covered by isolated HTTP/concurrency tests; shared preview quota was not exhausted."
+  },
+  "public_url": "https://retailiq-voice-coach-zcnfunoaha-el.a.run.app",
+  "serving_revision": "retailiq-voice-coach-00017-yeq",
+  "public_headers_verified": true
+}

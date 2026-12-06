@@ -13,17 +13,20 @@ from pydantic import BaseModel
 from . import config, facts_store
 from .ingest import FactPack, validate_source_pages
 from .languages import LANGUAGES
+from .guardrails import PublicDemoGuardrails, budget
 
 log = logging.getLogger(__name__)
 
 
 @asynccontextmanager
 async def lifespan(app):
+    budget.reset()
     facts_store.seed_samples()
     yield
 
 
 app = FastAPI(title="RetailIQ Voice Coach", version="1.0.0", lifespan=lifespan)
+app.add_middleware(PublicDemoGuardrails)
 
 
 def safe_id(value):
