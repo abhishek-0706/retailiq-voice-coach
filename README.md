@@ -43,7 +43,7 @@ Open http://localhost:8080 in Chrome or Edge. Allow the microphone and use headp
 
 Without an API key you can inspect the interface, sample facts, source PDFs and economics scenario. Extraction, real-time voice and feedback require either a configured local key or Vertex AI project access through ADC. Errors do not silently fall back to canned AI responses.
 
-Defaults are configurable in `.env`: `FACTS_MODEL=gemini-3.5-flash-lite`, `FEEDBACK_MODEL=gemini-3.5-flash-lite`, `LIVE_MODEL=gemini-4-live`, `LIVE_VOICE=Fola`, `MAX_SESSION_SECONDS=90`. Confirm availability for your account with `python -m tools.list_models` and `python -m tools.probe_live English`.
+Defaults are configurable in `.env`. The shipped values are for **local development against an AI Studio API key**: `FACTS_MODEL=gemini-3.5-flash-lite`, `FEEDBACK_MODEL=gemini-3.5-flash-lite`, `LIVE_MODEL=gemini-4-live`, `LIVE_VOICE=Fola`, `MAX_SESSION_SECONDS=90`. The **hosted Cloud Run deployment described above runs a different set** — `FACTS_MODEL=gemini-4-argon`, `FEEDBACK_MODEL=gemini-4-argon`, `LIVE_MODEL=gemini-3.8-live`, `LIVE_VOICE=Aoede` — because those are the models available to this project through Vertex AI. Model availability differs by account and endpoint, so confirm yours with `python -m tools.list_models` and `python -m tools.probe_live English` rather than assuming either set works.
 
 ## Demonstration
 
