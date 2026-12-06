@@ -1,0 +1,20 @@
+{
+  "url": "https://quality-check---retailiq-voice-coach-zcnfunoaha-el.a.run.app",
+  "checked_at_utc": "2026-12-06T17:37:57.888125+00:00",
+  "checks": [
+    "Same credited project, runtime service account and final models",
+    "Verified rates and unchanged known-model planning estimate",
+    "Submitted video remains available with range playback",
+    "Actual Vertex voice greeting, clean End, SDK cleanup and session persistence"
+  ],
+  "voice_lifecycle": {
+    "passed": true,
+    "session_id": "sd1d0cb1ec772478d9d69923f89249c51",
+    "audio_bytes": 208802,
+    "transcript_fragments": 5,
+    "method": "Waited for a complete Hindi model greeting, then ended normally; verified saved session. No user speech or feedback generation. Not a latency benchmark.",
+    "test_data": "Unique synthetic lifecycle test; no original fact approvals or existing sessions were changed.",
+    "test_record_removed_after_check": true
+  },
+  "passed": true
+}

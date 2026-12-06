@@ -1,9 +1,8 @@
 """Capture the genuine app flows for the narrated Hindi/Bengali demo."""
-import base64,json,time,wave,subprocess,os
+import base64,json,time,wave,os
 from pathlib import Path
 from array import array
 from playwright.sync_api import sync_playwright
-import imageio_ffmpeg
 ROOT=Path(__file__).resolve().parent.parent
 OUT=ROOT/"artifacts/video_v4";OUT.mkdir(parents=True,exist_ok=True)
 AUDIO=ROOT/"artifacts/video_v3/audio"

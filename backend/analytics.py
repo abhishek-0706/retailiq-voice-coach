@@ -2,8 +2,9 @@
 import csv
 import io
 import json
+from datetime import datetime
 
-from . import config, facts_store
+from . import facts_store
 from .economics import live_cost, text_cost, text_rates, planning_scenario, PRICING_SOURCE, VERIFIED_ON, LIVE_RATES, TEXT_RATES
 
 
@@ -14,10 +15,17 @@ def _sessions() -> list[dict]:
             out.append(json.loads(p.read_text(encoding="utf-8")))
         except (OSError, ValueError):
             continue
-    return out
+    # Feedback writes change file mtime; attempts follow when practice occurred.
+    def practice_time(session):
+        try:
+            return datetime.fromisoformat(session.get("created_at", "")).timestamp()
+        except (ValueError, TypeError, OverflowError):
+            return 0
+    return sorted(out, key=practice_time)
 
 
 def cost_report() -> dict:
+    plan = planning_scenario()
     rows = []
     for s in _sessions():
         live = s.get("live_usage", {}) or {}
@@ -38,8 +46,8 @@ def cost_report() -> dict:
         })
     done = [r for r in rows if r["completed_with_feedback"]]
     return {
-        "rates_configured": True,
-        "planning_scenario": planning_scenario(),
+        "rates_configured": plan["rates_configured"],
+        "planning_scenario": plan,
         "pricing_source": PRICING_SOURCE, "rates_verified_on": VERIFIED_ON,
         "estimate_basis": "Measured streamed-audio duration plus model-reported feedback tokens. Live text/context, hosting and ingestion excluded from session estimates.",
         "published_rates": {"live": LIVE_RATES, "text_per_million": {**TEXT_RATES, "gemini-3.8-flash": text_rates("gemini-3.8-flash")}},
@@ -93,7 +101,8 @@ def readiness_csv() -> str:
     w = csv.DictWriter(buf, fieldnames=cols)
     w.writeheader()
     # Defend spreadsheet imports from formula injection in model-generated feedback.
-    safe = [{k: ("'"+v if isinstance(v, str) and v.startswith(("=", "+", "-", "@")) else v)
+    safe = [{k: ("'"+v if isinstance(v, str) and
+                 (v.startswith(("\t", "\r", "\n")) or v.lstrip().startswith(("=", "+", "-", "@"))) else v)
              for k, v in row.items()} for row in recs]
     w.writerows(safe)
     return buf.getvalue()

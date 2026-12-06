@@ -31,6 +31,7 @@ const CATS = {
 const CAT_ORDER = ["feature", "benefit", "price", "offer", "nutrition", "ingredient", "usage", "storage", "other"];
 
 const S = { products: [], pid: null, rec: null, lang: "ta", scenario: "hurried", sessionPid: null, step: 1, feedbackDone: false };
+let factsLoadVersion = 0;
 
 function flavourOf(id) {
   const key = id.replace("PureFuel_Whey_", "");
@@ -135,15 +136,25 @@ async function selectProduct(id) {
 
 async function loadFacts() {
   const id = S.pid;
+  const version = ++factsLoadVersion;
   $("flyerFrame").src = `/api/flyer/${id}`;
   $("flyerLink").href = `/api/flyer/${id}`;
   S.rec = null;
-  try { S.rec = await api(`/api/facts/${id}`); } catch (e) { /* not extracted yet */ }
+  $("btnApprove").disabled = $("btnSaveFacts").disabled = $("btnStart").disabled = true;
+  $("factEditor").classList.add("hidden");
+  $("missing").classList.add("hidden");
+  $("facts").innerHTML = `<p class="note">Loading product facts...</p>`;
+  $("factsStatus").textContent = "Loading product facts...";
+  let record = null;
+  try { record = await api(`/api/facts/${id}`); } catch (e) { /* not extracted yet */ }
+  if (S.pid !== id || version !== factsLoadVersion) return;
+  S.rec = record;
   renderFacts();
 }
 
 function renderFacts() {
   const r = S.rec;
+  $("btnSaveFacts").disabled = !r;
   $("factEditor").classList.toggle("hidden", !r);
   if (r) renderEditor();
   if (!r) {
@@ -178,6 +189,7 @@ function renderFacts() {
 
 $("btnIngest").onclick = async () => {
   if (running || feedbackPending) return toast("Finish the current session first.");
+  const id = S.pid, version = factsLoadVersion;
   S.feedbackDone = false;
   $("sessionExports").classList.add("hidden");
   $("btnIngest").disabled = true;
@@ -185,23 +197,30 @@ $("btnIngest").onclick = async () => {
   $("facts").innerHTML = `<div class="group"><div class="skeleton"></div><div class="skeleton" style="width:80%"></div><div class="skeleton" style="width:90%"></div><div class="skeleton" style="width:60%"></div></div>`;
   $("factsStatus").textContent = "Gemini is reading the flyer...";
   try {
-    await api(`/api/ingest/${S.pid}`, { method: "POST" });
+    await api(`/api/ingest/${id}`, { method: "POST" });
+    if (S.pid !== id || version !== factsLoadVersion) return;
     await loadProducts();
+    if (S.pid !== id || version !== factsLoadVersion) return;
     await loadFacts();
   } catch (e) {
     toast("Extraction failed: " + e.message);
     renderFacts();
   }
-  $("btnIngest").disabled = false;
+  finally { $("btnIngest").disabled = false; }
 };
 
 $("btnApprove").onclick = async () => {
+  if (!S.rec) return;
+  const id = S.pid, version = factsLoadVersion;
   try {
-    S.rec = await api(`/api/facts/${S.pid}`, {
+    const record = await api(`/api/facts/${id}`, {
       method: "PUT", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ pack: S.rec.pack, approved: true }),
     });
+    if (S.pid !== id || version !== factsLoadVersion) return;
+    S.rec = record;
     await loadProducts();
+    if (S.pid !== id || version !== factsLoadVersion) return;
     renderFacts();
     setStep(2);
   } catch (e) { toast("Could not approve: " + e.message); }
@@ -213,6 +232,8 @@ function renderEditor() {
 }
 $("btnSaveFacts").onclick = async () => {
   if (running || feedbackPending) return toast("Finish the current session first.");
+  if (!S.rec) return;
+  const id = S.pid, version = factsLoadVersion;
   const pack = structuredClone(S.rec.pack);
   pack.product_name = $("editName").value.trim();
   document.querySelectorAll(".edit-fact").forEach(el=>{
@@ -220,9 +241,13 @@ $("btnSaveFacts").onclick = async () => {
     el.querySelectorAll("[data-field]").forEach(input=>f[input.dataset.field] = input.dataset.field==="source_page" ? Number(input.value) : input.value.trim());
   });
   try {
-    S.rec = await api(`/api/facts/${S.pid}`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({pack,approved:false})});
+    const record = await api(`/api/facts/${id}`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({pack,approved:false})});
+    if (S.pid !== id || version !== factsLoadVersion) return;
+    S.rec = record;
     S.feedbackDone=false; $("sessionExports").classList.add("hidden");
-    await loadProducts(); renderFacts(); setStep(1); toast("Saved. Review the source, then approve the updated facts.");
+    await loadProducts();
+    if (S.pid !== id || version !== factsLoadVersion) return;
+    renderFacts(); setStep(1); toast("Saved. Review the source, then approve the updated facts.");
   } catch(e) {toast("Could not save: "+e.message);}
 };
 $("uploadForm").onsubmit = async e => {
@@ -554,7 +579,9 @@ $("insights").addEventListener("toggle", async () => {
   try {
     const c = await api("/api/cost");
     const plan = c.planning_scenario;
-    $("planningCost").innerHTML = `<b>Planning scenario: $${plan.estimated_model_cost_per_practice_usd.toFixed(4)} per 90-second practice</b><p>90s input audio, 45s customer audio, text context, feedback and 1/50 of flyer extraction. About $${plan.estimated_1000_practices_usd.toFixed(2)} per 1,000 practices. This is a model-cost estimate, not measured spend; hosting, taxes, retries and extra context are excluded.</p><a href="${esc(c.pricing_source)}" target="_blank" rel="noopener">Rates verified ${esc(c.rates_verified_on)}</a>`;
+    $("planningCost").innerHTML = plan.estimated_model_cost_per_practice_usd == null
+      ? `<b>Planning estimate unavailable</b><p>A configured model has no verified rate. Its price has not been estimated.</p>`
+      : `<b>Planning scenario: $${plan.estimated_model_cost_per_practice_usd.toFixed(4)} per 90-second practice</b><p>90s input audio, 45s customer audio, text context, feedback and 1/50 of flyer extraction. About $${plan.estimated_1000_practices_usd.toFixed(2)} per 1,000 practices. This is a model-cost estimate, not measured spend; hosting, taxes, retries and extra context are excluded.</p><a href="${esc(c.pricing_source)}" target="_blank" rel="noopener">Rates verified ${esc(c.rates_verified_on)}</a>`;
     const readiness = await api("/api/readiness");
     $("readinessBody").innerHTML = `<h3 style="margin-top:16px">Practice history</h3><p class="note">Formative readiness indicators for trainer review; completion does not certify competence.</p>` + (readiness.length ? `<table class="mini"><tr><th>Associate</th><th>Language</th><th>Attempt</th><th>Claims supported</th><th>Environment</th><th>Follow-up</th></tr>${readiness.slice(-10).reverse().map(r=>`<tr><td>${esc(r.learner_id)}</td><td>${esc(r.language)}</td><td>${r.attempt}</td><td>${r.fact_accuracy_pct ?? "-"}%</td><td>${esc(r.environment)}</td><td>${esc(r.retry_focus)}</td></tr>`).join("")}</table>` : `<p class="note">Complete a practice to see learner-specific history and export a readiness record.</p>`);
     const rows = c.sessions.slice(-8).reverse().map((s) => `<tr><td>${esc(s.language)}</td><td>${esc(String(s.product_id).replace("PureFuel_Whey_", ""))}</td><td>${s.duration_s}s</td><td>${s.live_tokens}</td><td>${s.feedback_tokens}</td><td>${s.cost_total_usd != null ? "$" + s.cost_total_usd + " est." : "unavailable"}</td></tr>`).join("");

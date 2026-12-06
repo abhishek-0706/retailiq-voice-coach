@@ -1,7 +1,7 @@
 """Deploy a tested prototype to a dedicated Google Cloud project.
 Only --apply changes resources or billing. Hosted model calls use Vertex AI and the runtime service account.
 """
-import argparse,json,os,re,shutil,subprocess,sys,time
+import argparse,json,os,re,shutil,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 

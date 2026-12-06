@@ -1,5 +1,5 @@
 """Bounded integration test against the actual Gemini APIs; uses a labelled synthetic transcript."""
-import asyncio,json,time
+import asyncio,json
 from pathlib import Path
 import httpx
 import websockets
@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parent.parent
 async def main():
     report={"voice":{},"extraction":{},"feedback":{}}
     async with httpx.AsyncClient(timeout=90) as c:
-        products=(await c.get(BASE+"/api/products")).json()
+        (await c.get(BASE+"/api/products")).raise_for_status()
         pid="PureFuel_Whey_Matcha"
         rec=(await c.get(BASE+"/api/facts/"+pid)).json()
         approved=await c.put(BASE+"/api/facts/"+pid,json={"pack":rec["pack"],"approved":True});approved.raise_for_status()
@@ -32,7 +32,6 @@ async def main():
         extraction=await c.post(BASE+"/api/ingest/"+pid);extraction.raise_for_status()
         report["extraction"]={"facts":len(extraction.json()["pack"]["facts"]),"model":extraction.json()["ingest_usage"]["model"]}
     # Clearly labelled synthetic speech content tests correct/contradictory/unstated claims.
-    from backend import facts_store
     from backend.feedback import build_feedback
     pack=rec["pack"]
     turns=[{"role":"customer","text":"What are the price and protein content?"},

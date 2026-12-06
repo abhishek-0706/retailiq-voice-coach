@@ -1,5 +1,5 @@
 """Generate the prototype PDF in the supplied reference style and section order."""
-import json,textwrap
+import json
 from pathlib import Path
 from reportlab.pdfgen import canvas
 from reportlab.pdfbase import pdfmetrics

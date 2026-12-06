@@ -21,7 +21,7 @@ The Google Cloud prototype uses Cloud Run, Cloud Storage, Gemini 4 Argon for ext
 
 ## Validation and scope
 
-39 regression tests passed locally; GitHub Actions checks a clean checkout on Python 3.13. Chrome desktop/mobile, real Gemini voice, PDF extraction, grounded feedback, voice-to-ticket handoff and the recorded demo were tested. Deployed-cloud checks verified healthy APIs, persisted fact writes, native voice, saved feedback, readiness history, xAPI export and video range playback.
+At submission, 39 regression tests passed locally. The post-submission code-quality review now has 52 passing tests; GitHub Actions checks a clean checkout on Python 3.13. Chrome desktop/mobile, real Gemini voice, PDF extraction, grounded feedback, voice-to-ticket handoff and the recorded demo were tested. Deployed-cloud checks verified healthy APIs, persisted fact writes, native voice, saved feedback, readiness history, xAPI export and video range playback.
 
 Synthetic microphone speech is labelled. Controlled noise and recorded-store-ambience replay are separate from an actual field pilot. Real-store participant validation and a live external LMS/CRM connection remain next-phase work. Gemini Enterprise agent registration is not claimed as deployed.
 

@@ -1,5 +1,5 @@
 """Record the working app with labelled synthetic mic audio and actual Gemini output."""
-import json,time,wave,subprocess,sys
+import time,wave,subprocess,sys
 from pathlib import Path
 from array import array
 from playwright.sync_api import sync_playwright

@@ -1,7 +1,6 @@
 """Edit the captured app flows with Indian-accent narration into a short MP4."""
-import json,subprocess,wave,math,re,hashlib
+import json,subprocess,re,hashlib
 from pathlib import Path
-from array import array
 import imageio_ffmpeg
 ROOT=Path(__file__).resolve().parent.parent
 OUT=ROOT/"artifacts/video_v4";AUDIO=ROOT/"artifacts/video_v3/audio";RENDER=OUT/"render";RENDER.mkdir(parents=True,exist_ok=True)

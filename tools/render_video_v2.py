@@ -1,5 +1,5 @@
 """Edit the captured app flows with Indian-accent narration into a short MP4."""
-import json,subprocess,wave,math,re,hashlib
+import json,subprocess,wave,re,hashlib
 from pathlib import Path
 from array import array
 import imageio_ffmpeg

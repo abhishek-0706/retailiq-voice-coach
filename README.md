@@ -5,7 +5,7 @@ Build with Google Gemini Hackathon / Customer & Frontline Voice Agents
 
 One approved product flyer becomes a source-grounded regional-language practice session and an in-store voice assistant.
 
-[Try the working prototype](https://retailiq-voice-coach-zcnfunoaha-el.a.run.app) | [Watch the demo](https://retailiq-voice-coach-zcnfunoaha-el.a.run.app/demo.html) | [Prototype deck](docs/submission/EvolveX_RetailIQ_Prototype_Deck.pdf)
+[Try the working prototype](https://retailiq-voice-coach-zcnfunoaha-el.a.run.app) | [Watch the demo](https://retailiq-voice-coach-zcnfunoaha-el.a.run.app/demo.html) | [Submitted prototype deck](docs/submission/EvolveX_RetailIQ_Prototype_Deck.pdf)
 
 
 ## What the prototype does
@@ -121,7 +121,7 @@ python -m tools.live_flow_check
 python -m tools.probe_live Tamil
 ```
 
-The current regression suite has 39 tests. Feedback checks cover concurrent-request coalescing, complete context preservation, supported model settings and date-sensitive pricing. Browser checks verified the elapsed waiting timer, cached feedback message and error recovery. Only `tests/` is collected by pytest; live API probe scripts do not run by accident. Test results and live-check evidence are in [docs/validation](docs/validation). Synthetic inputs are labelled.
+The current regression suite has 52 tests. Feedback checks cover concurrent-request coalescing, complete context preservation, supported model settings and date-sensitive pricing. Browser checks verified the elapsed waiting timer, cached feedback message and error recovery. The post-submission [code-quality review](docs/validation/code-quality-review.json) covers product-response races, SDK cleanup, voice cancellation, CSV export safety, unknown model prices and chronological readiness. Runtime dependency audit: 35 resolved packages, no known vulnerabilities reported at review time. CI enforces correctness lint, dependency consistency and regression tests. The submitted deck and video remain their recorded snapshots. Only `tests/` is collected by pytest; live API probe scripts do not run by accident. Test results and live-check evidence are in [docs/validation](docs/validation). Synthetic inputs are labelled.
 
 ## Deploy
 

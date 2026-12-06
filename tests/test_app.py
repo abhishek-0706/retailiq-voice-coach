@@ -1,7 +1,6 @@
 import copy
 import json
 from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -151,9 +150,12 @@ def test_pending_session_cannot_export_readiness(client,pack):
     sid=facts_store.save_session(session(pack));assert client.get("/api/integrations/"+sid).status_code==409
 
 
-def test_csv_formula_safety(client,pack):
-    s=session(pack);f=make_feedback(pack).model_dump();f["retry_focus"]="=HYPERLINK(1)";s["feedback"]=f;facts_store.save_session(s)
-    assert "'=HYPERLINK" in client.get("/api/readiness.csv").text
+@pytest.mark.parametrize("value", ["=HYPERLINK(1)", "\t=HYPERLINK(1)", " \r@SUM(1)", "\n+SUM(1)", "\r-SUM(1)"])
+def test_csv_formula_safety(client,pack,value):
+    import csv,io
+    s=session(pack);f=make_feedback(pack).model_dump();f["retry_focus"]=value;s["feedback"]=f;facts_store.save_session(s)
+    row=next(csv.DictReader(io.StringIO(client.get("/api/readiness.csv").text)))
+    assert row["retry_focus"]=="'"+value
 
 
 @pytest.mark.parametrize("settings",[{"product_id":"PureFuel_Whey_Matcha","language":"ta"},{"product_id":"bad id","language":"en"},{"product_id":"PureFuel_Whey_Matcha","language":"xx"}])
@@ -273,3 +275,93 @@ def test_flash_feedback_pricing_uses_published_date_boundary():
     from backend.economics import text_rates
     assert text_rates("gemini-3.8-flash",date(2026,12,31))==(0.75,3.75)
     assert text_rates("models/gemini-3.8-flash",date(2027,1,1))==(1.50,7.50)
+
+
+@pytest.mark.parametrize("failure", [None, "provider", "response"])
+def test_extraction_client_is_closed_on_success_and_failure(pack,monkeypatch,failure):
+    from types import SimpleNamespace
+    from backend import ingest as module
+    closed=[]
+    def generate(**kwargs):
+        if failure=="provider":raise RuntimeError("Provider unavailable")
+        return SimpleNamespace(text="not JSON" if failure=="response" else json.dumps(pack),usage_metadata=None)
+    fake=SimpleNamespace(models=SimpleNamespace(generate_content=generate),close=lambda:closed.append(True))
+    monkeypatch.setattr(module,"create_client",lambda:fake)
+    path=config.SAMPLE_FLYER_DIR/"PureFuel_Whey_Matcha.pdf"
+    try:
+        if failure:
+            with pytest.raises((RuntimeError,ValueError)):module.extract_facts(path)
+        else:
+            result,_=module.extract_facts(path);assert result.product_name==pack["product_name"]
+    finally:
+        assert closed==[True]
+
+
+@pytest.mark.parametrize("setting", ["FACTS_MODEL", "FEEDBACK_MODEL", "LIVE_MODEL"])
+def test_unknown_model_has_no_invented_planning_price(client,monkeypatch,setting):
+    monkeypatch.setattr(config,setting,"unknown-model")
+    report=client.get("/api/cost").json()
+    assert report["planning_scenario"]["estimated_model_cost_per_practice_usd"] is None
+    assert report["planning_scenario"]["estimated_1000_practices_usd"] is None
+    assert report["rates_configured"] is False
+
+
+def test_readiness_attempts_follow_practice_time_not_feedback_write_order(client,pack):
+    import os,time
+    for when in ["2026-12-06T10:00:00+00:00","2026-12-06T11:00:00+00:00"]:
+        s=session(pack);s["created_at"]=when;s["feedback"]=make_feedback(pack).model_dump()
+        sid=facts_store.save_session(s)
+        if "10:00" in when:older=sid
+    os.utime(facts_store.SESSIONS_DIR/(older+".json"),(time.time()+60,time.time()+60))
+    rows=client.get("/api/readiness").json()
+    assert [r["created_at"] for r in rows]==["2026-12-06T10:00:00+00:00","2026-12-06T11:00:00+00:00"]
+    assert [r["attempt"] for r in rows]==[1,2]
+
+
+def test_live_client_initialization_failure_is_reported(client,pack,monkeypatch):
+    from backend import live_relay
+    monkeypatch.setattr(config,"GEMINI_API_KEY","fake-for-test")
+    facts_store.save_pack("PureFuel_Whey_Matcha",pack,approved=True)
+    def fail(**kwargs):raise RuntimeError("Sensitive provider detail")
+    monkeypatch.setattr(live_relay,"create_client",fail)
+    with client.websocket_connect("/ws/practice") as ws:
+        ws.send_json({"product_id":"PureFuel_Whey_Matcha","language":"en"})
+        error=ws.receive_json();ended=ws.receive_json()
+        assert error["type"]=="error" and "Sensitive" not in error["message"]
+        assert ended["type"]=="ended" and ended["connection_failed"] is True
+
+
+def test_cancelled_voice_session_closes_client_and_child_tasks(pack,monkeypatch):
+    import asyncio
+    from types import SimpleNamespace
+    from backend import live_relay
+    monkeypatch.setattr(config,"GEMINI_API_KEY","fake-for-test")
+    facts_store.save_pack("PureFuel_Whey_Matcha",pack,approved=True)
+    async def scenario():
+        ready=asyncio.Event();closed=[]
+        class Session:
+            async def __aenter__(self):return self
+            async def __aexit__(self,*args):pass
+            async def send_client_content(self,**kwargs):pass
+            async def receive(self):
+                await asyncio.Event().wait()
+                yield None
+        async def close():closed.append(True)
+        fake=SimpleNamespace(aio=SimpleNamespace(live=SimpleNamespace(connect=lambda **kwargs:Session()),aclose=close))
+        monkeypatch.setattr(live_relay,"create_client",lambda **kwargs:fake)
+        class Socket:
+            async def accept(self):pass
+            async def receive_text(self):return json.dumps({"product_id":"PureFuel_Whey_Matcha","language":"en"})
+            async def send_json(self,value):
+                if value["type"]=="ready":ready.set()
+            async def receive(self):await asyncio.Event().wait()
+        baseline=asyncio.all_tasks()
+        task=asyncio.create_task(live_relay.practice_socket(Socket()))
+        await asyncio.wait_for(ready.wait(),2)
+        await asyncio.sleep(0)
+        task.cancel()
+        with pytest.raises(asyncio.CancelledError):await task
+        await asyncio.sleep(0)
+        assert not [t for t in asyncio.all_tasks()-baseline if not t.done()]
+        assert closed==[True]
+    asyncio.run(scenario())

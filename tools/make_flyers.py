@@ -11,7 +11,6 @@ from pathlib import Path
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
-from reportlab.platypus import Paragraph
 
 OUT = Path(__file__).resolve().parent.parent / "flyers"
 OUT.mkdir(exist_ok=True)

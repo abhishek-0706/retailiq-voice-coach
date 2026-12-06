@@ -1,6 +1,6 @@
 # Validation evidence
 
-- Regression suite: 39 tests passed locally on Windows / Python 3.14.4. CI checks a clean checkout on Python 3.13.
+- Regression suite: 52 tests passed locally on Windows / Python 3.14.4. CI checks a clean checkout on Python 3.13.
 - Chrome: page load, source editing, fact approval, seven language choices, cost scenario and 390px mobile layout passed.
 - `live-flow-results.json`: actual Gemini Tamil customer audio/transcript, actual PDF extraction and model-based feedback on an explicitly synthetic transcript.
 - `controlled-noise-results.json`: actual Gemini calls with Windows-generated English speech and seeded synthetic noise. Clean, 20/10/0 dB SNR, one run each. This is NOT real-store testing.
@@ -22,3 +22,5 @@ The recorded walkthrough uses synthetic Hinglish microphone fixtures and actual 
 The corrected version 4 recording waits for complete replies and drained playback before continuing or ending. It has one labelled Hindi interruption and zero Bengali interruptions. The previous fixed-schedule recording was replaced after an entire-video review identified a prematurely ended Hindi sentence and a feedback narration transition mismatch.
 
 Feedback optimization: `feedback-model-comparison.json` contains three paired synthetic cases per model (Hindi numeric grounding, English safety/returns/origin and customer/associate role separation with an injection attempt). Both passed the scoped checks. Flash LOW took 2.469-4.746 s; Argon LOW took 7.783-86.723 s. The initial Hindi checker referenced a fact ID from a different extraction; the published evaluation uses the actual snapshot ID and retains this correction in its notes. This is not a broad accuracy or latency benchmark. The current app uses Flash LOW; historical video/session evidence remains unchanged.
+
+Post-submission code quality: `code-quality-review.json` records seven resolved areas, 52 passing tests and delayed-response browser checks. `dependency-audit.json` reports 35 runtime packages with no known advisories at review time; `credential-scan-results.json` records the tracked-file pattern scan. The submitted deck and earlier timing results remain historical evidence.

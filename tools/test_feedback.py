@@ -4,7 +4,6 @@ import os
 if os.environ.get("RETAILIQ_RUN_LIVE_TESTS") != "1":
     raise SystemExit("Explicit live test only: set RETAILIQ_RUN_LIVE_TESTS=1 to call Gemini.")
 
-import json
 import sys
 from pathlib import Path
 

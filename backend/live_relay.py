@@ -14,7 +14,7 @@ from google.genai import types
 
 from . import config, facts_store
 from .languages import LANGUAGES
-from .persona import SCENARIOS, build_system_instruction, build_assist_instruction
+from .persona import build_system_instruction, build_assist_instruction
 from .actions import TOOL_DECLARATIONS, execute_tool
 
 
@@ -74,7 +74,7 @@ async def practice_socket(ws: WebSocket) -> None:
         await reject(ws, "Invalid or missing session settings.")
         return
 
-    client = create_client(live=True)
+    client = None
     instruction = build_assist_instruction(rec["pack"], language) if start.mode=="assist" else build_system_instruction(rec["pack"], language, scenario)
     tool_context={"pack":rec["pack"],"product_id":product_id,"revision":rec.get("revision") or facts_store.revision(rec["pack"]),"learner_id":start.learner_id,"language":language,"mode":start.mode}
     actions=[]
@@ -87,7 +87,7 @@ async def practice_socket(ws: WebSocket) -> None:
     audio_input_bytes = 0
     audio_output_bytes = 0
     connection_failed = False
-    started = time.time()
+    started = time.monotonic()
     stop = asyncio.Event()
 
     def add_turn(role: str, text: str) -> None:
@@ -97,6 +97,7 @@ async def practice_socket(ws: WebSocket) -> None:
             transcript.append({"role": role, "text": text})
 
     try:
+        client = create_client(live=True)
         async with client.aio.live.connect(model=config.LIVE_MODEL, config=_live_config(instruction)) as session:
             await ws.send_json({"type": "ready", "max_seconds": config.MAX_SESSION_SECONDS})
             await session.send_client_content(
@@ -188,14 +189,15 @@ async def practice_socket(ws: WebSocket) -> None:
                     stop.set()
 
             tasks = [asyncio.create_task(t()) for t in (from_browser, from_gemini, timer)]
-            done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
-            stop.set()
-            for t in tasks:
-                t.cancel()
-            results = await asyncio.gather(*tasks, return_exceptions=True)
-            for task in done:
-                if not task.cancelled() and task.exception():
-                    raise task.exception()
+            try:
+                done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+                for task in done:
+                    task.result()
+            finally:
+                stop.set()
+                for task in tasks:
+                    task.cancel()
+                await asyncio.gather(*tasks, return_exceptions=True)
     except Exception as exc:  # noqa: BLE001
         logging.getLogger(__name__).error("Live relay failure: %s", str(exc).replace(config.GEMINI_API_KEY, "[redacted]") if config.GEMINI_API_KEY else str(exc))
         connection_failed = True
@@ -204,7 +206,12 @@ async def practice_socket(ws: WebSocket) -> None:
         except Exception:  # noqa: BLE001
             pass
 
-    await client.aio.aclose()
+    finally:
+        if client is not None:
+            try:
+                await client.aio.aclose()
+            except Exception:
+                logging.getLogger(__name__).warning("Live client cleanup failed", exc_info=True)
 
     session_rec = {
         "created_at": datetime.now(timezone.utc).isoformat(),
@@ -224,7 +231,7 @@ async def practice_socket(ws: WebSocket) -> None:
         "product_id": product_id,
         "language": language,
         "scenario": scenario,
-        "duration_s": round(time.time() - started, 1),
+        "duration_s": round(time.monotonic() - started, 1),
         "transcript": transcript,
         "model_backend": config.GEMINI_BACKEND,
         "model_project": config.GOOGLE_CLOUD_PROJECT if config.GEMINI_BACKEND == "vertex" else None,

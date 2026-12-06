@@ -43,20 +43,25 @@ def planning_scenario():
                    "flyer_input_tokens": 2000, "flyer_output_tokens": 1000,
                    "practices_per_flyer": 50}
     a = assumptions
-    audio = a["input_audio_seconds"]/60*0.005 + a["output_audio_seconds"]/60*0.018
-    live_text = a["live_input_text_tokens"]*0.75/1e6+a["live_output_text_tokens"]*4.5/1e6
-    feedback_rates = text_rates(config.FEEDBACK_MODEL) or (0.30,2.50)
-    ingest_rates = text_rates(config.FACTS_MODEL) or (0.30,2.50)
-    feedback = (a["feedback_input_tokens"]*feedback_rates[0]+a["feedback_output_tokens"]*feedback_rates[1])/1e6
-    ingest = (a["flyer_input_tokens"]*ingest_rates[0]+a["flyer_output_tokens"]*ingest_rates[1])/1e6
-    total = audio+live_text+feedback+ingest/a["practices_per_flyer"]
+    live_known = config.LIVE_MODEL.removeprefix("models/") in {"gemini-3.8-live", "gemini-4-live"}
+    audio = a["input_audio_seconds"]/60*0.005 + a["output_audio_seconds"]/60*0.018 if live_known else None
+    live_text = a["live_input_text_tokens"]*0.75/1e6+a["live_output_text_tokens"]*4.5/1e6 if live_known else None
+    feedback_rates = text_rates(config.FEEDBACK_MODEL)
+    ingest_rates = text_rates(config.FACTS_MODEL)
+    feedback = (a["feedback_input_tokens"]*feedback_rates[0]+a["feedback_output_tokens"]*feedback_rates[1])/1e6 if feedback_rates else None
+    ingest = (a["flyer_input_tokens"]*ingest_rates[0]+a["flyer_output_tokens"]*ingest_rates[1])/1e6 if ingest_rates else None
+    known = all(value is not None for value in (audio, live_text, feedback, ingest))
+    total = audio+live_text+feedback+ingest/a["practices_per_flyer"] if known else None
+    def rounded(value):
+        return round(value, 6) if value is not None else None
     return {"label": "Planning scenario, not measured spend", "assumptions": a,
             "pricing_as_of_date": date.today().isoformat(),
+            "rates_configured": known,
             "facts_model": config.FACTS_MODEL, "feedback_model": config.FEEDBACK_MODEL, "live_model":config.LIVE_MODEL,
-            "live_audio_usd": round(audio, 6), "live_text_usd": round(live_text, 6),
-            "feedback_usd": round(feedback, 6), "one_time_ingestion_usd": round(ingest, 6),
-            "ingestion_amortized_usd": round(ingest/a["practices_per_flyer"], 6),
-            "estimated_model_cost_per_practice_usd": round(total, 6),
-            "estimated_1000_practices_usd": round(total*1000, 2),
+            "live_audio_usd": rounded(audio), "live_text_usd": rounded(live_text),
+            "feedback_usd": rounded(feedback), "one_time_ingestion_usd": rounded(ingest),
+            "ingestion_amortized_usd": rounded(ingest/a["practices_per_flyer"] if ingest is not None else None),
+            "estimated_model_cost_per_practice_usd": rounded(total),
+            "estimated_1000_practices_usd": round(total*1000, 2) if total is not None else None,
             "note": "Conservative single-turn estimate with input audio rounded up to $0.005/min; repeated Live context and transcription can add cost.",
             "excluded": "Hosting, storage, taxes, retries, additional context billing, Enterprise licences and LMS/CRM charges"}

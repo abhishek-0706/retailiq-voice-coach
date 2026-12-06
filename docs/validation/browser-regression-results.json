@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "checks": [
+    "loading product facts disables editing and approval",
+    "stale read cannot replace another product's facts",
+    "stale approve cannot replace another product's facts",
+    "stale save cannot replace another product's facts",
+    "stale ingest cannot replace another product's facts",
+    "late product-list refresh cannot move another product into practice",
+    "returning to the same product ignores its older request",
+    "unknown model price is displayed without a JavaScript error",
+    "390px layout has no horizontal overflow"
+  ],
+  "paid_model_calls": 0,
+  "writes": "Product updates intercepted; original server facts were not changed."
+}

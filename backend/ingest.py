@@ -52,15 +52,18 @@ def extract_facts(flyer_path: Path) -> tuple[FactPack, dict]:
     """Returns (fact_pack, usage) where usage has token counts for cost tracking."""
     client = create_client()
     mime = mimetypes.guess_type(flyer_path.name)[0] or "application/pdf"
-    resp = client.models.generate_content(
-        model=config.FACTS_MODEL,
-        contents=[types.Part.from_bytes(data=flyer_path.read_bytes(), mime_type=mime), PROMPT],
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_json_schema=api_schema(FactPack),
-            temperature=0, max_output_tokens=8192,
-        ),
-    )
+    try:
+        resp = client.models.generate_content(
+            model=config.FACTS_MODEL,
+            contents=[types.Part.from_bytes(data=flyer_path.read_bytes(), mime_type=mime), PROMPT],
+            config=types.GenerateContentConfig(
+                response_mime_type="application/json",
+                response_json_schema=api_schema(FactPack),
+                temperature=0, max_output_tokens=8192,
+            ),
+        )
+    finally:
+        client.close()
     pack = FactPack.model_validate(json.loads(resp.text))
     u = resp.usage_metadata
     usage = {

@@ -10,5 +10,7 @@ jobs:
           python-version: '3.13'
           cache: pip
       - run: pip install -r requirements-dev.txt
+      - run: python -m ruff check backend tests tools
+      - run: python -m pip check
       - run: python -m pytest -q
       - run: node --check frontend/app.js

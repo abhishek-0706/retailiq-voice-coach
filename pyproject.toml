@@ -1,0 +1,6 @@
+[tool.ruff]
+target-version = "py313"
+
+[tool.ruff.lint]
+# Correctness checks; established layout is intentionally left alone.
+select = ["E9", "F", "B006", "B007", "B018", "B023", "B904"]

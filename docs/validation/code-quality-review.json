@@ -1,0 +1,123 @@
+{
+  "reviewed_at_utc": "2026-12-06T17:35:54.537351+00:00",
+  "scope": [
+    "backend",
+    "browser state and audio lifecycle",
+    "exports and costing",
+    "runtime dependencies",
+    "correctness lint and CI"
+  ],
+  "tests": {
+    "passed": 52,
+    "failed": 0,
+    "duration_seconds": 10.83,
+    "paid_model_calls": 0
+  },
+  "reproduction": {
+    "focused_regressions_before_fixes": {
+      "failed": 13,
+      "passed": 1
+    },
+    "note": "Failure cases were reproduced before the corresponding backend fixes. Browser race cases are covered separately."
+  },
+  "fixed": [
+    {
+      "area": "product facts",
+      "issue": "Delayed reads, saves, approval or extraction completions could apply to a different selected flyer or move its screen.",
+      "fix": "Bind responses to product ID and request generation, check after each await, and disable editing while loading."
+    },
+    {
+      "area": "SDK resources",
+      "issue": "Extraction clients were not closed; voice initialization failures escaped error reporting.",
+      "fix": "Close extraction clients in finally, initialize voice clients inside the guarded operation and close them on all exit paths."
+    },
+    {
+      "area": "voice cancellation",
+      "issue": "Cancelling a voice connection left child relay tasks running.",
+      "fix": "Cancel and await all relay tasks in finally; use a monotonic clock for elapsed duration."
+    },
+    {
+      "area": "CSV export",
+      "issue": "Formula protection missed leading whitespace and control characters.",
+      "fix": "Escape dangerous prefixes even after leading whitespace and quote control-character prefixes."
+    },
+    {
+      "area": "economics",
+      "issue": "Unknown model IDs received fallback planning rates.",
+      "fix": "Return unavailable totals and rates_configured=false; render the unavailable state in the browser."
+    },
+    {
+      "area": "readiness",
+      "issue": "Late feedback writes reordered historical practice attempts by file mtime.",
+      "fix": "Order attempts by their saved creation timestamp."
+    },
+    {
+      "area": "maintenance",
+      "issue": "Unused imports and an unused assignment; no automated correctness lint.",
+      "fix": "Remove unused imports, retain the integration HTTP status check and enforce Ruff plus pip check in CI."
+    }
+  ],
+  "browser": {
+    "passed": true,
+    "checks": [
+      "loading product facts disables editing and approval",
+      "stale read cannot replace another product's facts",
+      "stale approve cannot replace another product's facts",
+      "stale save cannot replace another product's facts",
+      "stale ingest cannot replace another product's facts",
+      "late product-list refresh cannot move another product into practice",
+      "returning to the same product ignores its older request",
+      "unknown model price is displayed without a JavaScript error",
+      "390px layout has no horizontal overflow"
+    ],
+    "paid_model_calls": 0,
+    "writes": "Product updates intercepted; original server facts were not changed."
+  },
+  "dependency_audit": {
+    "tool": "pip-audit 2.10.1",
+    "requirement_file": "requirements.txt",
+    "resolved_packages": 35,
+    "skipped_packages": 0,
+    "known_vulnerabilities": 0,
+    "scope_note": "Runtime requirement graph resolved on the local Python version. This is a point-in-time advisory check, not proof against unknown vulnerabilities or an audit of the deployed container image."
+  },
+  "lint": {
+    "tool": "ruff 0.17.6",
+    "result": "passed",
+    "scope": "backend tests tools",
+    "rules": [
+      "E9",
+      "F",
+      "B006",
+      "B007",
+      "B018",
+      "B023",
+      "B904"
+    ]
+  },
+  "credential_scan": {
+    "tracked_files_scanned": 137,
+    "credential_pattern_matches": []
+  },
+  "remaining_production_requirements": [
+    "Authenticated user and manager roles plus tenant isolation: the public prototype intentionally uses shared demonstration roles.",
+    "A transactional shared database before scaling beyond the single-instance JSON store; current feedback locks are process-local.",
+    "Authenticated per-user quotas and spending enforcement: session duration and instance limits bound the demo footprint, while budget alerts are not a hard cap."
+  ],
+  "submission_snapshot": "The submitted PDF, recording and their original evidence are retained. This report documents subsequent improvements with the same public app and repository URLs.",
+  "deployment": {
+    "passed": true,
+    "public_url": "https://retailiq-voice-coach-zcnfunoaha-el.a.run.app",
+    "serving_revision": "retailiq-voice-coach-00015-veq",
+    "verified_at_utc": "2026-12-06T17:39:48.271648+00:00",
+    "checks": [
+      "same public app URL",
+      "new browser guards served",
+      "same credited project and keyless Vertex backend",
+      "unchanged final model choices",
+      "known-model cost estimate unchanged"
+    ],
+    "public_model_calls": 0
+  },
+  "cloud_lifecycle_evidence": "code-quality-cloud-results.json"
+}

@@ -1,5 +1,5 @@
 """Real Gemini relay action test with a labelled synthetic microphone recording."""
-import argparse,asyncio,json,wave,time
+import argparse,asyncio,json,wave
 from pathlib import Path
 import httpx,websockets
 ROOT=Path(__file__).resolve().parent.parent
