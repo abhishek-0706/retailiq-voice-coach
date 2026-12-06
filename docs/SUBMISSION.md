@@ -7,7 +7,7 @@ Challenge: **Customer & Frontline Voice Agents**
 - Public repository: https://github.com/abhishek-0706/retailiq-voice-coach
 - Deck: [EvolveX_RetailIQ_Prototype_Deck.pdf](submission/EvolveX_RetailIQ_Prototype_Deck.pdf)
 - Form text: [FORM_ANSWERS.txt](submission/FORM_ANSWERS.txt)
-- Public build-journey post: **Add the team's actual public social-post URL. No post has been published by this tool.**
+- Public build-journey post (provided by Abhishek): https://x.com/abhi0706/status/2129615372466938335
 
 Team leader: Abhishek Agarwal. Team member: Faizan Hussain Khan.
 
