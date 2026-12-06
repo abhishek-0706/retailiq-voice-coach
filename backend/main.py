@@ -51,6 +51,8 @@ def demo_video():
 @app.get("/api/health")
 def health():
     return {"ok": True, "gemini_key_set": bool(config.GEMINI_API_KEY),
+            "model_configured": config.model_configured(), "model_backend": config.GEMINI_BACKEND,
+            "model_project": config.GOOGLE_CLOUD_PROJECT if config.GEMINI_BACKEND == "vertex" else None,
             "models": {"live": config.LIVE_MODEL, "facts": config.FACTS_MODEL, "feedback": config.FEEDBACK_MODEL}}
 
 
@@ -103,8 +105,8 @@ async def upload_flyer(file: UploadFile = File(...)):
 def ingest(product_id: str):
     from .ingest import extract_facts
     path = source_for(product_id)
-    if not config.GEMINI_API_KEY:
-        raise HTTPException(400, "Set GEMINI_API_KEY on the server to extract a new flyer")
+    if not config.model_configured():
+        raise HTTPException(400, "Configure the Gemini model backend on the server to extract a new flyer")
     try:
         pack, usage = extract_facts(path)
         validate_source_pages(pack, path)
@@ -160,8 +162,8 @@ def feedback(session_id: str):
     if not pack:
         raise HTTPException(409, "This older session has no source snapshot. Start a new practice.")
     if not sess.get("feedback"):
-        if not config.GEMINI_API_KEY:
-            raise HTTPException(400, "GEMINI_API_KEY is not set on the server")
+        if not config.model_configured():
+            raise HTTPException(400, "The Gemini model backend is not configured on the server")
         try:
             fb, usage = build_feedback(pack, sess["transcript"], sess["language"])
         except Exception:

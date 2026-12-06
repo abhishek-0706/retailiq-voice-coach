@@ -61,14 +61,14 @@ def word_error_rate(reference, hypothesis):
 
 
 async def transcribe_live(path, language):
-    from google import genai
+    from backend.model_client import create_client
     from google.genai import types
     from backend import config
     from backend.live_relay import _live_config
-    if not config.GEMINI_API_KEY:
-        raise ValueError("Set GEMINI_API_KEY before using --live")
+    if not config.model_configured():
+        raise ValueError("Configure a Gemini backend before using --live")
     samples=read_wav(path)
-    client=genai.Client(api_key=config.GEMINI_API_KEY,http_options={"api_version":"v1beta"})
+    client=create_client(live=True)
     transcript=[]; audio_bytes=0; first_audio=None; sent_at=None
     cfg=_live_config("You are a retail customer in a sales-practice session. Listen to the associate, then ask one brief product question in "+language+". Do not invent facts.")
     cfg.tools=None  # Acoustic replay must not wait for unrelated product tool calls.
@@ -115,6 +115,9 @@ def main():
     cases=[("clean",None,speech)]+[("snr_"+str(snr).replace(".","_"),snr,mix_at_snr(speech,noise,snr)) for snr in a.snr]
     report={"noise_provenance":"recorded_store_noise" if a.noise else "synthetic_noise_not_real_store_evidence",
             "language":a.language,"live_run":a.live,"timing_basis":"Client activity_end to first returned audio, manual VAD; one sample per condition, not a latency percentile","cases":[]}
+    if a.live:
+        from backend import config
+        report.update(model_backend=config.GEMINI_BACKEND,model=config.LIVE_MODEL,project=config.GOOGLE_CLOUD_PROJECT if config.GEMINI_BACKEND=="vertex" else None)
     for name,snr,samples in cases:
         dest=a.out/(name+".wav");write_wav(dest,samples)
         row={"name":name,"snr_db":snr,"seconds":len(samples)/16000,"peak":max(abs(v) for v in samples)}
@@ -126,7 +129,7 @@ def main():
                 row["error_type"]=type(exc).__name__
                 row["error_code"]=getattr(exc,"code",None)
                 from backend import config
-                row["error_message"]=str(exc).replace(config.GEMINI_API_KEY,"[redacted]")[:350]
+                row["error_message"]=(str(exc).replace(config.GEMINI_API_KEY,"[redacted]") if config.GEMINI_API_KEY else str(exc))[:350]
         report["cases"].append(row)
     (a.out/"results.json").write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding="utf-8")
     print(json.dumps(report,indent=2,ensure_ascii=True))

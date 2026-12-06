@@ -1,0 +1,37 @@
+{
+  "video": "RetailIQ_EvolveX_Demo.mp4",
+  "seconds": 235.01,
+  "resolution": "1600x900",
+  "frames_per_second": 25,
+  "languages": [
+    "English narration",
+    "Hindi practice",
+    "Bengali assist"
+  ],
+  "model_backend": "Vertex AI / runtime service account",
+  "models": {
+    "facts": "gemini-4-argon",
+    "feedback": "gemini-4-argon",
+    "voice": "gemini-3.8-live"
+  },
+  "narration_and_user_voices": "Synthetic Google Cloud Text-to-Speech Chirp3 HD en-IN / hi-IN / bn-IN stock voices",
+  "responses_and_actions": "Actual model responses; persistent voice-triggered ticket, associate confirmation and manager resolution verified",
+  "editing": "Flyer-processing wait shortened; live voice segments shown at original speed with all response waits retained",
+  "latency_measurement": "Push-to-talk release to scheduled browser audio playback; browser performance clock; not physical speaker onset or a service guarantee.",
+  "demo_latency_samples_ms": [
+    1299,
+    1061,
+    1655,
+    1402,
+    1925
+  ],
+  "latency_median_ms": 1402,
+  "latency_caveat": "Five observations in a controlled synthetic-microphone demonstration, not a field benchmark or percentile guarantee.",
+  "team_logo": "User-supplied EvolveX square dark artwork; stored unchanged at frontend/brand/evolvex-team.png",
+  "checks": [
+    "Full MP4 decoded without errors",
+    "Real backend model/project and saved feedback verified",
+    "Manager ticket final status resolved",
+    "PTT latency sample method recorded in session data"
+  ]
+}

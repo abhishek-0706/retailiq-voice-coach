@@ -275,6 +275,8 @@ function addTurn(role, text) {
   box.scrollTop = box.scrollHeight;
 }
 
+let lastVoiceFrameAt = null, pttReleasedAt = null, speechResponsePending = false, clientLatencySamples = [];
+
 function playPcm24k(buf) {
   if (!playCtx) return;
   const i16 = new Int16Array(buf);
@@ -286,6 +288,19 @@ function playPcm24k(buf) {
   src.buffer = ab;
   src.connect(custAn);
   playHead = Math.max(playHead, playCtx.currentTime + 0.02);
+  const now = performance.now();
+  const origin = pttReleasedAt ?? lastVoiceFrameAt;
+  if (speechResponsePending && origin !== null && (pttReleasedAt !== null || now-origin >= 300)) {
+    const explicit = pttReleasedAt !== null;
+    const milliseconds = Math.max(0, Math.round(now-origin+(playHead-playCtx.currentTime)*1000));
+    const measurement = explicit ? "ptt_release_to_scheduled_playback" : "last_mic_activity_to_scheduled_playback";
+    clientLatencySamples.push({milliseconds, measurement});
+    $("latencyStatus").textContent = explicit
+      ? `Response delay: ${milliseconds} ms (push-to-talk release to scheduled audio playback).`
+      : `Estimated response delay: ${milliseconds} ms (last detected mic activity to scheduled audio playback).`;
+    if (ws?.readyState === 1) ws.send(JSON.stringify({type:"client_latency",milliseconds,measurement}));
+    speechResponsePending = false; pttReleasedAt = lastVoiceFrameAt = null;
+  }
   src.start(playHead);
   playHead += ab.duration;
   sources.push(src);
@@ -308,6 +323,7 @@ $("btnStart").onclick = async () => {
     environment:$("testEnvironment").value, push_to_talk:$("ptt").checked};
   running = true;
   liveReady = false;
+  lastVoiceFrameAt = pttReleasedAt = null; speechResponsePending = false; clientLatencySamples = [];
   S.feedbackDone = false;
   $("sessionExports").classList.add("hidden");
   $("btnRetry").disabled = true;
@@ -351,6 +367,14 @@ $("btnStart").onclick = async () => {
     if (!liveReady || !ws || ws.readyState !== 1) return;
     if ($("ptt").checked && !pttDown) return;
     if (ws.bufferedAmount > 128000) return;
+    if (!$("ptt").checked) {
+      const pcm = new Int16Array(e.data);
+      let energy = 0;
+      for (const sample of pcm) energy += (sample/32768)**2;
+      if (pcm.length && Math.sqrt(energy/pcm.length) > 0.02) {
+        lastVoiceFrameAt = performance.now(); speechResponsePending = true;
+      }
+    }
     ws.send(e.data);
   };
 
@@ -375,7 +399,7 @@ $("btnStart").onclick = async () => {
       }, 250);
     } else if (m.type === "transcript") addTurn(m.role, m.text);
     else if (m.type === "interrupted") {stopPlayback(); $("latencyStatus").textContent="Interruption received: queued assistant audio stopped.";}
-    else if (m.type === "latency") $("latencyStatus").textContent=`Approx. response delay: ${m.milliseconds} ms (last transcript fragment to first audio).`;
+    else if (m.type === "latency" && !clientLatencySamples.length) $("latencyStatus").textContent=`Server diagnostic: ${m.milliseconds} ms (last transcript fragment to first audio; not end-to-end latency).`;
     else if (m.type === "action") {
       $("liveActions").classList.remove("hidden");
       const result=m.result;
@@ -425,7 +449,10 @@ window.addEventListener("keydown", (e) => {
 function releaseTalk() {
   const wasDown = pttDown;
   pttDown = false; $("btnTalk").classList.remove("talking");
-  if (wasDown && liveReady && ws?.readyState === 1) ws.send(JSON.stringify({type:"audio_stream_end"}));
+  if (wasDown && liveReady && ws?.readyState === 1) {
+    pttReleasedAt = performance.now(); speechResponsePending = true;
+    ws.send(JSON.stringify({type:"audio_stream_end"}));
+  }
 }
 window.addEventListener("keyup", (e) => { if (e.code === "Space") releaseTalk(); });
 window.addEventListener("blur", releaseTalk);
@@ -535,7 +562,7 @@ $("insights").addEventListener("toggle", async () => {
 (async function init() {
   try {
     const health = await api("/api/health");
-    $("serviceStatus").textContent = health.gemini_key_set ? "Gemini connected to server configuration. Review a sample or upload your own flyer." : "Sample facts are available for review. Set GEMINI_API_KEY on the server for extraction, live practice and feedback.";
+    $("serviceStatus").textContent = (health.model_configured ?? health.gemini_key_set) ? "Gemini is configured. Review a sample or upload your own flyer." : "Sample facts are available for review. Configure Gemini on the server for extraction, live practice and feedback.";
     await Promise.all([loadLanguages(), loadProducts()]);
     await loadFacts();
     setStep(1);

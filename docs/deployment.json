@@ -7,5 +7,15 @@
   "maximum_instances": 1,
   "minimum_instances": 0,
   "data_bucket": "evolvex-retailiq-20261206-data",
-  "api_key_storage": "Secret Manager; value not recorded"
+  "model_backend": "vertex",
+  "model_auth": "Runtime service account / ADC",
+  "text_location": "global",
+  "live_location": "us-central1",
+  "live_model": "gemini-3.8-live",
+  "live_voice": "Aoede",
+  "facts_model": "gemini-4-argon",
+  "feedback_model": "gemini-4-argon",
+  "budget_alert_currency": "INR",
+  "budget_alert_monthly_amount": 5000,
+  "budget_excludes_credits": true
 }

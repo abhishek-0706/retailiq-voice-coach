@@ -3,7 +3,7 @@ import json
 import mimetypes
 from pathlib import Path
 
-from google import genai
+from .model_client import create_client
 from google.genai import types
 from pydantic import BaseModel, Field, model_validator
 
@@ -50,7 +50,7 @@ Rules:
 
 def extract_facts(flyer_path: Path) -> tuple[FactPack, dict]:
     """Returns (fact_pack, usage) where usage has token counts for cost tracking."""
-    client = genai.Client(api_key=config.GEMINI_API_KEY)
+    client = create_client()
     mime = mimetypes.guess_type(flyer_path.name)[0] or "application/pdf"
     resp = client.models.generate_content(
         model=config.FACTS_MODEL,
@@ -58,13 +58,13 @@ def extract_facts(flyer_path: Path) -> tuple[FactPack, dict]:
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
             response_json_schema=api_schema(FactPack),
-            temperature=0,
+            temperature=0, max_output_tokens=8192,
         ),
     )
     pack = FactPack.model_validate(json.loads(resp.text))
     u = resp.usage_metadata
     usage = {
-        "model": config.FACTS_MODEL,
+        "model": config.FACTS_MODEL, "backend": config.GEMINI_BACKEND,
         "prompt_tokens": getattr(u, "prompt_token_count", 0) or 0,
         "output_tokens": (getattr(u, "candidates_token_count", 0) or 0) + (getattr(u, "thoughts_token_count", 0) or 0),
     }

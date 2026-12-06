@@ -1,9 +1,11 @@
 """Transparent planning estimates, not Google billing reconciliation."""
-PRICING_SOURCE = "https://aistudio.google.com/docs/pricing"
+PRICING_SOURCE = "https://cloud.google.com/vertex-ai/generative-ai/pricing"
 VERIFIED_ON = "2026-12-06"
 LIVE_RATES = {"input_audio_minute": 0.005, "output_audio_minute": 0.018,
               "input_text_million": 0.75, "output_text_million": 4.50}
-TEXT_RATES = {"gemini-3.5-flash-lite": (0.30, 2.50)}
+from . import config
+
+TEXT_RATES = {"gemini-3.5-flash-lite": (0.30, 2.50), "gemini-4-argon": (4.00, 20.00)}
 
 
 def text_cost(usage):
@@ -15,10 +17,11 @@ def text_cost(usage):
 
 def live_cost(session):
     model = str(session.get("live_usage", {}).get("model", "")).removeprefix("models/")
-    if model != "gemini-4-live" or "audio_input_seconds" not in session:
+    if model not in {"gemini-4-live", "gemini-3.8-live"} or "audio_input_seconds" not in session:
         return None
     # Audio transport is measured; context reprocessing and additional text billing are excluded.
-    return (session.get("audio_input_seconds", 0)/60*LIVE_RATES["input_audio_minute"] +
+    input_rate = 0.0045 if model == "gemini-3.8-live" else LIVE_RATES["input_audio_minute"]
+    return (session.get("audio_input_seconds", 0)/60*input_rate +
             session.get("audio_output_seconds", 0)/60*LIVE_RATES["output_audio_minute"])
 
 
@@ -32,13 +35,17 @@ def planning_scenario():
     a = assumptions
     audio = a["input_audio_seconds"]/60*0.005 + a["output_audio_seconds"]/60*0.018
     live_text = a["live_input_text_tokens"]*0.75/1e6+a["live_output_text_tokens"]*4.5/1e6
-    feedback = (a["feedback_input_tokens"]*0.30+a["feedback_output_tokens"]*2.5)/1e6
-    ingest = (a["flyer_input_tokens"]*0.30+a["flyer_output_tokens"]*2.5)/1e6
+    feedback_rates = TEXT_RATES.get(config.FEEDBACK_MODEL.removeprefix("models/"), (0.30,2.50))
+    ingest_rates = TEXT_RATES.get(config.FACTS_MODEL.removeprefix("models/"), (0.30,2.50))
+    feedback = (a["feedback_input_tokens"]*feedback_rates[0]+a["feedback_output_tokens"]*feedback_rates[1])/1e6
+    ingest = (a["flyer_input_tokens"]*ingest_rates[0]+a["flyer_output_tokens"]*ingest_rates[1])/1e6
     total = audio+live_text+feedback+ingest/a["practices_per_flyer"]
     return {"label": "Planning scenario, not measured spend", "assumptions": a,
+            "facts_model": config.FACTS_MODEL, "feedback_model": config.FEEDBACK_MODEL, "live_model":config.LIVE_MODEL,
             "live_audio_usd": round(audio, 6), "live_text_usd": round(live_text, 6),
             "feedback_usd": round(feedback, 6), "one_time_ingestion_usd": round(ingest, 6),
             "ingestion_amortized_usd": round(ingest/a["practices_per_flyer"], 6),
             "estimated_model_cost_per_practice_usd": round(total, 6),
             "estimated_1000_practices_usd": round(total*1000, 2),
+            "note": "Conservative single-turn estimate with input audio rounded up to $0.005/min; repeated Live context and transcription can add cost.",
             "excluded": "Hosting, storage, taxes, retries, additional context billing, Enterprise licences and LMS/CRM charges"}

@@ -59,6 +59,7 @@ text(38,235,505,75,"Prepare for the pitch. Assist at the counter.",27,NAVY,True)
 text(38,335,520,89,"Problem: frontline associates need accurate product answers, local-language practice and a clear route to a manager when launch material cannot answer a customer question.",17,GRAY)
 box(603,231,319,221)
 text(621,246,280,27,"TEAM EVOLVEX",21,BLUE,True)
+c.drawImage(str(ROOT/"docs/brand/EvolveX_Final_Logo.png"),836,540-244-70,70,70,mask="auto")
 text(621,291,280,20,"TEAM LEADER",10,GRAY,True);text(621,313,280,25,"Abhishek Agarwal",18,NAVY,True)
 text(621,364,280,20,"TEAM MEMBER",10,GRAY,True);text(621,386,280,25,"Faizan Hussain Khan",18,NAVY,True)
 band("Challenge: Customer & Frontline Voice Agents | Target: retail associates in store-counter and launch-training settings")
@@ -89,35 +90,35 @@ card(38,426,"5. Associate confirms","Move the draft into the manager queue.",y=3
 card(489,433,"6. Manager resolves","Record a reviewed response. Save a traceable record.",y=393,h=105,size=14)
 
 start("Prototype screens / mock diagrams","Source review and voice practice in one interface.","Actual browser screenshots are included in the repository; the demo shows the live interaction and manager handoff.")
-for x,name,label in [(38,"04-live-practice.png","Native voice and live transcript"),(489,"05-human-handoff.png","Confirmed manager handoff")]:
+for x,name,label in [(38,"04-voice-studio.png","Native voice and live transcript"),(489,"05-human-handoff.png","Confirmed manager handoff")]:
  text(x,226,426,24,label,14,BLUE,True)
  c.drawImage(str(ROOT/"docs/screenshots"/name),x,540-258-230,426,230,preserveAspectRatio=True,anchor="c")
 
-start("Architecture","A native voice relay with evidence and action tools.","Same-origin browser and FastAPI service; API credentials remain on the server.")
+start("Architecture","A native voice relay with evidence and action tools.","Cloud Run and Cloud Storage with Vertex AI; runtime service-account authentication, no hosted API key.")
 card(38,262,"Browser","Web Audio / PCM worklet\nMic, speaker and transcript\nFact review and source PDF\nLatency and handoff controls",y=234,h=171,size=14)
 card(341,278,"FastAPI backend","Approved product retrieval\nSession fact-pack snapshots\nClarification ticket adapter\nReadiness and usage exports",y=234,h=171,size=14)
-card(661,261,"Gemini APIs","Gemini Live: native voice and tool calls\nFlash-Lite: PDF understanding and structured grounded feedback",y=234,h=171,size=14)
-box(38,425,884,70);text(52,437,855,52,"Runtime storage: versioned facts, session transcripts and manager tickets. Hosted as one Cloud Run service with a persistent private data volume. External LMS/CRM delivery uses the exported integration contract.",14,GRAY)
+card(661,261,"Gemini APIs","Gemini Live: native voice and tool calls\nGemini 4 Argon: PDF understanding and structured grounded feedback",y=234,h=171,size=14)
+box(38,425,884,70);text(52,437,855,52,"Runtime storage: versioned facts, session transcripts and manager tickets. Hosted as one Cloud Run service with a private Cloud Storage data volume. External LMS/CRM delivery uses the exported integration contract.",14,GRAY)
 
 start("Technologies used","A small stack centred on native Gemini voice.","The checked-in application is runnable locally and includes a Dockerfile, pinned dependencies and CI.")
-card(38,426,"AI and interaction","Gemini 4 Live: voice, barge-in, transcripts and function calls.\nGemini 3.5 Flash-Lite: flyer extraction and claim-level coaching.\nSeven language options from one configuration table.",size=15)
+card(38,426,"AI and interaction","Gemini 3.8 Live on Vertex AI: voice, barge-in, transcripts and function calls.\nGemini 4 Argon: flyer extraction and claim-level coaching.\nSeven language options from one configuration table.",size=15)
 card(489,433,"Application and delivery","Python / FastAPI / Pydantic\nJavaScript / Web Audio / AudioWorklet\nAtomic JSON demo adapters\nDocker / Google Cloud Run deployment configuration\npytest / Chrome browser checks / GitHub Actions",size=15)
 band("Three fictional sample flyers and matching draft fact packs are bundled; user credentials and prior sessions are excluded.")
 
-start("Gemini integration / agent design","Tools connect voice to product truth and a real backend action.","Prototype uses Gemini Live and Gemini Developer API; Gemini Enterprise registration is a deployment extension.")
+start("Gemini integration / agent design","Tools connect voice to product truth and a real backend action.","Prototype uses Gemini Live through Vertex AI; Gemini Enterprise agent registration remains an extension.")
 card(38,278,"Product evidence tool","retrieve_product_evidence returns reviewed facts, exact source quotes, pages and the source revision. The complete small fact pack avoids missing a relevant policy clause.",size=14)
 card(341,278,"Clarification action","raise_clarification_ticket creates a persistent draft in the local CRM adapter. It returns a real ticket ID; user confirmation gates manager handoff.",size=14)
-card(644,278,"State and controls","Practice and assist roles are separate. Fact edits revoke approval. Source snapshots and validated citations support reliable feedback. Secrets remain server-side.",size=14)
+card(644,278,"State and controls","Practice and assist roles are separate. Fact edits revoke approval. Source snapshots and validated citations support reliable feedback. Vertex calls use service-account authentication.",size=14)
 band("Enterprise agent registration and external vendor connectors are not presented as already deployed integrations.")
 
-start("Estimated implementation cost","$0.0262 model cost per practice: an explicit planning scenario.","Published paid-tier rates verified on 6 December 2026; this is not measured production spend.")
+start("Estimated implementation cost","$0.0464 model cost per practice: an explicit planning scenario.","Standard Vertex rates, 6 December 2026; conservative audio rounding, no production-spend or credit-balance claim.")
 card(38,278,"Voice assumptions","90 seconds input audio: $0.0075\n45 seconds output audio: $0.0135\n2,000 input text tokens + 300 output tokens: $0.00285",size=15)
-card(341,278,"Feedback and refresh","Feedback: 2,500 input / 600 output tokens = $0.00225.\nFlyer extraction: $0.0031 once, amortized across 50 practices = $0.000062.",size=15)
-card(644,278,"Scale and value","Model estimate: $26.16 per 1,000 practices.\nMeasure trainer time, preparation effort and supported claims against manual flyer study before claiming ROI.",size=15)
+card(341,278,"Feedback and refresh","Feedback: 2,500 input / 600 output tokens = $0.02200.\nFlyer extraction: $0.0280 once, amortized across 50 practices = $0.000560.",size=15)
+card(644,278,"Scale and value","Model estimate: $46.41 per 1,000 practices.\nMeasure trainer time, preparation effort and supported claims against manual flyer study before claiming ROI.",size=15)
 band("Excludes hosting, taxes, retries, additional context billing, Enterprise licences and external integration charges.")
 
 start("Additional: tests / impact / next phase","Test evidence covers the working flow and its limits.","Evidence files are public; synthetic inputs, assumptions and remaining field work are labelled.")
-card(38,278,"Verified flows","29 regression tests.\nChrome desktop + mobile checks.\nActual cloud voice and PDF extraction.\nFeedback catches deliberate false claims.\nVoice-to-ticket path and interruptions.",size=14)
+card(38,278,"Verified flows","34 regression tests.\nChrome desktop + mobile checks.\nActual cloud voice and PDF extraction.\nFeedback catches deliberate false claims.\nVoice-to-ticket path and interruptions.",size=14)
 card(341,278,"Controlled noise","English synthetic + Hinglish recorded-store replay.\nHigh noise: brand errors and truncated speech are retained.\nPTT and clarification support recovery.",size=14)
 card(644,278,"Readiness and pilot","Associate/product/language attempts and CSV/JSON/xAPI exports.\nNext: consented real-store audio, fluent code-switching review and a customer LMS/CRM connection.",size=14)
 band("No real-store pass rate, guaranteed sub-second latency, conversion uplift or trainer time-saving result is claimed.")
@@ -126,7 +127,7 @@ start("Demo / repository / team","RetailIQ Voice Coach | Team EvolveX","Abhishek
 text(38,236,884,60,"Accurate product knowledge, practical voice coaching and a human-confirmed action path.",24,NAVY,True)
 deployment_file=ROOT/"docs/deployment.json"
 working_url=json.loads(deployment_file.read_text(encoding="utf-8")).get("url") if deployment_file.exists() else None
-links=[("Public source and validation evidence","https://github.com/abhishek-0706/retailiq-voice-coach"),("Demo video","https://github.com/abhishek-0706/retailiq-voice-coach/blob/main/docs/demo/RetailIQ_EvolveX_Demo.mp4"),("Gemini Live API","https://aistudio.google.com/docs/live-api"),("Published pricing baseline","https://aistudio.google.com/docs/pricing")]
+links=[("Public source and validation evidence","https://github.com/abhishek-0706/retailiq-voice-coach"),("Demo video","https://github.com/abhishek-0706/retailiq-voice-coach/blob/main/docs/demo/RetailIQ_EvolveX_Demo.mp4"),("Gemini Live API","https://aistudio.google.com/docs/live-api"),("Published pricing baseline","https://cloud.google.com/vertex-ai/generative-ai/pricing")]
 if working_url:
  links=[("Working prototype",working_url),("Demo video",working_url+"/demo.html"),("Public repository and validation",links[0][1]),("Technical references and cost model",links[-1][1])]
 for i,(label,url) in enumerate(links):

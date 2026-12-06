@@ -17,10 +17,10 @@ RetailIQ Voice Coach helps retail associates prepare for launches and answer liv
 
 ## Validation and scope
 
-29 regression tests passed locally; the public GitHub Actions clean-checkout run passed on Python 3.13. Chrome desktop/mobile, real Gemini voice, PDF extraction, grounded feedback, voice-to-ticket handoff and the recorded demo were tested. Deployed-cloud checks verified healthy APIs, persisted fact writes, native voice, saved feedback, readiness history, xAPI export and video range playback.
+34 regression tests passed locally; the public GitHub Actions clean-checkout run passed on Python 3.13. Chrome desktop/mobile, real Gemini voice, PDF extraction, grounded feedback, voice-to-ticket handoff and the recorded demo were tested. Deployed-cloud checks verified healthy APIs, persisted fact writes, native voice, saved feedback, readiness history, xAPI export and video range playback.
 
 Synthetic microphone speech is labelled. Controlled noise and recorded-store-ambience replay are separate from an actual field pilot. Real-store participant validation and a live external LMS/CRM connection remain next-phase work. Gemini Enterprise agent registration is not claimed as deployed.
 
 ## Hosting
 
-Dedicated Google Cloud project `evolvex-retailiq-20261206`, region `asia-south1`, zero minimum instances and one maximum instance. API key is in Secret Manager; runtime data is in a private Cloud Storage volume. The shared demo uses fictional/public product material and demonstration roles.
+Dedicated Google Cloud project `evolvex-retailiq-20261206`, region `asia-south1`, zero minimum instances and one maximum instance. Gemini inference uses Vertex AI with runtime service-account authentication; runtime data is in a private Cloud Storage volume. Model usage is routed to the same credited project. The shared demo uses fictional/public product material and demonstration roles.

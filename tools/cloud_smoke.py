@@ -8,8 +8,10 @@ async def main():
  p=argparse.ArgumentParser();p.add_argument("url");p.add_argument("--live",action="store_true");a=p.parse_args()
  base=a.url.rstrip("/");report={"url":base,"checks":[]}
  async with httpx.AsyncClient(timeout=90) as c:
-  health=await c.get(base+"/api/health");health.raise_for_status();assert health.json()["gemini_key_set"]
-  report["checks"].append("API healthy; server-side Gemini key configured")
+  health=await c.get(base+"/api/health");health.raise_for_status();assert health.json().get("model_configured",health.json()["gemini_key_set"])
+  report["model_backend"]=health.json().get("model_backend")
+  report["model_project"]=health.json().get("model_project")
+  report["checks"].append("API healthy; server-side Gemini backend configured")
   assert len((await c.get(base+"/api/products")).json())>=3
   video=await c.get(base+"/demo-video",headers={"Range":"bytes=0-1023"});assert video.status_code==206 and len(video.content)==1024
   assert (await c.get(base+"/demo.html")).status_code==200

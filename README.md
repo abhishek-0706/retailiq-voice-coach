@@ -21,6 +21,12 @@ English, Hindi and Tamil are the initial pilot languages. Telugu, Marathi, Benga
 
 This is a working prototype, not a validated production rollout. Sample product flyers are fictional. AI-generated facts and coaching require human review.
 
+## Google Cloud deployment
+
+The hosted app uses Cloud Run, Cloud Storage, and Gemini through Vertex AI in `evolvex-retailiq-20261206`. The Cloud Run service account authenticates model requests using Application Default Credentials; the deployed service needs no Gemini API key. Text extraction and feedback use the accessible Gemini 4 Argon model on the global endpoint. Gemini 4 Neon returned an account-eligibility restriction during checks. Voice uses the available Vertex-native Gemini 3.8 Live model in `us-central1`, with the Aoede stock voice and default reasoning settings. Gemini 4 Live was not available on this project's Vertex endpoints during migration checks.
+
+All new hosted inference is routed to that project and its linked billing account. The team confirmed the hackathon coupon was redeemed into that account; promotional eligibility, remaining balance and expiry remain governed by the coupon and Google Cloud Billing. Scale-to-zero, one maximum instance and 90-second voice sessions bound the demo footprint. Budgets are alerts, not hard spending caps.
+
 ## Run locally
 
 Python 3.13+ is recommended. Windows PowerShell:
@@ -35,16 +41,16 @@ Copy-Item .env.example .env
 
 Open http://localhost:8080 in Chrome or Edge. Allow the microphone and use headphones. Hosted microphone access requires HTTPS. `run.ps1` is a convenience launcher.
 
-Without an API key you can inspect the interface, sample facts, source PDFs and economics scenario. Extraction, real-time voice and feedback require a key with access to the configured models. Errors do not silently fall back to canned AI responses.
+Without an API key you can inspect the interface, sample facts, source PDFs and economics scenario. Extraction, real-time voice and feedback require either a configured local key or Vertex AI project access through ADC. Errors do not silently fall back to canned AI responses.
 
 Defaults are configurable in `.env`: `FACTS_MODEL=gemini-3.5-flash-lite`, `FEEDBACK_MODEL=gemini-3.5-flash-lite`, `LIVE_MODEL=gemini-4-live`, `LIVE_VOICE=Fola`, `MAX_SESSION_SECONDS=90`. Confirm availability for your account with `python -m tools.list_models` and `python -m tools.probe_live English`.
 
 ## Demonstration
 
-The current video has an Indian-English introduction and closing, Hindi practice and Bengali assistance. [Production notes](docs/demo/VIDEO_V2_README.md).
+The current video has an Indian-English introduction and closing, Hindi practice and Bengali assistance. The final 3 minute 55 second video uses the final Vertex deployment and preserves live response waits. [Production notes](docs/demo/Video_v3_Production_Notes.json).
 
 
-[Download the recording script (Word)](docs/submission/RetailIQ_EvolveX_Recording_Script.docx) | [Copy-ready script text](docs/submission/RetailIQ_EvolveX_Recording_Script.txt)
+[Download the recording script (Word)](docs/submission/RetailIQ_EvolveX_Final_Recording_Script.docx) | [Copy-ready script text](docs/submission/RetailIQ_EvolveX_Final_Recording_Script.txt)
 
 
 - Review a sample flyer and approve the facts.
@@ -91,7 +97,7 @@ python -m tools.noise_benchmark --speech speech.wav --noise store-noise.wav --re
 
 Omit `--noise` to use deterministic synthetic noise. Those results are labelled **synthetic noise**, not real-store evidence. Recordings and generated audio stay in ignored `artifacts/`. See [field-test protocol](docs/FIELD_TEST_PROTOCOL.md). A public-domain recorded-supermarket ambience clip and a synthetic Hinglish associate fixture are bundled in [examples/audio](examples/audio) for reproducible store-noise replay.
 
-The visible in-app latency is a diagnostic proxy: last received input-transcript fragment to first returned audio. It is not a guaranteed end-to-end speech latency or a sub-second performance claim.
+The main browser latency reports push-to-talk release to scheduled browser audio playback when PTT is used. In automatic mode, it reports an estimate from the last detected microphone activity to scheduled playback; store noise can make that estimate unavailable or unreliable. This includes VAD/network/relay/model/playback scheduling but does not measure the physical speaker onset. Client-reported samples and their method are saved per session. The separate server transcript-fragment-to-first-audio timing is retained only as a diagnostic proxy, clearly labelled. No sub-second or percentile performance guarantee is claimed.
 
 ### Per-session unit economics
 
@@ -121,7 +127,7 @@ Only `tests/` is collected by pytest; live API probe scripts do not run by accid
 
 The Dockerfile runs the same app on `$PORT`. Google Cloud deployment instructions are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Use Secret Manager for API credentials. Mount durable storage and use a single instance for the file-store prototype. Production would need authenticated roles, a shared transactional store and a tenant-aware integration service.
 
-Gemini Enterprise agent registration and a live third-party LMS/CRM connection are not claimed as deployed capabilities. The runnable prototype uses the Gemini Developer API and a local CRM adapter.
+Gemini Enterprise agent registration and a live third-party LMS/CRM connection are not claimed as deployed capabilities. The hosted prototype uses Gemini through Vertex AI and a local CRM adapter. Local API-key development remains optional.
 
 ## Team and provenance
 

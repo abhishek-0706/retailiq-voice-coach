@@ -1,0 +1,273 @@
+{
+  "model_backend": "vertex",
+  "model_project": "evolvex-retailiq-20261206",
+  "facts_model": "gemini-4-argon",
+  "feedback_model": "gemini-4-argon",
+  "live_model": "gemini-3.8-live",
+  "live_voice": "Aoede",
+  "synthetic_microphone": true,
+  "measurement": "Push-to-talk release to scheduled browser audio playback; browser performance clock; not physical speaker onset or a service guarantee.",
+  "latency_sample_count": 5,
+  "latency_min_ms": 1061,
+  "latency_median_ms": 1402,
+  "latency_max_ms": 1925,
+  "sessions": [
+    {
+      "mode": "practice",
+      "language": "Hindi",
+      "session_id": "s83e5cb83969140eb952960fcaa87c025",
+      "interruptions": 2,
+      "client_latency_samples": [
+        {
+          "milliseconds": 1299,
+          "measurement": "ptt_release_to_scheduled_playback"
+        },
+        {
+          "milliseconds": 1061,
+          "measurement": "ptt_release_to_scheduled_playback"
+        }
+      ],
+      "actions": [],
+      "feedback_model": "gemini-4-argon"
+    },
+    {
+      "mode": "assist",
+      "language": "Bengali",
+      "session_id": "s2efebd3b88364fe3a480ee3243519a01",
+      "interruptions": 3,
+      "client_latency_samples": [
+        {
+          "milliseconds": 1655,
+          "measurement": "ptt_release_to_scheduled_playback"
+        },
+        {
+          "milliseconds": 1402,
+          "measurement": "ptt_release_to_scheduled_playback"
+        },
+        {
+          "milliseconds": 1925,
+          "measurement": "ptt_release_to_scheduled_playback"
+        }
+      ],
+      "actions": [
+        {
+          "name": "retrieve_product_evidence",
+          "result": {
+            "product_id": "upload_b6c417ed5c804678",
+            "source_revision": "45bd24fd0596c791",
+            "facts": [
+              {
+                "id": "F16",
+                "category": "ingredient",
+                "statement": "Ingredients are whey protein concentrate, matcha powder, natural flavour, digestive enzyme blend, sunflower lecithin, and stevia.",
+                "source_page": 2,
+                "source_quote": "Whey protein concentrate, matcha powder, natural flavour, digestive enzyme blend, sunflower lecithin, stevia."
+              },
+              {
+                "id": "F3",
+                "category": "feature",
+                "statement": "Made with a whey protein concentrate blend with added digestive enzymes.",
+                "source_page": 1,
+                "source_quote": "Whey protein concentrate blend with added digestive enzymes"
+              },
+              {
+                "id": "F18",
+                "category": "other",
+                "statement": "Contains milk (whey protein) and about 1.4 g of lactose per serving.",
+                "source_page": 2,
+                "source_quote": "Contains milk (whey protein). Contains lactose: about 1.4 g per serving."
+              },
+              {
+                "id": "F1",
+                "category": "nutrition",
+                "statement": "Contains 24 g of protein per serving.",
+                "source_page": 1,
+                "source_quote": "24 g PROTEIN PER SERVING"
+              },
+              {
+                "id": "F7",
+                "category": "feature",
+                "statement": "Features ceremonial-grade matcha flavour with a mild green-tea taste.",
+                "source_page": 1,
+                "source_quote": "Ceremonial-grade matcha flavour with a mild green-tea taste"
+              },
+              {
+                "id": "F8",
+                "category": "nutrition",
+                "statement": "Contains about 30 mg per scoop of naturally occurring caffeine from matcha.",
+                "source_page": 1,
+                "source_quote": "Contains naturally occurring caffeine from matcha (about 30 mg per scoop)"
+              },
+              {
+                "id": "F2",
+                "category": "feature",
+                "statement": "Comes in a 1 kg pack containing 31 servings.",
+                "source_page": 1,
+                "source_quote": "1 kg pack / 31 servings"
+              },
+              {
+                "id": "F4",
+                "category": "benefit",
+                "statement": "Mixes in 10 seconds with a shaker with no clumps.",
+                "source_page": 1,
+                "source_quote": "Mixes in 10 seconds with a shaker, no clumps"
+              },
+              {
+                "id": "F5",
+                "category": "feature",
+                "statement": "Made in an FSSAI-licensed facility.",
+                "source_page": 1,
+                "source_quote": "Made in an FSSAI-licensed facility"
+              },
+              {
+                "id": "F6",
+                "category": "nutrition",
+                "statement": "Contains no added sugar.",
+                "source_page": 1,
+                "source_quote": "No added sugar"
+              },
+              {
+                "id": "F9",
+                "category": "benefit",
+                "statement": "Suited for customers wanting a lighter, less sweet flavour.",
+                "source_page": 1,
+                "source_quote": "Suited for customers wanting a lighter, less sweet flavour"
+              },
+              {
+                "id": "F10",
+                "category": "price",
+                "statement": "MRP is Rs 3,299 (inclusive of taxes) for a 1 kg pack (31 servings).",
+                "source_page": 1,
+                "source_quote": "MRP: Rs 3,299 (inclusive of taxes) for 1 kg pack (31 servings)."
+              },
+              {
+                "id": "F11",
+                "category": "offer",
+                "statement": "Launch offer price is Rs 2,799 for the first 30 days after launch, valid on the 1 kg pack only.",
+                "source_page": 1,
+                "source_quote": "Launch offer: Rs 2,799 for the first 30 days after launch. Valid on 1 kg pack only."
+              },
+              {
+                "id": "F12",
+                "category": "nutrition",
+                "statement": "Serving size is 32 g (1 scoop).",
+                "source_page": 2,
+                "source_quote": "Serving size 32 g (1 scoop<h4>"
+              },
+              {
+                "id": "F13",
+                "category": "nutrition",
+                "statement": "Provides 118 kcal of energy per serving.",
+                "source_page": 2,
+                "source_quote": "Energy 118 kcal"
+              },
+              {
+                "id": "F14",
+                "category": "nutrition",
+                "statement": "Contains 3.1 g of carbohydrates per serving, of which sugars are 0.8 g.",
+                "source_page": 2,
+                "source_quote": "Carbohydrates 3.1 g of which sugars 0.8 g"
+              },
+              {
+                "id": "F15",
+                "category": "nutrition",
+                "statement": "Contains 1.6 g of total fat per serving.",
+                "source_page": 2,
+                "source_quote": "Total fat 1.6 g"
+              },
+              {
+                "id": "F17",
+                "category": "ingredient",
+                "statement": "Digestive enzyme blend per serving contains Protease: 20 mg, Amylase: 10 mg, Lipase: 5 mg, and Lactase: 15 mg.",
+                "source_page": 2,
+                "source_quote": "Protease: 20 mg | Amylase: 10 mg | Lipase: 5 mg | Lactase: 15 mg"
+              },
+              {
+                "id": "F19",
+                "category": "other",
+                "statement": "Not suitable for people with a milk allergy, and people with lactose intolerance should check with a doctor.",
+                "source_page": 2,
+                "source_quote": "Not suitable for people with a milk allergy. People with lactose intolerance should check with a doctor."
+              },
+              {
+                "id": "F20",
+                "category": "usage",
+                "statement": "Mix 1 scoop (32 g) in 250 ml of cold water or milk and take once daily.",
+                "source_page": 2,
+                "source_quote": "Mix 1 scoop (32 g) in 250 ml of cold water or milk. Take once daily."
+              },
+              {
+                "id": "F21",
+                "category": "storage",
+                "statement": "Shelf life is 18 months from the date of manufacture when stored unopened.",
+                "source_page": 2,
+                "source_quote": "Shelf life: 18 months from the date of manufacture when stored unopened."
+              },
+              {
+                "id": "F22",
+                "category": "other",
+                "statement": "Manufacturing date and Best Before date are printed on the base of the pack.",
+                "source_page": 2,
+                "source_quote": "Manufacturing date and Best Before date are printed on the base of the pack."
+              },
+              {
+                "id": "F23",
+                "category": "storage",
+                "statement": "Once opened, use within 60 days, keep the lid tightly closed, and store in a cool, dry place.",
+                "source_page": 2,
+                "source_quote": "Once opened, use within 60 days and keep the lid tightly closed. Store in a cool, dry place."
+              },
+              {
+                "id": "F24",
+                "category": "other",
+                "statement": "Unopened, sealed packs can be returned or exchanged within 7 days of purchase with the original bill.",
+                "source_page": 2,
+                "source_quote": "Unopened, sealed packs can be returned or exchanged within 7 days of purchase with the original bill."
+              },
+              {
+                "id": "F25",
+                "category": "other",
+                "statement": "Opened packs cannot be returned unless the product is damaged or defective on receipt.",
+                "source_page": 2,
+                "source_quote": "Opened packs cannot be returned, except if the product is damaged or defective on receipt."
+              },
+              {
+                "id": "F26",
+                "category": "other",
+                "statement": "For an eligible return, the refund goes to the original payment method within 7 working days.",
+                "source_page": 2,
+                "source_quote": "Money-back guarantee: for an eligible return, the refund goes to the original payment method within 7 working days."
+              },
+              {
+                "id": "F27",
+                "category": "usage",
+                "statement": "Dietary supplement, not a substitute for a varied diet, and not intended for children under 18.",
+                "source_page": 2,
+                "source_quote": "Dietary supplement. Not a substitute for a varied diet. Not intended for children under 18."
+              }
+            ],
+            "not_stated": [
+              "Full amino acid profile or BCAA content per serving",
+              "Sodium, cholesterol, and micronutrient (vitamins/minerals) breakdown",
+              "Cross-contamination warnings for other allergens such as soy, gluten, or nuts",
+              "Safety suitability for pregnant or nursing women",
+              "Exact launch date to know when the 30-day launch offer expires",
+              "Availability of other pack sizes or sample sachets",
+              "Country of origin for the whey and ceremonial-grade matcha"
+            ]
+          }
+        },
+        {
+          "name": "raise_clarification_ticket",
+          "result": {
+            "ticket_id": "RQ-5B5A17DD09",
+            "status": "awaiting_confirmation",
+            "message": "Draft created. The associate must confirm the handoff in the interface before it reaches the manager queue."
+          }
+        }
+      ],
+      "ticket_final_status": "resolved"
+    }
+  ],
+  "live_video_timing": "Original speed, all response waits preserved"
+}

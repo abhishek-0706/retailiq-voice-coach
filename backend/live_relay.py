@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 from typing import Literal
 
 from fastapi import WebSocket, WebSocketDisconnect
-from google import genai
+from .model_client import create_client
 from google.genai import types
 
 from . import config, facts_store
@@ -38,7 +38,7 @@ def _live_config(system_instruction: str) -> types.LiveConnectConfig:
     return types.LiveConnectConfig(
         response_modalities=["AUDIO"],
         tools=[types.Tool(function_declarations=TOOL_DECLARATIONS)],
-        thinking_config=types.ThinkingConfig(thinking_level="MINIMAL"),
+        thinking_config=None if config.GEMINI_BACKEND == "vertex" else types.ThinkingConfig(thinking_level="MINIMAL"),
         speech_config=types.SpeechConfig(
             voice_config=types.VoiceConfig(
                 prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=config.LIVE_VOICE)
@@ -65,8 +65,8 @@ async def practice_socket(ws: WebSocket) -> None:
         if language not in LANGUAGES:
             await reject(ws, "Unsupported language.")
             return
-        if not config.GEMINI_API_KEY:
-            await reject(ws, "Set GEMINI_API_KEY on the server to start live practice.")
+        if not config.model_configured():
+            await reject(ws, "Configure the Gemini model backend on the server to start live practice.")
             return
     except WebSocketDisconnect:
         return
@@ -74,12 +74,13 @@ async def practice_socket(ws: WebSocket) -> None:
         await reject(ws, "Invalid or missing session settings.")
         return
 
-    client = genai.Client(http_options={"api_version": "v1beta"}, api_key=config.GEMINI_API_KEY)
+    client = create_client(live=True)
     instruction = build_assist_instruction(rec["pack"], language) if start.mode=="assist" else build_system_instruction(rec["pack"], language, scenario)
     tool_context={"pack":rec["pack"],"product_id":product_id,"revision":rec.get("revision") or facts_store.revision(rec["pack"]),"learner_id":start.learner_id,"language":language,"mode":start.mode}
     actions=[]
     last_input_end=None
     response_latencies=[]
+    client_latencies=[]
     waiting_for_response=False
     transcript: list[dict] = []
     usage: dict = {}
@@ -121,6 +122,13 @@ async def practice_socket(ws: WebSocket) -> None:
                         event = json.loads(msg["text"])
                         if event.get("type") == "audio_stream_end":
                             await session.send_realtime_input(audio_stream_end=True)
+                        if event.get("type") == "client_latency":
+                            value = event.get("milliseconds")
+                            method = event.get("measurement")
+                            if (isinstance(value, (int,float)) and not isinstance(value,bool)
+                                and 0 <= value <= 120000 and len(client_latencies) < 100
+                                and method in {"ptt_release_to_scheduled_playback", "last_mic_activity_to_scheduled_playback"}):
+                                client_latencies.append({"milliseconds":round(value),"measurement":method,"reported_by":"browser"})
                         if event.get("type") == "end":
                             stop.set()
                             return
@@ -189,7 +197,7 @@ async def practice_socket(ws: WebSocket) -> None:
                 if not task.cancelled() and task.exception():
                     raise task.exception()
     except Exception as exc:  # noqa: BLE001
-        logging.getLogger(__name__).error("Live relay failure: %s", str(exc).replace(config.GEMINI_API_KEY, "[redacted]"))
+        logging.getLogger(__name__).error("Live relay failure: %s", str(exc).replace(config.GEMINI_API_KEY, "[redacted]") if config.GEMINI_API_KEY else str(exc))
         connection_failed = True
         try:
             await ws.send_json({"type": "error", "message": "Live connection failed. Check model access and API quota, then retry."})
@@ -204,6 +212,8 @@ async def practice_socket(ws: WebSocket) -> None:
         "mode": start.mode,
         "actions": actions,
         "response_latencies_ms": response_latencies,
+        "response_latency_measurement": "server transcript fragment to first audio; diagnostic proxy",
+        "client_response_latencies": client_latencies,
         "environment": start.environment,
         "push_to_talk": start.push_to_talk,
         "connection_failed": connection_failed,
@@ -216,7 +226,9 @@ async def practice_socket(ws: WebSocket) -> None:
         "scenario": scenario,
         "duration_s": round(time.time() - started, 1),
         "transcript": transcript,
-        "live_usage": {"model": config.LIVE_MODEL, **usage},
+        "model_backend": config.GEMINI_BACKEND,
+        "model_project": config.GOOGLE_CLOUD_PROJECT if config.GEMINI_BACKEND == "vertex" else None,
+        "live_usage": {"model": config.LIVE_MODEL, "backend": config.GEMINI_BACKEND, **usage},
     }
     sid = facts_store.save_session(session_rec)
     try:

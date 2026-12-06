@@ -1,0 +1,58 @@
+RetailIQ Voice Coach | Team EvolveX | Final recording script
+English introduction/closing, Hindi practice, Bengali assistance.
+PTT latency: release to scheduled browser playback; live response waits stay at original speed.
+
+1. 1. English introduction
+Hi, we are Team EvolveX: Abhishek Agarwal and Faizan Hussain Khan.
+
+We built Retail IQ Voice Coach to help retail associates turn product flyers into confident customer conversations.
+
+A flyer contains information, but it doesn’t give employees the opportunity to practise explaining a product, handling objections, or answering questions in a customer’s preferred language.
+
+Our solution combines regional-language sales practice, source-linked coaching, and live frontline assistance—with human oversight when information needs clarification.
+
+Let me show you how it works.
+screen: Show yourself or the RetailIQ title, then open the app.
+
+2. 2. Upload and approve a flyer
+I’ll start by uploading a product flyer. We’re using a fictional product for this demonstration.
+
+Gemini extracts product facts with supporting quotes and page references.
+
+A trainer reviews the information, makes any corrections, and approves it before employees use it.
+
+This approved information supports both the practice coach and the frontline assistant.
+screen: Upload the fictional Matcha PDF. Click Extract facts from flyer, review a source citation and the editable facts, then Approve facts.
+
+3. 3. Hindi user — sales practice
+First, let's practise a customer conversation in Hindi. I will deliberately make one incorrect product claim. The response time on screen measures push-to-talk release to scheduled browser audio playback. Live conversations are shown at their original speed.
+Demo user: नमस्ते! आप रोज़ इस्तेमाल करने के लिए प्रोटीन देख रहे हैं, या वर्कआउट के बाद लेने के लिए? इस प्रोडक्ट में नो ऐडेड शुगर है और हर स्कूप में तीस ग्राम प्रोटीन मिलता है।
+Demo user: एक सेकंड—पहले मैं आपकी ज़रूरत समझना चाहूँगा। आपके लिए कीमत ज़्यादा महत्वपूर्ण है या फ्लेवर?
+screen: Select Sales practice, Hindi and Price-conscious. Start practice and let Gemini speak first.
+
+4. 4. English narration — coaching feedback
+The coach checks my pitch against the approved product facts and provides source-linked feedback.
+
+The flyer specifies twenty-four grams of protein per scoop, while I deliberately stated thirty.
+
+The feedback highlights claims that need correction and suggests a focus for the next attempt.
+
+Practice history is tracked against an associate ID, with readiness records available for export.
+screen: Show claim-level feedback, the incorrect 30 g claim, its source-page link, and the retry focus.
+
+5. 5. Bengali user — frontline assistance
+Now let’s switch to Bengali and use frontline assistance. We’ll ask a product question, then request information that isn’t available in the flyer.
+Demo user: এই প্রোডাক্টের দাম কত? আর প্রতি স্কুপে কত গ্রাম প্রোটিন আছে?
+Demo user: এই প্রোডাক্ট কোন দেশে তৈরি হয়? ফ্লায়ারে তথ্যটা না থাকলে, স্টোর ম্যানেজারের জন্য একটি ক্ল্যারিফিকেশন রিকোয়েস্ট তৈরি করুন।
+Demo user: হ্যাঁ, রিকোয়েস্টটি তৈরি করুন। আমি স্ক্রিনে হ্যান্ডঅফ কনফার্ম করব।
+screen: Switch to Frontline assist and Bengali. Bengali is a beta option: rehearse this section first.
+
+6. 6. Confirm the human handoff
+The conversation has created a clarification draft in our demo CRM adapter.
+
+The associate confirms the handoff, and a manager records the reviewed response. This keeps important decisions under human control.
+screen: Click Confirm manager handoff. Enter the manager response below, then resolve the ticket.
+
+7. 7. English closing
+This prototype runs on Google Cloud Run and Cloud Storage. Gemini 4 Argon handles product facts and coaching, while Gemini 3.8 Live powers native voice. We include readiness exports, per-session cost assumptions, and controlled tests with recorded supermarket ambience. Our next step is a field pilot with retail associates. Retail IQ Voice Coach: learn the product, practise in your language, and support customers with grounded information. Thank you.
+screen: Show readiness exports and the cost assumptions, then return to a closing title.

@@ -1,6 +1,6 @@
-# Narrated Hindi and Bengali demonstration
+# Archived previous narrated demonstration
 
-The current `RetailIQ_EvolveX_Demo.mp4` is a 3 minute 21 second, 1600x900 demonstration with natural Indian-English AI narration, Hindi sales practice, Bengali frontline assistance and an English closing.
+This describes the previous recording, preserved in Git history. The canonical MP4 now contains the final Vertex-based recording; see Video_v3_Production_Notes.json. The previous video was a 3 minute 21 second, 1600x900 demonstration with natural Indian-English AI narration, Hindi sales practice, Bengali frontline assistance and an English closing.
 
 The video starts by uploading a fresh fictional flyer, extracting source-linked facts, reviewing them and approving the pack. A deliberately incorrect 30 g claim is checked against the flyer value of 24 g. Bengali assistance retrieves facts and creates a clarification draft; the operator confirms and resolves the manager handoff.
 
