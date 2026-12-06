@@ -1,3 +1,5 @@
+Recording note: this script transcribes the existing video, recorded with Argon coaching. The current app uses Gemini 3.8 Flash LOW for coaching, Gemini 4 Argon for extraction and Gemini 3.8 Live for voice. The recorded narration is preserved accurately.
+
 RetailIQ Voice Coach | Team EvolveX | Final recording script
 English introduction/closing, Hindi practice, Bengali assistance.
 PTT latency: release to scheduled browser playback; live response waits stay at original speed.

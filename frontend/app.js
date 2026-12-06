@@ -472,19 +472,25 @@ function gauge(label, pct, text) {
 }
 
 async function getFeedback(sessionId) {
+  if (feedbackPending) return;
   feedbackPending = true;
   $("btnStart").disabled = true;
   S.feedbackDone = true;
   setStep(3);
   $("fbHint").textContent = "The coach is checking your pitch against the approved flyer...";
   $("fb").innerHTML = `<div class="skeleton"></div><div class="skeleton" style="width:70%"></div><div class="skeleton" style="width:85%"></div>`;
+  const feedbackStarted = performance.now();
+  const waitingTimer = setInterval(() => {
+    const seconds = Math.floor((performance.now()-feedbackStarted)/1000);
+    $("fbHint").textContent = `Checking your claims against the approved facts: ${seconds}s elapsed. Your practice is saved.`;
+  }, 1000);
   try {
-    const { feedback: f } = await api(`/api/feedback/${sessionId}`, { method: "POST" });
+    const { feedback: f, cached } = await api(`/api/feedback/${sessionId}`, { method: "POST" });
     const total = f.claims.length;
     const sup = f.claims.filter((c) => c.status === "supported").length;
     const acc = total ? Math.round((100 * sup) / total) : null;
     const list = (title, arr) => arr.length ? `<div class="group"><h4>${title}</h4>${arr.map((x) => `<div class="fact"><span>${esc(x)}</span></div>`).join("")}</div>` : "";
-    $("fbHint").textContent = "AI coaching based on the fact pack approved for this session. Trainer review is available.";
+    $("fbHint").textContent = `${cached ? "Saved coaching loaded" : "Coaching ready in " + ((performance.now()-feedbackStarted)/1000).toFixed(1) + "s"}. Based on this session's approved facts; trainer review is available.`;
     $("fb").innerHTML = `
       <div class="score">
         ${acc === null ? "" : gauge("Fact accuracy", acc, acc + "%")}
@@ -508,6 +514,7 @@ async function getFeedback(sessionId) {
     $("fb").innerHTML = `<p class="emptyfb">${esc(e.message)}</p>`;
     $("btnRetry").disabled = false;
   } finally {
+    clearInterval(waitingTimer);
     feedbackPending = false;
     $("btnStart").disabled = !S.rec?.approved;
   }

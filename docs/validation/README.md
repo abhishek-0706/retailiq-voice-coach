@@ -1,6 +1,6 @@
 # Validation evidence
 
-- Regression suite: 34 tests passed locally on Windows / Python 3.14.4. CI checks a clean checkout on Python 3.13.
+- Regression suite: 39 tests passed locally on Windows / Python 3.14.4. CI checks a clean checkout on Python 3.13.
 - Chrome: page load, source editing, fact approval, seven language choices, cost scenario and 390px mobile layout passed.
 - `live-flow-results.json`: actual Gemini Tamil customer audio/transcript, actual PDF extraction and model-based feedback on an explicitly synthetic transcript.
 - `controlled-noise-results.json`: actual Gemini calls with Windows-generated English speech and seeded synthetic noise. Clean, 20/10/0 dB SNR, one run each. This is NOT real-store testing.
@@ -15,8 +15,10 @@ The recorded walkthrough uses synthetic Hinglish microphone fixtures and actual 
 
 `recorded-store-replay-results.json`: clean / 10 / 0 dB replays of synthetic Hinglish speech over public-domain recorded supermarket ambience. All three final runs returned transcripts and response audio; the 0 dB transcript dropped the final UI-confirmation sentence. The first harness attempt is retained separately: it exposed application tools during an acoustic-only test, producing partial/no-response cases and an API error. The final acoustic harness disables those tools. This correction is not evidence of a field pilot.
 
-`vertex-final-demo-results.json` verifies the final Vertex project, Gemini 4 Argon feedback, Gemini 3.8 Live interruptions, actual ticket resolution, and five client timing observations. The recorded PTT delays range from 1095 to 1868 ms (median 1439 ms); these are controlled-demo observations, not physical speaker measurements or a field benchmark. All final-video live response waits retain their original timing.
+`vertex-final-demo-results.json` records the pre-optimization video build: the Vertex project, Gemini 4 Argon feedback, Gemini 3.8 Live interruptions, actual ticket resolution, and five client timing observations. The recorded PTT delays range from 1095 to 1868 ms (median 1439 ms); these are controlled-demo observations, not physical speaker measurements or a field benchmark. All final-video live response waits retain their original timing.
 
 `vertex-recorded-store-replay-results.json` reruns clean / 10 / 0 dB conditions on the final Vertex Gemini 3.8 Live model using synthetic Hinglish speech and the attributed recorded supermarket ambience. All three returned transcripts and audio; activity-end to first returned audio was 1.143 / 1.226 / 1.552 seconds respectively. Each condition has one observation; this timing method is separate from the browser PTT samples and the results do not establish real-store performance.
 
 The corrected version 4 recording waits for complete replies and drained playback before continuing or ending. It has one labelled Hindi interruption and zero Bengali interruptions. The previous fixed-schedule recording was replaced after an entire-video review identified a prematurely ended Hindi sentence and a feedback narration transition mismatch.
+
+Feedback optimization: `feedback-model-comparison.json` contains three paired synthetic cases per model (Hindi numeric grounding, English safety/returns/origin and customer/associate role separation with an injection attempt). Both passed the scoped checks. Flash LOW took 2.469-4.746 s; Argon LOW took 7.783-86.723 s. The initial Hindi checker referenced a fact ID from a different extraction; the published evaluation uses the actual snapshot ID and retains this correction in its notes. This is not a broad accuracy or latency benchmark. The current app uses Flash LOW; historical video/session evidence remains unchanged.

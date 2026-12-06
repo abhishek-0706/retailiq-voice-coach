@@ -47,13 +47,14 @@ def main():
  args=["run","deploy","retailiq-voice-coach","--source=.","--project="+a.project,"--region="+a.region,
        "--service-account="+runtime,"--build-service-account=projects/"+a.project+"/serviceAccounts/"+builder,
        "--allow-unauthenticated","--port=8080","--memory=512Mi","--cpu=1","--min-instances=0","--max-instances=1","--concurrency=4","--timeout=300","--execution-environment=gen2",
-       "--remove-secrets=GEMINI_API_KEY","--update-env-vars=GEMINI_BACKEND=vertex,GOOGLE_CLOUD_PROJECT="+a.project+",GOOGLE_CLOUD_LOCATION=global,GOOGLE_CLOUD_LIVE_LOCATION=us-central1,LIVE_MODEL=gemini-3.8-live,LIVE_VOICE=Aoede,FACTS_MODEL=gemini-4-argon,FEEDBACK_MODEL=gemini-4-argon,RETAILIQ_DATA_DIR=/data,MAX_SESSION_SECONDS=90",
+       "--remove-secrets=GEMINI_API_KEY","--update-env-vars=GEMINI_BACKEND=vertex,GOOGLE_CLOUD_PROJECT="+a.project+",GOOGLE_CLOUD_LOCATION=global,GOOGLE_CLOUD_LIVE_LOCATION=us-central1,LIVE_MODEL=gemini-3.8-live,LIVE_VOICE=Aoede,FACTS_MODEL=gemini-4-argon,FEEDBACK_MODEL=gemini-3.8-flash,RETAILIQ_DATA_DIR=/data,MAX_SESSION_SECONDS=90",
        "--add-volume=name=retailiq-data,type=cloud-storage,bucket="+bucket+",mount-options=uid=1000;gid=1000;file-mode=0660;dir-mode=0770",
        "--add-volume-mount=volume=retailiq-data,mount-path=/data"]
  call(*args,display=True)
  service=json.loads(call("run","services","describe","retailiq-voice-coach","--project="+a.project,"--region="+a.region,"--format=json").stdout)
  url=service["status"]["url"]
  result={"project_id":a.project,"region":a.region,"service":"retailiq-voice-coach","url":url,"demo_url":url+"/demo.html","maximum_instances":1,"minimum_instances":0,"data_bucket":bucket,"model_backend":"vertex", "model_auth":"Cloud Run service account / Application Default Credentials", "text_location":"global", "live_location":"us-central1"}
+ result.update(facts_model="gemini-4-argon",feedback_model="gemini-3.8-flash",feedback_thinking_level="LOW",live_model="gemini-3.8-live",live_voice="Aoede")
  (ROOT/"docs/deployment.json").write_text(json.dumps(result,indent=2),encoding="utf-8")
  print(json.dumps(result,indent=2),flush=True)
 

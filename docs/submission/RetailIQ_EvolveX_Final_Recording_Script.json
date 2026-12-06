@@ -2,7 +2,8 @@
   {
     "title": "1. English introduction",
     "screen": "Show yourself or the RetailIQ title, then open the app.",
-    "narration": "Hi, we are Team EvolveX: Abhishek Agarwal and Faizan Hussain Khan.\n\nWe built Retail IQ Voice Coach to help retail associates turn product flyers into confident customer conversations.\n\nA flyer contains information, but it doesn’t give employees the opportunity to practise explaining a product, handling objections, or answering questions in a customer’s preferred language.\n\nOur solution combines regional-language sales practice, source-linked coaching, and live frontline assistance—with human oversight when information needs clarification.\n\nLet me show you how it works."
+    "narration": "Hi, we are Team EvolveX: Abhishek Agarwal and Faizan Hussain Khan.\n\nWe built Retail IQ Voice Coach to help retail associates turn product flyers into confident customer conversations.\n\nA flyer contains information, but it doesn’t give employees the opportunity to practise explaining a product, handling objections, or answering questions in a customer’s preferred language.\n\nOur solution combines regional-language sales practice, source-linked coaching, and live frontline assistance—with human oversight when information needs clarification.\n\nLet me show you how it works.",
+    "recording_note": "Recording note: this script transcribes the existing video, recorded with Argon coaching. The current app uses Gemini 3.8 Flash LOW for coaching, Gemini 4 Argon for extraction and Gemini 3.8 Live for voice. The recorded narration is preserved accurately."
   },
   {
     "title": "2. Upload and approve a flyer",

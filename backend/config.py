@@ -26,7 +26,7 @@ def model_configured():
 # Model IDs are overridable because Gemini names change often.
 # Run tools/list_models.py to see what your key can actually use.
 FACTS_MODEL = os.environ.get("FACTS_MODEL", "gemini-4-argon" if GEMINI_BACKEND == "vertex" else "gemini-3.5-flash-lite")
-FEEDBACK_MODEL = os.environ.get("FEEDBACK_MODEL", "gemini-4-argon" if GEMINI_BACKEND == "vertex" else "gemini-3.5-flash-lite")
+FEEDBACK_MODEL = os.environ.get("FEEDBACK_MODEL", "gemini-3.8-flash" if GEMINI_BACKEND == "vertex" else "gemini-3.5-flash-lite")
 LIVE_MODEL = os.environ.get("LIVE_MODEL", "gemini-3.8-live" if GEMINI_BACKEND == "vertex" else "models/gemini-4-live")
 LIVE_VOICE = os.environ.get("LIVE_VOICE", "Aoede" if GEMINI_BACKEND == "vertex" else "Fola")
 

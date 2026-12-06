@@ -166,6 +166,8 @@ def test_unapproved_or_invalid_live_sessions_close(client,settings):
 
 def test_costs_are_scenarios_not_fake_measurements(client):
     r=client.get("/api/cost").json();assert r["completed_practices"]==0 and r["avg_cost_per_completed_practice_usd"] is None
+    from backend.economics import text_rates
+    assert tuple(r["published_rates"]["text_per_million"]["gemini-3.8-flash"])==text_rates("gemini-3.8-flash")
     plan=planning_scenario();assert plan["estimated_model_cost_per_practice_usd"]==pytest.approx(.026162)
     assert live_cost({"live_usage":{"model":"unknown"}}) is None
     assert text_cost({"model":"unknown"}) is None
@@ -215,3 +217,59 @@ def test_provider_schema_is_compact_but_local_validation_is_strict(client,pack):
     assert '"maxLength"' not in encoded and '"maxItems"' not in encoded
     pack["facts"][0]["source_page"]=0
     with pytest.raises(ValueError):FactPack.model_validate(pack)
+
+
+def test_concurrent_feedback_is_generated_once(client,pack,monkeypatch):
+    import threading,time
+    from backend import feedback as module
+    monkeypatch.setattr(config,"GEMINI_API_KEY","fake-for-test")
+    sid=facts_store.save_session(session(pack))
+    barrier=threading.Barrier(2);calls=[]
+    def build(snapshot,*args):
+        calls.append(snapshot);time.sleep(.1)
+        return make_feedback(snapshot),{"model":"gemini-4-argon"}
+    monkeypatch.setattr(module,"build_feedback",build)
+    def request(_):
+        barrier.wait(timeout=5)
+        return client.post("/api/feedback/"+sid)
+    with ThreadPoolExecutor(max_workers=2) as pool:responses=list(pool.map(request,range(2)))
+    assert all(r.status_code==200 for r in responses)
+    assert len(calls)==1
+    assert sorted(r.json()["cached"] for r in responses)==[False,True]
+    assert not module._jobs
+
+
+@pytest.mark.parametrize("model", ["gemini-4-argon", "gemini-3.8-flash"])
+def test_feedback_optimization_keeps_every_fact_and_turn(pack,monkeypatch,model):
+    from backend.feedback import feedback_request
+    monkeypatch.setattr(config,"FEEDBACK_MODEL",model)
+    turns=[{"role":"associate","text":"It has 30 g protein"},{"role":"customer","text":"But I read 24 g"}]
+    prompt,options=feedback_request(pack,turns,"en")
+    assert options.thinking_config.thinking_level.value=="LOW"
+    if model=="gemini-3.8-flash":assert options.temperature is None
+    for fact in pack["facts"]:assert fact["statement"] in prompt
+    for turn in turns:assert turn["text"] in prompt
+    assert "EVERY distinct associate product claim" in prompt
+    baseline,old_options=feedback_request(pack,turns,"en",optimized=False)
+    assert old_options.thinking_config is None and "OUTPUT STYLE" not in baseline
+
+
+def test_feedback_generation_records_timing_and_closes_client(pack,monkeypatch):
+    from types import SimpleNamespace
+    from backend import feedback as module
+    monkeypatch.setattr(config,"FEEDBACK_MODEL","gemini-4-argon")
+    closed=[]
+    response=SimpleNamespace(text=make_feedback(pack).model_dump_json(),usage_metadata=SimpleNamespace(prompt_token_count=100,candidates_token_count=40,thoughts_token_count=20))
+    fake=SimpleNamespace(models=SimpleNamespace(generate_content=lambda **kwargs:response),close=lambda:closed.append(True))
+    monkeypatch.setattr(module,"create_client",lambda:fake)
+    result,usage=module.build_feedback(pack,[{"role":"associate","text":"24g protein"}],"en")
+    assert closed==[True] and usage["thinking_level"]=="LOW"
+    assert usage["generation_seconds"]>=0 and usage["output_tokens"]==60
+    assert result.claims[0].source_page!=99
+
+
+def test_flash_feedback_pricing_uses_published_date_boundary():
+    from datetime import date
+    from backend.economics import text_rates
+    assert text_rates("gemini-3.8-flash",date(2026,12,31))==(0.75,3.75)
+    assert text_rates("models/gemini-3.8-flash",date(2027,1,1))==(1.50,7.50)

@@ -154,26 +154,28 @@ def get_session(session_id: str):
 
 @app.post("/api/feedback/{session_id}")
 def feedback(session_id: str):
-    from .feedback import build_feedback
-    sess = get_session(session_id)
-    if not any(t["role"] == "associate" and t.get("text", "").strip() for t in sess.get("transcript", [])):
-        raise HTTPException(400, "No associate speech was captured. Try again, or use push-to-talk.")
-    pack = sess.get("fact_pack")
-    if not pack:
-        raise HTTPException(409, "This older session has no source snapshot. Start a new practice.")
-    if not sess.get("feedback"):
-        if not config.model_configured():
-            raise HTTPException(400, "The Gemini model backend is not configured on the server")
-        try:
-            fb, usage = build_feedback(pack, sess["transcript"], sess["language"])
-        except Exception:
-            log.exception("Feedback generation failed")
-            raise HTTPException(502, "Feedback could not be generated. Check model access and retry.") from None
-        sess["feedback"] = fb.model_dump()
-        sess["feedback_usage"] = usage
-        facts_store.save_session(sess)
-    return {"feedback": sess["feedback"], "pack_facts": pack["facts"],
-            "fact_pack_revision": sess.get("fact_pack_revision"), "session_id": session_id}
+    from .feedback import build_feedback, feedback_guard
+    with feedback_guard(session_id):
+        sess = get_session(session_id)
+        if not any(t["role"] == "associate" and t.get("text", "").strip() for t in sess.get("transcript", [])):
+            raise HTTPException(400, "No associate speech was captured. Try again, or use push-to-talk.")
+        pack = sess.get("fact_pack")
+        if not pack:
+            raise HTTPException(409, "This older session has no source snapshot. Start a new practice.")
+        cached = bool(sess.get("feedback"))
+        if not cached:
+            if not config.model_configured():
+                raise HTTPException(400, "The Gemini model backend is not configured on the server")
+            try:
+                fb, usage = build_feedback(pack, sess["transcript"], sess["language"])
+            except Exception:
+                log.exception("Feedback generation failed")
+                raise HTTPException(502, "Feedback could not be generated. Check model access and retry.") from None
+            sess["feedback"] = fb.model_dump()
+            sess["feedback_usage"] = usage
+            facts_store.save_session(sess)
+        return {"feedback": sess["feedback"], "pack_facts": pack["facts"],
+                "fact_pack_revision": sess.get("fact_pack_revision"), "session_id": session_id, "cached": cached}
 
 
 @app.get("/api/cost")

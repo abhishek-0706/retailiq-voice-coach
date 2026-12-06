@@ -17,11 +17,11 @@ RetailIQ Voice Coach helps retail associates learn new products and assist custo
 
 Missing details create a persistent clarification draft; associate confirmation and manager resolution keep people in control. Coaching checks claims against the session's approved fact snapshot, tracks readiness and exports CSV, JSON or xAPI.
 
-The Google Cloud prototype uses Cloud Run, Cloud Storage, Gemini 4 Argon for extraction and coaching, and Vertex-native Gemini 3.8 Live for voice, authenticated by its runtime service account. Our Hindi and Bengali demo shows interruptions, real backend actions and measured push-to-talk release to scheduled audio playback latency. Store-noise tests and cost assumptions are documented; real-store and LMS/CRM validation come next.
+The Google Cloud prototype uses Cloud Run, Cloud Storage, Gemini 4 Argon for extraction, Gemini 3.8 Flash for coaching, and Vertex-native Gemini 3.8 Live for voice, authenticated by its runtime service account. Our Hindi and Bengali demo shows interruptions, real backend actions and measured push-to-talk release to scheduled audio playback latency. Store-noise tests and cost assumptions are documented; real-store and LMS/CRM validation come next.
 
 ## Validation and scope
 
-34 regression tests passed locally; the public GitHub Actions clean-checkout run passed on Python 3.13. Chrome desktop/mobile, real Gemini voice, PDF extraction, grounded feedback, voice-to-ticket handoff and the recorded demo were tested. Deployed-cloud checks verified healthy APIs, persisted fact writes, native voice, saved feedback, readiness history, xAPI export and video range playback.
+39 regression tests passed locally; GitHub Actions checks a clean checkout on Python 3.13. Chrome desktop/mobile, real Gemini voice, PDF extraction, grounded feedback, voice-to-ticket handoff and the recorded demo were tested. Deployed-cloud checks verified healthy APIs, persisted fact writes, native voice, saved feedback, readiness history, xAPI export and video range playback.
 
 Synthetic microphone speech is labelled. Controlled noise and recorded-store-ambience replay are separate from an actual field pilot. Real-store participant validation and a live external LMS/CRM connection remain next-phase work. Gemini Enterprise agent registration is not claimed as deployed.
 

@@ -14,8 +14,10 @@
   "live_model": "gemini-3.8-live",
   "live_voice": "Aoede",
   "facts_model": "gemini-4-argon",
-  "feedback_model": "gemini-4-argon",
+  "feedback_model": "gemini-3.8-flash",
   "budget_alert_currency": "INR",
   "budget_alert_monthly_amount": 5000,
-  "budget_excludes_credits": true
+  "budget_excludes_credits": true,
+  "feedback_thinking_level": "LOW",
+  "serving_revision": "retailiq-voice-coach-00013-taz"
 }

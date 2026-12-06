@@ -1,5 +1,8 @@
 """Grounded post-practice feedback: compare associate claims in the transcript with the approved fact pack."""
 import json
+import threading
+import time
+from contextlib import contextmanager
 from typing import Literal
 
 from .model_client import create_client
@@ -29,7 +32,28 @@ class Feedback(BaseModel):
     retry_focus: str = Field(description="One specific thing to improve on the next attempt")
 
 
-def build_feedback(pack: dict, transcript: list[dict], language: str) -> tuple[Feedback, dict]:
+_jobs_lock = threading.Lock()
+_jobs = {}
+
+
+@contextmanager
+def feedback_guard(session_id):
+    """Coalesce concurrent requests for one saved session; release idle locks."""
+    with _jobs_lock:
+        job = _jobs.setdefault(session_id, [threading.Lock(), 0])
+        job[1] += 1
+    try:
+        with job[0]:
+            yield
+    finally:
+        with _jobs_lock:
+            job[1] -= 1
+            if not job[1]:
+                del _jobs[session_id]
+
+
+def feedback_request(pack, transcript, language, *, optimized=True):
+    """Keep all facts and turns; reduce reasoning and prose rather than evidence."""
     lang = get_language(language)
     facts = "\n".join(f"{f['id']} (page {f['source_page']}): {f['statement']}" for f in pack["facts"])
     missing = "\n".join(f"- {m}" for m in pack["missing_info"])
@@ -54,21 +78,42 @@ RULES:
 CONVERSATION:
 {convo}
 """
-    client = create_client()
-    resp = client.models.generate_content(
-        model=config.FEEDBACK_MODEL,
-        contents=prompt,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json", response_json_schema=api_schema(Feedback), temperature=0.2, max_output_tokens=4096
-        ),
+    if optimized:
+        prompt += """
+OUTPUT STYLE:
+- Return only the required JSON. Keep the summary to one sentence, each claim note to one short sentence, and retry_focus to one action.
+- Do not repeat the same claim. Still assess EVERY distinct associate product claim, including numeric, safety, allergy and policy claims.
+- missed_benefits and clarify: prioritise up to three actionable items each. Do not repeat the approved fact list or the conversation.
+"""
+    thinking = None
+    model = config.FEEDBACK_MODEL.removeprefix("models/")
+    if optimized and (model.startswith("gemini-4-") or model == "gemini-3.8-flash"):
+        thinking = types.ThinkingConfig(thinking_level="LOW")
+    return prompt, types.GenerateContentConfig(
+        response_mime_type="application/json", response_json_schema=api_schema(Feedback),
+        temperature=None if model == "gemini-3.8-flash" else 0.2,
+        max_output_tokens=4096, thinking_config=thinking,
     )
+
+
+def build_feedback(pack: dict, transcript: list[dict], language: str) -> tuple[Feedback, dict]:
+    prompt, options = feedback_request(pack, transcript, language)
+    started = time.perf_counter()
+    client = create_client()
+    try:
+        resp = client.models.generate_content(model=config.FEEDBACK_MODEL, contents=prompt, config=options)
+    finally:
+        client.close()
     fb = Feedback.model_validate(json.loads(resp.text))
     validate_citations(fb, pack)
     u = resp.usage_metadata
     usage = {
         "model": config.FEEDBACK_MODEL, "backend": config.GEMINI_BACKEND,
+        "thinking_level": "LOW" if options.thinking_config else "model default",
+        "generation_seconds": round(time.perf_counter()-started, 3),
         "prompt_tokens": getattr(u, "prompt_token_count", 0) or 0,
         "output_tokens": (getattr(u, "candidates_token_count", 0) or 0) + (getattr(u, "thoughts_token_count", 0) or 0),
+        "thought_tokens": getattr(u, "thoughts_token_count", 0) or 0,
     }
     return fb, usage
 

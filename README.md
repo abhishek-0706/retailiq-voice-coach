@@ -23,7 +23,7 @@ This is a working prototype, not a validated production rollout. Sample product 
 
 ## Google Cloud deployment
 
-The hosted app uses Cloud Run, Cloud Storage, and Gemini through Vertex AI in `evolvex-retailiq-20261206`. The Cloud Run service account authenticates model requests using Application Default Credentials; the deployed service needs no Gemini API key. Text extraction and feedback use the accessible Gemini 4 Argon model on the global endpoint. Gemini 4 Neon returned an account-eligibility restriction during checks. Voice uses the available Vertex-native Gemini 3.8 Live model in `us-central1`, with the Aoede stock voice and default reasoning settings. Gemini 4 Live was not available on this project's Vertex endpoints during migration checks.
+The hosted app uses Cloud Run, Cloud Storage, and Gemini through Vertex AI in `evolvex-retailiq-20261206`. The Cloud Run service account authenticates model requests using Application Default Credentials; the deployed service needs no Gemini API key. Flyer extraction uses Gemini 4 Argon. Coach feedback uses Gemini 3.8 Flash with LOW reasoning and structured JSON on the global endpoint. All approved facts and conversation turns remain in the grading context. [The paired model check](docs/validation/feedback-model-comparison.json) covers three synthetic cases per model: Flash took 2.469-4.746 seconds, compared with 7.783-86.723 seconds for Argon LOW. Both passed the scoped checks; this small sample is not a latency guarantee. Gemini 4 Neon returned an account-eligibility restriction during checks. Voice uses the available Vertex-native Gemini 3.8 Live model in `us-central1`, with the Aoede stock voice and default reasoning settings. Gemini 4 Live was not available on this project's Vertex endpoints during migration checks.
 
 All new hosted inference is routed to that project and its linked billing account. The team confirmed the hackathon coupon was redeemed into that account; promotional eligibility, remaining balance and expiry remain governed by the coupon and Google Cloud Billing. Scale-to-zero, one maximum instance and 90-second voice sessions bound the demo footprint. Budgets are alerts, not hard spending caps.
 
@@ -43,11 +43,11 @@ Open http://localhost:8080 in Chrome or Edge. Allow the microphone and use headp
 
 Without an API key you can inspect the interface, sample facts, source PDFs and economics scenario. Extraction, real-time voice and feedback require either a configured local key or Vertex AI project access through ADC. Errors do not silently fall back to canned AI responses.
 
-Defaults are configurable in `.env`. The shipped values are for **local development against an AI Studio API key**: `FACTS_MODEL=gemini-3.5-flash-lite`, `FEEDBACK_MODEL=gemini-3.5-flash-lite`, `LIVE_MODEL=gemini-4-live`, `LIVE_VOICE=Fola`, `MAX_SESSION_SECONDS=90`. The **hosted Cloud Run deployment described above runs a different set** — `FACTS_MODEL=gemini-4-argon`, `FEEDBACK_MODEL=gemini-4-argon`, `LIVE_MODEL=gemini-3.8-live`, `LIVE_VOICE=Aoede` — because those are the models available to this project through Vertex AI. Model availability differs by account and endpoint, so confirm yours with `python -m tools.list_models` and `python -m tools.probe_live English` rather than assuming either set works.
+Defaults are configurable in `.env`. The shipped values are for **local development against an AI Studio API key**: `FACTS_MODEL=gemini-3.5-flash-lite`, `FEEDBACK_MODEL=gemini-3.5-flash-lite`, `LIVE_MODEL=gemini-4-live`, `LIVE_VOICE=Fola`, `MAX_SESSION_SECONDS=90`. The **hosted Cloud Run deployment described above runs a different set** — `FACTS_MODEL=gemini-4-argon`, `FEEDBACK_MODEL=gemini-3.8-flash`, `LIVE_MODEL=gemini-3.8-live`, `LIVE_VOICE=Aoede` — because those are the models available to this project through Vertex AI. Model availability differs by account and endpoint, so confirm yours with `python -m tools.list_models` and `python -m tools.probe_live English` rather than assuming either set works.
 
 ## Demonstration
 
-The current video has an Indian-English introduction and closing, Hindi practice and Bengali assistance. The final 4 minute 10 second video uses the final Vertex deployment and preserves live response waits. [Production notes](docs/demo/Video_v4_Production_Notes.json).
+The current video has an Indian-English introduction and closing, Hindi practice and Bengali assistance. The 4 minute 10 second video was recorded on the Vertex deployment before the feedback optimization: it uses Argon for extraction and feedback, plus Gemini 3.8 Live for voice. The current app uses Flash for feedback. The video preserves live response waits; extraction and feedback-processing waits are shortened. [Production notes](docs/demo/Video_v4_Production_Notes.json).
 
 
 [Download the recording script (Word)](docs/submission/RetailIQ_EvolveX_Final_Recording_Script.docx) | [Copy-ready script text](docs/submission/RetailIQ_EvolveX_Final_Recording_Script.txt)
@@ -81,7 +81,7 @@ flowchart LR
     M --> N[Readiness history / CSV / JSON / xAPI]
 ```
 
-The Gemini API key stays on the server. Fact packs, session records and tickets use an atomic JSON store for this single-instance prototype. `RETAILIQ_DATA_DIR` selects a persistent writable directory. Sample drafts seed on first start without importing previous conversations or approvals.
+The hosted app authenticates through its Cloud Run service account and has no Gemini API key mapping. Optional local Developer API credentials stay on the server. Fact packs, session records and tickets use an atomic JSON store for this single-instance prototype. `RETAILIQ_DATA_DIR` selects a persistent writable directory. Sample drafts seed on first start without importing previous conversations or approvals.
 
 ## Addressing shortlist feedback
 
@@ -121,11 +121,11 @@ python -m tools.live_flow_check
 python -m tools.probe_live Tamil
 ```
 
-Only `tests/` is collected by pytest; live API probe scripts do not run by accident. Test results and live-check evidence are in [docs/validation](docs/validation). Synthetic inputs are labelled.
+The current regression suite has 39 tests. Feedback checks cover concurrent-request coalescing, complete context preservation, supported model settings and date-sensitive pricing. Browser checks verified the elapsed waiting timer, cached feedback message and error recovery. Only `tests/` is collected by pytest; live API probe scripts do not run by accident. Test results and live-check evidence are in [docs/validation](docs/validation). Synthetic inputs are labelled.
 
 ## Deploy
 
-The Dockerfile runs the same app on `$PORT`. Google Cloud deployment instructions are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Use Secret Manager for API credentials. Mount durable storage and use a single instance for the file-store prototype. Production would need authenticated roles, a shared transactional store and a tenant-aware integration service.
+The Dockerfile runs the same app on `$PORT`. Google Cloud deployment instructions are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Use the runtime service account for hosted Vertex AI; use Secret Manager only for optional external API credentials. Mount durable storage and use a single instance for the file-store prototype. Production would need authenticated roles, a shared transactional store and a tenant-aware integration service.
 
 Gemini Enterprise agent registration and a live third-party LMS/CRM connection are not claimed as deployed capabilities. The hosted prototype uses Gemini through Vertex AI and a local CRM adapter. Local API-key development remains optional.
 

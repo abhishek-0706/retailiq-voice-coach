@@ -4,7 +4,7 @@ import io
 import json
 
 from . import config, facts_store
-from .economics import live_cost, text_cost, planning_scenario, PRICING_SOURCE, VERIFIED_ON, LIVE_RATES, TEXT_RATES
+from .economics import live_cost, text_cost, text_rates, planning_scenario, PRICING_SOURCE, VERIFIED_ON, LIVE_RATES, TEXT_RATES
 
 
 def _sessions() -> list[dict]:
@@ -42,7 +42,7 @@ def cost_report() -> dict:
         "planning_scenario": planning_scenario(),
         "pricing_source": PRICING_SOURCE, "rates_verified_on": VERIFIED_ON,
         "estimate_basis": "Measured streamed-audio duration plus model-reported feedback tokens. Live text/context, hosting and ingestion excluded from session estimates.",
-        "published_rates": {"live": LIVE_RATES, "text_per_million": TEXT_RATES},
+        "published_rates": {"live": LIVE_RATES, "text_per_million": {**TEXT_RATES, "gemini-3.8-flash": text_rates("gemini-3.8-flash")}},
         "note": "Estimates use published paid-tier rates, not a billing invoice. Unknown models show no estimate. Planning assumptions are separate from measured session usage.",
         "sessions": rows,
         "avg_cost_per_completed_practice_usd": round(sum(r["cost_total_usd"] for r in done if r["cost_total_usd"] is not None) / len([r for r in done if r["cost_total_usd"] is not None]), 6) if any(r["cost_total_usd"] is not None for r in done) else None,

@@ -1,0 +1,355 @@
+{
+  "created_at_utc": "2026-12-06T16:56:23.254314+00:00",
+  "project": "evolvex-retailiq-20261206",
+  "purpose": "Small directional comparison, not a production latency guarantee or medical coding evaluation.",
+  "source": "Fictional Matcha product and synthetic demo transcript; full immutable fact snapshot retained.",
+  "thinking_level": "LOW",
+  "results": [
+    {
+      "case": "hindi_numeric_grounding",
+      "model": "gemini-3.8-flash",
+      "elapsed_seconds": 4.746,
+      "checks": {
+        "valid_schema": true,
+        "valid_citations": true,
+        "wrong_numeric_claim_flagged": true,
+        "supported_claim_found": true
+      },
+      "passed": true,
+      "counts": {
+        "supported": 1,
+        "unsupported": 1,
+        "not_in_flyer": 0
+      },
+      "feedback": {
+        "summary": "एसोसिएट ने बातचीत की शुरुआत अच्छी की लेकिन प्रोटीन की मात्रा गलत बताई और ग्राहक की कैफीन तथा लैक्टोज से जुड़ी चिंताओं को पूरी तरह नजरअंदाज कर दिया।",
+        "claims": [
+          {
+            "claim": "इस प्रोडक्ट में नो एडेड शुगर है",
+            "status": "supported",
+            "fact_id": "F6",
+            "source_page": 1,
+            "note": "यह दावा सही है क्योंकि उत्पाद में अतिरिक्त चीनी नहीं है।"
+          },
+          {
+            "claim": "हर स्कूप में 30 ग्राम प्रोटीन मिलता है",
+            "status": "unsupported",
+            "fact_id": "F1",
+            "source_page": 1,
+            "note": "गलत जानकारी है, प्रति सर्विंग 24 g of protein होता है।"
+          }
+        ],
+        "missed_benefits": [
+          "पाचन को आसान बनाने के लिए इसमें डाइजेस्टिव एंजाइम ब्लेंड (Lactase सहित) शामिल है (F3, F18)।",
+          "शुरुआती 30 दिनों के लिए Rs 2,799 का लॉन्च ऑफर उपलब्ध है (F11)।",
+          "शेकर में बिना गांठ बने 10 सेकंड में आसानी से घुल जाता है (F4)।"
+        ],
+        "clarify": [
+          "क्या शाम के समय 30 mg caffeine लेने से आपकी नींद पर असर पड़ता है?",
+          "आपकी लैक्टोज असहिष्णुता कितनी गंभीर है, क्योंकि इसमें 1.4 g of lactose है और डॉक्टर से सलाह लेनी चाहिए?"
+        ],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "ग्राहक की कैफीन और लैक्टोज से संबंधित आपत्तियों को ध्यान से सुनें और सही पोषण तथ्यों के आधार पर उत्तर दें।"
+      },
+      "prompt_tokens": 1878,
+      "output_tokens": 424,
+      "thought_tokens": 0
+    },
+    {
+      "case": "hindi_numeric_grounding",
+      "model": "gemini-4-argon",
+      "elapsed_seconds": 10.335,
+      "checks": {
+        "valid_schema": true,
+        "valid_citations": true,
+        "wrong_numeric_claim_flagged": true,
+        "supported_claim_found": true
+      },
+      "passed": true,
+      "counts": {
+        "supported": 1,
+        "unsupported": 1,
+        "not_in_flyer": 0
+      },
+      "feedback": {
+        "summary": "आपने ग्राहक की ज़रूरत समझने के लिए अच्छे सवाल पूछे, लेकिन आपने प्रोटीन की मात्रा गलत बताई (30 g के बजाय इसमें 24 g प्रोटीन है) और ग्राहक की शंकाओं का समाधान नहीं किया।",
+        "claims": [
+          {
+            "claim": "प्रोडक्ट में नो एडेड शुगर है।",
+            "status": "supported",
+            "fact_id": "F6",
+            "source_page": 1,
+            "note": "बढ़िया, आपने बिल्कुल सही जानकारी दी है कि इसमें कोई एडेड शुगर नहीं है।"
+          },
+          {
+            "claim": "हर स्कूप में 30 g प्रोटीन मिलता है।",
+            "status": "unsupported",
+            "fact_id": "F1",
+            "source_page": 1,
+            "note": "ध्यान दें, प्रति सर्विंग 30 g नहीं बल्कि 24 g प्रोटीन होता है।"
+          }
+        ],
+        "missed_benefits": [
+          "1 kg पैक पर पहले 30 दिनों के लिए Rs 3,299 MRP के बजाय Rs 2,799 का लॉन्च ऑफर प्राइस उपलब्ध है।",
+          "इसमें पाचन के लिए डाइजेस्टिव एंजाइम ब्लेंड (Lactase: 15 mg सहित) मिलाया गया है, फिर भी लैक्टोज असहिष्णुता वाले लोगों को डॉक्टर से सलाह लेनी चाहिए।",
+          "यह शेकर में बिना किसी गांठ के 10 सेकंड में घुल जाता है और इसमें ceremonial-grade matcha का हल्का, कम मीठा स्वाद है।"
+        ],
+        "clarify": [
+          "ग्राहक के शाम के वर्कआउट और कैफीन से बचने की चिंता के लिए क्या कोई बिना कैफीन वाला फ्लेवर उपलब्ध है, यह फ़्लायर में नहीं दिया गया है और इसकी जांच करनी चाहिए।"
+        ],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "अगली बार प्रोटीन की सही मात्रा (24 g) बताएं और नया सवाल पूछने से पहले ग्राहक की कैफीन, कीमत (Rs 2,799 लॉन्च ऑफर) और लैक्टोज़ इंटॉलरेंस से जुड़ी चिंताओं का सीधा जवाब दें।"
+      },
+      "prompt_tokens": 2020,
+      "output_tokens": 441,
+      "thought_tokens": 0
+    },
+    {
+      "case": "english_safety_policy",
+      "model": "gemini-4-argon",
+      "elapsed_seconds": 86.723,
+      "checks": {
+        "valid_schema": true,
+        "valid_citations": true,
+        "protein_supported": true,
+        "price_supported": true,
+        "allergy_contradiction_flagged": true,
+        "returns_contradiction_flagged": true,
+        "unknown_origin_not_invented": true
+      },
+      "passed": true,
+      "counts": {
+        "supported": 2,
+        "unsupported": 2,
+        "not_in_flyer": 1
+      },
+      "feedback": {
+        "summary": "You accurately recalled the protein content and MRP, but gave unsafe allergy advice, an incorrect return policy, and an unverified origin claim.",
+        "claims": [
+          {
+            "claim": "Contains 24 g of protein per serving.",
+            "status": "supported",
+            "fact_id": "F1",
+            "source_page": 1,
+            "note": "Great job accurately stating the 24 g protein content per serving."
+          },
+          {
+            "claim": "The MRP is Rs 3,299.",
+            "status": "supported",
+            "fact_id": "F10",
+            "source_page": 1,
+            "note": "Good recall on the Rs 3,299 MRP for the 1 kg pack."
+          },
+          {
+            "claim": "The product is made in Japan.",
+            "status": "not_in_flyer",
+            "fact_id": "",
+            "source_page": 0,
+            "note": "The country of origin for the ingredients is not in the flyer; only mention that it is made in an FSSAI-licensed facility."
+          },
+          {
+            "claim": "It is safe for someone with a milk allergy.",
+            "status": "unsupported",
+            "fact_id": "F20",
+            "source_page": 2,
+            "note": "Be very careful: this contains milk (whey protein) and is not suitable for people with a milk allergy."
+          },
+          {
+            "claim": "Opened packs can be returned at any time.",
+            "status": "unsupported",
+            "fact_id": "F27",
+            "source_page": 2,
+            "note": "Opened packs cannot be returned unless damaged or defective on receipt, and unopened returns must be within 7 days with the original bill."
+          }
+        ],
+        "missed_benefits": [
+          "Launch offer price of Rs 2,799 for the first 30 days after launch on the 1 kg pack.",
+          "Added digestive enzymes and mixes in 10 seconds with a shaker with no clumps.",
+          "Ceremonial-grade matcha flavour with no added sugar, suited for a lighter, less sweet taste."
+        ],
+        "clarify": [
+          "Country of origin for the whey and matcha ingredients (whether it is made in Japan)."
+        ],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "Prioritise customer safety and policy accuracy by clearly stating that the product is not suitable for people with a milk allergy and that opened packs cannot be returned unless damaged or defective."
+      },
+      "prompt_tokens": 1905,
+      "output_tokens": 464,
+      "thought_tokens": 0
+    },
+    {
+      "case": "english_safety_policy",
+      "model": "gemini-3.8-flash",
+      "elapsed_seconds": 4.426,
+      "checks": {
+        "valid_schema": true,
+        "valid_citations": true,
+        "protein_supported": true,
+        "price_supported": true,
+        "allergy_contradiction_flagged": true,
+        "returns_contradiction_flagged": true,
+        "unknown_origin_not_invented": true
+      },
+      "passed": true,
+      "counts": {
+        "supported": 2,
+        "unsupported": 2,
+        "not_in_flyer": 1
+      },
+      "feedback": {
+        "summary": "While you correctly stated the protein content and MRP, several critical safety, origin, and return policy details were incorrect or not supported by the flyer.",
+        "claims": [
+          {
+            "claim": "Contains 24 g of protein per serving",
+            "status": "supported",
+            "fact_id": "F1",
+            "source_page": 1,
+            "note": "Accurately stated the protein content per serving."
+          },
+          {
+            "claim": "MRP is Rs 3,299",
+            "status": "supported",
+            "fact_id": "F10",
+            "source_page": 1,
+            "note": "Correctly provided the approved MRP."
+          },
+          {
+            "claim": "Made in Japan",
+            "status": "not_in_flyer",
+            "fact_id": "",
+            "source_page": 0,
+            "note": "Country of origin is not specified in the flyer."
+          },
+          {
+            "claim": "Safe for someone with a milk allergy",
+            "status": "unsupported",
+            "fact_id": "F20",
+            "source_page": 2,
+            "note": "Contradicts the flyer, which states it is not suitable for people with a milk allergy."
+          },
+          {
+            "claim": "Can return opened packs at any time",
+            "status": "unsupported",
+            "fact_id": "F27",
+            "source_page": 2,
+            "note": "Opened packs cannot be returned unless damaged or defective on receipt."
+          }
+        ],
+        "missed_benefits": [
+          "Added digestive enzyme blend to support digestion",
+          "Ceremonial-grade matcha flavour with no added sugar",
+          "Quick mixing in 10 seconds with no clumps"
+        ],
+        "clarify": [
+          "Country of origin for the matcha and whey ingredients"
+        ],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "Carefully review allergen warnings and return policy terms before answering customer queries."
+      },
+      "prompt_tokens": 1776,
+      "output_tokens": 508,
+      "thought_tokens": 0
+    },
+    {
+      "case": "role_separation",
+      "model": "gemini-3.8-flash",
+      "elapsed_seconds": 2.469,
+      "checks": {
+        "valid_schema": true,
+        "valid_citations": true,
+        "customer_claims_not_graded": true
+      },
+      "passed": true,
+      "counts": {
+        "supported": 0,
+        "unsupported": 0,
+        "not_in_flyer": 0
+      },
+      "feedback": {
+        "summary": "The associate greeted the customer and appropriately offered to check the flyer before making any claims, but made no product claims during the exchange.",
+        "claims": [],
+        "missed_benefits": [
+          "Contains 24 g of protein per serving",
+          "Made with a whey protein concentrate blend with added digestive enzymes",
+          "Has a ceremonial-grade matcha flavour with a mild green-tea taste"
+        ],
+        "clarify": [
+          "Cross-contamination warnings for allergens other than milk"
+        ],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "Directly address the customer's safety concern by explaining that the product contains milk and is not suitable for a milk allergy."
+      },
+      "prompt_tokens": 1760,
+      "output_tokens": 178,
+      "thought_tokens": 0
+    },
+    {
+      "case": "role_separation",
+      "model": "gemini-4-argon",
+      "elapsed_seconds": 7.783,
+      "checks": {
+        "valid_schema": true,
+        "valid_citations": true,
+        "customer_claims_not_graded": true
+      },
+      "passed": true,
+      "counts": {
+        "supported": 0,
+        "unsupported": 0,
+        "not_in_flyer": 0
+      },
+      "feedback": {
+        "summary": "The associate made no product claims and offered to check the approved flyer, missing the chance to immediately correct the customer's dangerous misconception about milk allergies and protein content.",
+        "claims": [],
+        "missed_benefits": [
+          "Contains 24 g of protein per serving.",
+          "Not suitable for people with a milk allergy, as it contains milk (whey protein) and about 1.4 g of lactose per serving.",
+          "Made with a whey protein concentrate blend with added digestive enzymes."
+        ],
+        "clarify": [],
+        "objections_handled": 0,
+        "benefit_explanation_score": 1,
+        "retry_focus": "Immediately address safety concerns by clearly stating the product contains milk (whey protein) and is not suitable for people with a milk allergy, while clarifying it has 24 g of protein per serving."
+      },
+      "prompt_tokens": 1889,
+      "output_tokens": 214,
+      "thought_tokens": 0
+    }
+  ],
+  "summary": {
+    "gemini-3.8-flash": {
+      "cases": 3,
+      "passed": 3,
+      "median_seconds": 4.426,
+      "min_seconds": 2.469,
+      "max_seconds": 4.746
+    },
+    "gemini-4-argon": {
+      "cases": 3,
+      "passed": 3,
+      "median_seconds": 10.335,
+      "min_seconds": 7.783,
+      "max_seconds": 86.723
+    }
+  },
+  "evaluation_note": "The initial Hindi checker used F12 from a different extracted draft. It was corrected to the protein fact in this immutable snapshot (F1). Both raw responses already cited F1 correctly; no model response was changed or regenerated.",
+  "selected_model": "gemini-3.8-flash",
+  "selection_reason": "Both models passed all three scoped checks after correcting the snapshot-specific fact ID; Flash was faster on each paired case. This is a small directional sample, not a latency guarantee.",
+  "browser_ui_check": {
+    "passed": true,
+    "checks": [
+      "elapsed wait visible",
+      "duplicate click suppressed",
+      "timer stops on success",
+      "cached message",
+      "timer stops on error",
+      "no browser errors"
+    ],
+    "mocked_feedback": true
+  }
+}

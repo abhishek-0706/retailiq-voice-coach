@@ -5,11 +5,21 @@ LIVE_RATES = {"input_audio_minute": 0.005, "output_audio_minute": 0.018,
               "input_text_million": 0.75, "output_text_million": 4.50}
 from . import config
 
+from datetime import date
+
 TEXT_RATES = {"gemini-3.5-flash-lite": (0.30, 2.50), "gemini-4-argon": (4.00, 20.00)}
 
 
+def text_rates(model, as_of=None):
+    model = str(model).removeprefix("models/")
+    if model == "gemini-3.8-flash":
+        # Global introductory rates end on 31 December 2026.
+        return (0.75, 3.75) if (as_of or date.today()) <= date(2026, 12, 31) else (1.50, 7.50)
+    return TEXT_RATES.get(model)
+
+
 def text_cost(usage):
-    rates = TEXT_RATES.get(str(usage.get("model", "")).removeprefix("models/"))
+    rates = text_rates(usage.get("model", ""))
     if not rates or not usage:
         return None
     return (usage.get("prompt_tokens", 0)*rates[0] + usage.get("output_tokens", 0)*rates[1])/1e6
@@ -35,12 +45,13 @@ def planning_scenario():
     a = assumptions
     audio = a["input_audio_seconds"]/60*0.005 + a["output_audio_seconds"]/60*0.018
     live_text = a["live_input_text_tokens"]*0.75/1e6+a["live_output_text_tokens"]*4.5/1e6
-    feedback_rates = TEXT_RATES.get(config.FEEDBACK_MODEL.removeprefix("models/"), (0.30,2.50))
-    ingest_rates = TEXT_RATES.get(config.FACTS_MODEL.removeprefix("models/"), (0.30,2.50))
+    feedback_rates = text_rates(config.FEEDBACK_MODEL) or (0.30,2.50)
+    ingest_rates = text_rates(config.FACTS_MODEL) or (0.30,2.50)
     feedback = (a["feedback_input_tokens"]*feedback_rates[0]+a["feedback_output_tokens"]*feedback_rates[1])/1e6
     ingest = (a["flyer_input_tokens"]*ingest_rates[0]+a["flyer_output_tokens"]*ingest_rates[1])/1e6
     total = audio+live_text+feedback+ingest/a["practices_per_flyer"]
     return {"label": "Planning scenario, not measured spend", "assumptions": a,
+            "pricing_as_of_date": date.today().isoformat(),
             "facts_model": config.FACTS_MODEL, "feedback_model": config.FEEDBACK_MODEL, "live_model":config.LIVE_MODEL,
             "live_audio_usd": round(audio, 6), "live_text_usd": round(live_text, 6),
             "feedback_usd": round(feedback, 6), "one_time_ingestion_usd": round(ingest, 6),
