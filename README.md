@@ -41,6 +41,9 @@ Defaults are configurable in `.env`: `FACTS_MODEL=gemini-3.5-flash-lite`, `FEEDB
 
 ## Demonstration
 
+[Download the recording script (Word)](docs/submission/RetailIQ_EvolveX_Recording_Script.docx) | [Copy-ready script text](docs/submission/RetailIQ_EvolveX_Recording_Script.txt)
+
+
 - Review a sample flyer and approve the facts.
 - Choose Tamil or Hindi, enter an associate training ID, and select **Sales practice**.
 - Make a short pitch; interrupt the customer once. Include one unsupported promise, such as an unstated country-of-origin claim, to test grounded feedback.
