@@ -25,3 +25,7 @@ Controlled noise replay tests can identify regressions. They do not establish pe
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 Use this table for actual runs. Raw audio remains private; publish aggregates and consented synthetic examples only.
+
+## Recorded supermarket replay
+
+The repository also includes a public-domain checkout-ambience recording and synthetic Hinglish speech. Replay at clean / 10 / 0 dB SNR adds real background acoustics to the controlled benchmark. This does not replace consented participant testing on a device inside a store. Source attribution and the reproducible command are in `examples/audio/README.md`.

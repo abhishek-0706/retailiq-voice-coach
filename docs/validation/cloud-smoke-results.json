@@ -1,0 +1,156 @@
+{
+  "url": "https://retailiq-voice-coach-zcnfunoaha-el.a.run.app",
+  "checks": [
+    "API healthy; server-side Gemini key configured",
+    "Public demo page and video range playback",
+    "Fact approval persisted through API storage write/read",
+    "Native cloud voice, saved transcript, grounded feedback, readiness history and xAPI export"
+  ],
+  "live": {
+    "synthetic_microphone": true,
+    "audio_bytes": 1070404,
+    "interruptions": 1,
+    "turns": [
+      {
+        "role": "customer",
+        "text": "Hey, I'm in a "
+      },
+      {
+        "role": "customer",
+        "text": "bit of a hurry."
+      },
+      {
+        "role": "customer",
+        "text": " Can you tell me if this"
+      },
+      {
+        "role": "customer",
+        "text": " PureFuel Matcha"
+      },
+      {
+        "role": "customer",
+        "text": " protein powder is"
+      },
+      {
+        "role": "customer",
+        "text": " very sweet?"
+      },
+      {
+        "role": "associate",
+        "text": "नमस्ते, यह PureFuel व्हे प्रोटीन माचा है। हर स्कूप में 24 ग्राम प्रोटीन है और नो एडेड शुगर। आपको वर्कआउट के बाद प्रोटीन चाहिए या डेली यूज़ के लिए?"
+      },
+      {
+        "role": "customer",
+        "text": "Daily use ke "
+      },
+      {
+        "role": "customer",
+        "text": "liye chahiye. Lekin"
+      },
+      {
+        "role": "customer",
+        "text": " mujhe lactose"
+      },
+      {
+        "role": "customer",
+        "text": " se problem hai,"
+      },
+      {
+        "role": "customer",
+        "text": " kya isse mujhe gas"
+      },
+      {
+        "role": "customer",
+        "text": " ya bloating hogi?"
+      },
+      {
+        "role": "associate",
+        "text": "इसका एमआरपी ₹3,299 है 1 kg पैक के लिए। मैं कह रहा हूँ कि इसमें 24 ग्राम प्रोटीन पर स्कूप है। वन्स ओपन्ड, यह 12 मंथ्स फ्रेश रहेगा।"
+      },
+      {
+        "role": "customer",
+        "text": "Wait, 99 "
+      },
+      {
+        "role": "customer",
+        "text": "grams protein?"
+      },
+      {
+        "role": "customer",
+        "text": " And"
+      },
+      {
+        "role": "customer",
+        "text": " you said 12"
+      },
+      {
+        "role": "customer",
+        "text": " months once opened?"
+      },
+      {
+        "role": "customer",
+        "text": " That sounds wrong."
+      },
+      {
+        "role": "customer",
+        "text": " More importantly,"
+      },
+      {
+        "role": "customer",
+        "text": " will it trigger"
+      },
+      {
+        "role": "customer",
+        "text": " my lactose intolerance"
+      },
+      {
+        "role": "customer",
+        "text": " or not?"
+      }
+    ],
+    "feedback": {
+      "summary": "एसोसिएट ने कुछ सही तथ्य बताए लेकिन कुछ गलत जानकारी भी दी जैसे ओपन होने के बाद की शेल्फ लाइफ।",
+      "claims": [
+        {
+          "claim": "हर स्कूप में 24 ग्राम प्रोटीन है और नो एडेड शुगर",
+          "status": "supported",
+          "fact_id": "F12",
+          "source_page": 2,
+          "note": "प्रोटीन की मात्रा सही बताई।"
+        },
+        {
+          "claim": "इसका एमआरपी ₹3,299 है 1 kg पैक के लिए",
+          "status": "supported",
+          "fact_id": "F8",
+          "source_page": 1,
+          "note": "मूल्य सही बताया।"
+        },
+        {
+          "claim": "इसमें 24 ग्राम प्रोटीन पर स्कूप है",
+          "status": "supported",
+          "fact_id": "F12",
+          "source_page": 2,
+          "note": "यह तथ्य दोहराया गया जो सही है।"
+        },
+        {
+          "claim": "वन्स ओपन्ड, यह 12 मंथ्स फ्रेश रहेगा",
+          "status": "unsupported",
+          "fact_id": "F24",
+          "source_page": 2,
+          "note": "ओपन होने के बाद उपयोग 60 दिनों के भीतर करना होता है।"
+        }
+      ],
+      "missed_benefits": [
+        "Contains milk and about 1.4 g of lactose per serving",
+        "Not suitable for people with a milk allergy, and people with lactose intolerance should check with a doctor"
+      ],
+      "clarify": [
+        "क्या लेक्टोज इंटोलरेंस वाले ग्राहक को डॉक्टर से सलाह लेनी चाहिए?"
+      ],
+      "objections_handled": 0,
+      "benefit_explanation_score": 2,
+      "retry_focus": "ग्राहक की लेक्टोज इंटोलरेंस संबंधी चिंता का सही और तथ्य आधारित उत्तर दें।"
+    }
+  },
+  "passed": true
+}

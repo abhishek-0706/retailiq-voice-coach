@@ -1,13 +1,16 @@
 from pathlib import Path
+import argparse
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parent.parent
+parser=argparse.ArgumentParser();parser.add_argument("--url",default="http://127.0.0.1:8080");args=parser.parse_args()
 with sync_playwright() as p:
     browser=p.chromium.launch(channel="chrome",headless=True)
     page=browser.new_page(viewport={"width":1440,"height":1050},color_scheme="dark")
     errors=[];page.on("pageerror",lambda e:errors.append(str(e)))
-    page.goto("http://127.0.0.1:8080",wait_until="networkidle")
+    page.goto(args.url,wait_until="domcontentloaded",timeout=60000)
     page.get_by_role("heading",name="RetailIQ Voice Coach",exact=True).wait_for()
+    page.wait_for_function("document.querySelectorAll('.pcard').length === 3",timeout=30000)
     assert page.locator(".pcard").count()==3
     page.locator("#factEditor summary").click()
     page.locator("#editName").fill("PureFuel Whey Protein")

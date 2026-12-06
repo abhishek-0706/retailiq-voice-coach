@@ -71,6 +71,7 @@ async def transcribe_live(path, language):
     client=genai.Client(api_key=config.GEMINI_API_KEY,http_options={"api_version":"v1beta"})
     transcript=[]; audio_bytes=0; first_audio=None; sent_at=None
     cfg=_live_config("You are a retail customer in a sales-practice session. Listen to the associate, then ask one brief product question in "+language+". Do not invent facts.")
+    cfg.tools=None  # Acoustic replay must not wait for unrelated product tool calls.
     cfg.realtime_input_config=types.RealtimeInputConfig(automatic_activity_detection=types.AutomaticActivityDetection(disabled=True))
     async with client.aio.live.connect(model=config.LIVE_MODEL,config=cfg) as session:
         async def send():
@@ -123,6 +124,9 @@ def main():
                 if reference:row["word_error_rate"]=word_error_rate(reference,row["transcript"])
             except Exception as exc:
                 row["error_type"]=type(exc).__name__
+                row["error_code"]=getattr(exc,"code",None)
+                from backend import config
+                row["error_message"]=str(exc).replace(config.GEMINI_API_KEY,"[redacted]")[:350]
         report["cases"].append(row)
     (a.out/"results.json").write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding="utf-8")
     print(json.dumps(report,indent=2,ensure_ascii=True))

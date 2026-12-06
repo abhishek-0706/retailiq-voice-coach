@@ -12,3 +12,5 @@ Timing for controlled replay is client activity-end to first returned audio with
 Real-store sessions and fluent-reviewer field validation remain to be collected. No completed customer deployment, revenue uplift or time-saving result is claimed.
 
 The recorded walkthrough uses synthetic Hinglish microphone fixtures and actual live Gemini responses. The practice run flagged the intentional 99g-per-scoop and 12-month-after-opening mistakes. The assist run created and resolved a country-of-origin clarification via the manager queue.
+
+`recorded-store-replay-results.json`: clean / 10 / 0 dB replays of synthetic Hinglish speech over public-domain recorded supermarket ambience. All three final runs returned transcripts and response audio; the 0 dB transcript dropped the final UI-confirmation sentence. The first harness attempt is retained separately: it exposed application tools during an acoustic-only test, producing partial/no-response cases and an API error. The final acoustic harness disables those tools. This correction is not evidence of a field pilot.

@@ -1,0 +1,33 @@
+{
+  "noise_provenance": "recorded_store_noise",
+  "language": "Hindi",
+  "live_run": true,
+  "timing_basis": "Client activity_end to first returned audio, manual VAD; one sample per condition, not a latency percentile",
+  "cases": [
+    {
+      "name": "clean",
+      "snr_db": null,
+      "seconds": 44.81,
+      "peak": 25291,
+      "transcript": "नमस्ते, Pure Fuel Matcha का प्राइस और प्रोटीन पर स्कूप बताइए। यह प्रोडक्ट किस कंट्री में मैन्युफैक्चर होता है? अगर फ्लायर में नहीं है तो स्टोर मैनेजर के लिए क्लेरिफिकेशन टिकट बना दीजिए। हां, प्लीज क्लेरिफिकेशन रिक्वेस्ट क्रिएट कर दीजिए। मैं इंटरफेस में हैंड ऑफ कंफर्म करूंगा।",
+      "customer_audio_bytes": 0,
+      "first_response_seconds": null
+    },
+    {
+      "name": "snr_10_0",
+      "snr_db": 10.0,
+      "seconds": 44.81,
+      "peak": 24797,
+      "transcript": "नमस्ते, Pure Fuel Matcha का प्राइस और प्रोटीन पर स्कूप बताइए। यह प्रोडक्ट किस कंट्री में मैन्युफैक्चर होता है? अगर फ्लायर में नहीं है। तो स्टोर मैनेजर के लिए क्लेरिफिकेशन टिकट बना दीजिए। हां, प्लीज क्लेरिफिकेशन रिक्वेस्ट क्रिएट कर दीजिए। मैं इंटरफेस में हैंड ऑफ कंफर्म करूंगा।",
+      "customer_audio_bytes": 0,
+      "first_response_seconds": null
+    },
+    {
+      "name": "snr_0_0",
+      "snr_db": 0.0,
+      "seconds": 44.81,
+      "peak": 30855,
+      "error_type": "APIError"
+    }
+  ]
+}

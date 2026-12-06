@@ -4,3 +4,5 @@
 *.jpg binary
 *.mp4 binary
 *.webm binary
+*.wav binary
+*.ogg binary

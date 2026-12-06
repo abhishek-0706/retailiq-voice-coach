@@ -1,0 +1,11 @@
+{
+  "project_id": "evolvex-retailiq-20261206",
+  "region": "asia-south1",
+  "service": "retailiq-voice-coach",
+  "url": "https://retailiq-voice-coach-zcnfunoaha-el.a.run.app",
+  "demo_url": "https://retailiq-voice-coach-zcnfunoaha-el.a.run.app/demo.html",
+  "maximum_instances": 1,
+  "minimum_instances": 0,
+  "data_bucket": "evolvex-retailiq-20261206-data",
+  "api_key_storage": "Secret Manager; value not recorded"
+}

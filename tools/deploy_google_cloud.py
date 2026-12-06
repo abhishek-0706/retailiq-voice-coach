@@ -17,6 +17,7 @@ def main():
  if not a.apply:
   print(json.dumps({"project":a.project,"region":a.region,"billing_change":True,"minimum_instances":0,"maximum_instances":1,"concurrency":4,"persistent_private_storage":True,"secret_manager":True,"apply":False},indent=2));return
  if not a.gcloud:raise SystemExit("Install Google Cloud CLI and sign in first")
+ a.gcloud=str(Path(a.gcloud).resolve())
  key=os.environ.get("GEMINI_API_KEY") or dotenv_values(ROOT/".env").get("GEMINI_API_KEY")
  if not key:raise SystemExit("Set GEMINI_API_KEY locally before deployment")
  env=os.environ.copy();env.setdefault("CLOUDSDK_PYTHON",sys.executable)

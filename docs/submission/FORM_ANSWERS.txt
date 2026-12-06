@@ -8,13 +8,13 @@ GITHUB PUBLIC REPOSITORY LINK
 https://github.com/abhishek-0706/retailiq-voice-coach
 
 DEMO VIDEO LINK
-https://github.com/abhishek-0706/retailiq-voice-coach/blob/main/docs/demo/RetailIQ_EvolveX_Demo.mp4
+https://retailiq-voice-coach-zcnfunoaha-el.a.run.app/demo.html
 
 WORKING PROTOTYPE LINK
-PENDING - add the actual public URL
+https://retailiq-voice-coach-zcnfunoaha-el.a.run.app
 
 PUBLIC BUILD JOURNEY POST LINK
-PENDING - add the actual public URL
+ADD YOUR PUBLIC LINKEDIN / X / INSTAGRAM POST URL
 
 PROTOTYPE DECK
 EvolveX_RetailIQ_Prototype_Deck.pdf

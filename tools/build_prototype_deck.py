@@ -97,7 +97,7 @@ start("Architecture","A native voice relay with evidence and action tools.","Sam
 card(38,262,"Browser","Web Audio / PCM worklet\nMic, speaker and transcript\nFact review and source PDF\nLatency and handoff controls",y=234,h=171,size=14)
 card(341,278,"FastAPI backend","Approved product retrieval\nSession fact-pack snapshots\nClarification ticket adapter\nReadiness and usage exports",y=234,h=171,size=14)
 card(661,261,"Gemini APIs","Gemini Live: native voice and tool calls\nFlash-Lite: PDF understanding and structured grounded feedback",y=234,h=171,size=14)
-box(38,425,884,70);text(52,437,855,52,"Runtime storage: versioned facts, session transcripts and manager tickets. Deployable as one Cloud Run service with a persistent private data volume. External LMS/CRM delivery uses the exported integration contract.",14,GRAY)
+box(38,425,884,70);text(52,437,855,52,"Runtime storage: versioned facts, session transcripts and manager tickets. Hosted as one Cloud Run service with a persistent private data volume. External LMS/CRM delivery uses the exported integration contract.",14,GRAY)
 
 start("Technologies used","A small stack centred on native Gemini voice.","The checked-in application is runnable locally and includes a Dockerfile, pinned dependencies and CI.")
 card(38,426,"AI and interaction","Gemini 4 Live: voice, barge-in, transcripts and function calls.\nGemini 3.5 Flash-Lite: flyer extraction and claim-level coaching.\nSeven language options from one configuration table.",size=15)
@@ -117,14 +117,18 @@ card(644,278,"Scale and value","Model estimate: $26.16 per 1,000 practices.\nMea
 band("Excludes hosting, taxes, retries, additional context billing, Enterprise licences and external integration charges.")
 
 start("Additional: tests / impact / next phase","Test evidence covers the working flow and its limits.","Evidence files are public; synthetic inputs, assumptions and remaining field work are labelled.")
-card(38,278,"Verified flows","29 regression tests.\nChrome desktop + mobile checks.\nActual Tamil voice and PDF extraction.\nFeedback catches deliberate false claims.\nVoice-to-ticket path and interruptions.",size=14)
-card(341,278,"Controlled noise","English synthetic speech replay: clean and 20/10/0 dB noise.\nAt 0 dB, Matcha became matrix: product-name failure recorded.\nPTT and clarification provide recovery options.",size=14)
+card(38,278,"Verified flows","29 regression tests.\nChrome desktop + mobile checks.\nActual cloud voice and PDF extraction.\nFeedback catches deliberate false claims.\nVoice-to-ticket path and interruptions.",size=14)
+card(341,278,"Controlled noise","English synthetic + Hinglish recorded-store replay.\nHigh noise: brand errors and truncated speech are retained.\nPTT and clarification support recovery.",size=14)
 card(644,278,"Readiness and pilot","Associate/product/language attempts and CSV/JSON/xAPI exports.\nNext: consented real-store audio, fluent code-switching review and a customer LMS/CRM connection.",size=14)
 band("No real-store pass rate, guaranteed sub-second latency, conversion uplift or trainer time-saving result is claimed.")
 
 start("Demo / repository / team","RetailIQ Voice Coach | Team EvolveX","Abhishek Agarwal and Faizan Hussain Khan")
 text(38,236,884,60,"Accurate product knowledge, practical voice coaching and a human-confirmed action path.",24,NAVY,True)
+deployment_file=ROOT/"docs/deployment.json"
+working_url=json.loads(deployment_file.read_text(encoding="utf-8")).get("url") if deployment_file.exists() else None
 links=[("Public source and validation evidence","https://github.com/abhishek-0706/retailiq-voice-coach"),("Demo video","https://github.com/abhishek-0706/retailiq-voice-coach/blob/main/docs/demo/RetailIQ_EvolveX_Demo.mp4"),("Gemini Live API","https://aistudio.google.com/docs/live-api"),("Published pricing baseline","https://aistudio.google.com/docs/pricing")]
+if working_url:
+ links=[("Working prototype",working_url),("Demo video",working_url+"/demo.html"),("Public repository and validation",links[0][1]),("Technical references and cost model",links[-1][1])]
 for i,(label,url) in enumerate(links):
  y=326+i*34;text(38,y,884,27,label+" (click to open)",15,BLUE,True);c.linkURL(url,(38,540-y-25,922,540-y),relative=0)
 c.save()

@@ -11,3 +11,5 @@ Set `RETAILIQ_DATA_DIR=/data`. Sample flyers and draft fact packs are bundled; r
 For a production rollout, replace the local adapter with an authenticated transactional database, role-based trainer/manager access and a tenant-aware LMS/CRM connector. Do not infer successful external LMS delivery from an exported xAPI statement.
 
 The deployment URL and validation status are recorded in `docs/SUBMISSION.md` once deployment succeeds. Cloud credits and billing credentials are managed outside this repository.
+
+Cloud Run hosting uses the deployment project and its linked billing account. Gemini Developer API usage belongs to the project owning the configured API key; storing that key in Secret Manager does not move its API billing. This deployment uses the same supplied key verified during development.

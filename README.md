@@ -5,6 +5,9 @@ Build with Google Gemini Hackathon / Customer & Frontline Voice Agents
 
 One approved product flyer becomes a source-grounded regional-language practice session and an in-store voice assistant.
 
+[Try the working prototype](https://retailiq-voice-coach-zcnfunoaha-el.a.run.app) | [Watch the demo](https://retailiq-voice-coach-zcnfunoaha-el.a.run.app/demo.html) | [Prototype deck](docs/submission/EvolveX_RetailIQ_Prototype_Deck.pdf)
+
+
 ## What the prototype does
 
 1. Upload a PDF, PNG or JPEG flyer (up to 5 MB), or use one of three fictional sample products.
@@ -80,7 +83,7 @@ The browser enables echo cancellation and noise suppression. Push-to-talk works 
 python -m tools.noise_benchmark --speech speech.wav --noise store-noise.wav --reference expected.txt --language Tamil --live
 ```
 
-Omit `--noise` to use deterministic synthetic noise. Those results are labelled **synthetic noise**, not real-store evidence. Recordings and generated audio stay in ignored `artifacts/`. See [field-test protocol](docs/FIELD_TEST_PROTOCOL.md).
+Omit `--noise` to use deterministic synthetic noise. Those results are labelled **synthetic noise**, not real-store evidence. Recordings and generated audio stay in ignored `artifacts/`. See [field-test protocol](docs/FIELD_TEST_PROTOCOL.md). A public-domain recorded-supermarket ambience clip and a synthetic Hinglish associate fixture are bundled in [examples/audio](examples/audio) for reproducible store-noise replay.
 
 The visible in-app latency is a diagnostic proxy: last received input-transcript fragment to first returned audio. It is not a guaranteed end-to-end speech latency or a sub-second performance claim.
 
